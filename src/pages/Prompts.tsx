@@ -64,10 +64,10 @@ export default function Prompts() {
   return (
     <>
       <Helmet>
-        <title>AI Starter Prompts — 10 Prompts That Will Change How You Work</title>
+        <title>AI Starter Prompts — 12 Prompts That Will Change How You Work</title>
         <meta
           name="description"
-          content="10 free AI starter prompts you can steal and use today. No signup required."
+          content="12 free AI starter prompts you can steal and use today. No signup required."
         />
       </Helmet>
 
@@ -75,7 +75,7 @@ export default function Prompts() {
         {/* Hero */}
         <header className="text-center mb-16 max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            10 Prompts That Will Change How You Work
+            12 Prompts That Will Change How You Work
           </h1>
           <p className="text-base md:text-lg text-muted-foreground">
             Steal these. Use them today. No signup required.

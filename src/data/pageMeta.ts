@@ -102,8 +102,8 @@ export const PAGE_META: Record<string, PageMeta> = {
       "Zain Adtani's curated library of AI prompts for ChatGPT, Claude, and Gemini — searchable, tagged, and built for real work across writing, business, and learning.",
   },
   "/prompts": {
-    title: "AI Starter Prompts — 10 Prompts That Will Change How You Work",
-    description: "10 free AI starter prompts you can steal and use today. No signup required.",
+    title: "AI Starter Prompts — 12 Prompts That Will Change How You Work",
+    description: "12 free AI starter prompts you can steal and use today. No signup required.",
   },
   "/life-notes": {
     title: "Life Notes — Short Ideas Worth Re-Using | Zain Adtani",
