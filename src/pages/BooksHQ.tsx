@@ -209,7 +209,7 @@ export default function BooksHQ() {
           <h2 id="books-i-wrote" className="font-display text-[28px] md:text-[34px] text-center text-foreground mb-6">Books I wrote</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {AMAZON_BOOKS.map((book) => (
-              <div key={book.asin} className="surface-card p-5 flex gap-4">
+              <div key={book.asin} className="bubble flex flex-col gap-4 p-5 sm:flex-row">
                 <BookCover3D
                   src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.LZZZZZZZ.jpg`}
                   alt={`${book.title} book cover by Zain Adtani`}
@@ -294,7 +294,7 @@ export default function BooksHQ() {
 
             return (
               <ScrollReveal key={book.id} delay={index * 80}>
-              <Card className="overflow-hidden hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-[0_4px_24px_rgba(68,123,190,0.15)] transition-all duration-300 shadow-lg border-2 flex flex-col h-full">
+              <Card className="bubble overflow-hidden flex flex-col h-full border-0 shadow-[0_14px_36px_rgba(10,15,26,0.08)]">
                 <div className="aspect-[2/3] w-full bg-[#E9E4A6] p-1.5 relative overflow-hidden">
                   <img
                     src={coverSrc}

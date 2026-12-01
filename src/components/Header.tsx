@@ -68,7 +68,7 @@ export const Header = () => {
   const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] focus-visible:ring-offset-2";
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-[#447BBE]/15">
+    <header className="sticky top-0 z-50 w-full bg-[#F7F4E8]/90 backdrop-blur">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2" aria-label="Zain Adtani — home">
           <img src={zaLogo} alt="Zain Adtani logo" className="h-9 w-9 object-contain" />
@@ -79,7 +79,7 @@ export const Header = () => {
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Main">
           {TOP_NAV.map((item) => {
-            const linkCls = `px-3 py-2 rounded-lg font-sans font-medium text-[15px] transition-colors ${focusRing} ${
+            const linkCls = `px-3 py-2 rounded-full font-sans font-medium text-[15px] transition-colors ${focusRing} ${
               isActive(item.path)
                 ? "text-[#2F5C90] bg-[#447BBE]/10"
                 : "text-[#0A0F1A] hover:text-[#2F5C90] hover:bg-[#447BBE]/5"
@@ -136,7 +136,7 @@ export const Header = () => {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden md:inline-flex items-center justify-center bg-[#DD5013] text-white font-sans font-semibold text-[14px] px-5 py-2.5 rounded-xl hover:bg-[#C4460F] transition-colors ${focusRing}`}
+            className={`hidden md:inline-flex items-center justify-center bg-[#DD5013] text-white font-sans font-semibold text-[14px] px-5 py-2.5 rounded-full hover:bg-[#C4460F] transition-colors ${focusRing}`}
           >
             Book a Call
           </a>
@@ -202,7 +202,7 @@ export const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className={`mt-2 flex items-center justify-center min-h-[48px] px-4 rounded-xl bg-[#DD5013] text-white font-sans font-semibold text-[16px] ${focusRing}`}
+              className={`mt-2 flex items-center justify-center min-h-[48px] px-4 rounded-full bg-[#DD5013] text-white font-sans font-semibold text-[16px] ${focusRing}`}
             >
               Book a Call
             </a>

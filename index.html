@@ -67,6 +67,19 @@
   <body>
     <div id="root"></div>
     <script>
+      (function () {
+        function hideLovableBadge() {
+          var nodes = document.querySelectorAll("a, button, div, span");
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if ((el.textContent || "").trim() === "Edit with Lovable") el.style.setProperty("display", "none", "important");
+          }
+        }
+        new MutationObserver(hideLovableBadge).observe(document.documentElement, { childList: true, subtree: true });
+        hideLovableBadge();
+      })();
+    </script>
+    <script>
       // Dev preview only. The dev server preloads the Notion book-notes file as a
       // script and reports a parse error for it, which pops a build-error box over
       // every page. The app reads that file as plain text and works fine, so remove

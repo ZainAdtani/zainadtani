@@ -99,7 +99,7 @@ function LayoutShell({ children }: { children: ReactNode }) {
       <ReadingProgressBar />
       {/* Single document scroll — no nested scroll container, so reveal effects
           and full-page rendering always see real viewport intersections. */}
-      <div className="min-h-screen flex flex-col w-full bg-white">
+      <div className="min-h-screen flex flex-col w-full bg-[#F7F4E8]">
         <div className="hidden">
           <AppSidebar />
         </div>

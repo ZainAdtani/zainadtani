@@ -193,7 +193,7 @@ const FINANCIAL_SITUATIONS = [
 ];
 
 function Divider() {
-  return <div className="hairline max-w-5xl mx-auto" />;
+  return <div className="h-2" />;
 }
 
 function SectionHead({
@@ -209,7 +209,7 @@ function SectionHead({
 }) {
   return (
     <div className={align === "center" ? "text-center max-w-2xl mx-auto" : "max-w-2xl"}>
-      {eyebrow && <p className="eyebrow tone-muted">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">
         {title}
       </h2>
@@ -227,7 +227,7 @@ type SubState = { kind: "idle" | "ok" | "error"; msg?: string };
 function SubStatus({ state }: { state: SubState }) {
   if (state.kind === "idle") return null;
   return (
-    <p role="status" aria-live="polite" className={`mt-2 font-sans text-[14px] font-medium ${state.kind === "error" ? "signup-error" : "tone-heading"}`}>
+    <p role="status" aria-live="polite" className={`mt-2 font-sans text-[14px] font-medium ${state.kind === "error" ? "signup-error" : "text-white"}`}>
       {state.msg}
     </p>
   );
@@ -261,7 +261,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="tone-soft">
+    <div className={theme === "dark" ? "theme-dark page-warm" : "page-warm"}>
       <div id="top" />
       <Helmet>
         <title>Zain Adtani | AI Consultant · Author · Licensed Financial Professional</title>
@@ -280,7 +280,7 @@ const Index = () => {
       </Helmet>
       <BooksJsonLd />
 
-      <div className={`np ${theme === "light" ? "np-light" : ""}`}>
+      <div className={theme === "dark" ? "np np-dark" : "np"}>
         <MinimalHeader theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
         <MinimalHero />
       </div>
@@ -294,14 +294,14 @@ const Index = () => {
             sub="One partner. Three ways forward."
           />
           <ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
-              {VISITOR_PATHS.map(({ icon: Icon, title, body, cta, to }) => (
-                <div key={title} className="surface-card tilt-card p-7 flex flex-col" onMouseMove={tiltMove} onMouseLeave={tiltLeave}>
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#447BBE]/10 text-[#447BBE]">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
+              {VISITOR_PATHS.map(({ icon: Icon, title, body, cta, to }, i) => (
+                <div key={title} className={`bubble tilt-card flex flex-col p-7 ${i === 0 ? "bg-[#0A0F1A] text-white lg:col-span-5" : i === 1 ? "lg:col-span-7" : "lg:col-span-12 md:flex-row md:items-center md:gap-6"}`} onMouseMove={tiltMove} onMouseLeave={tiltLeave}>
+                  <span className={`inline-flex h-14 w-14 items-center justify-center rounded-full ${i === 0 ? "bg-[#E9E4A6] text-[#0A0F1A]" : "bg-[#E9E4A6] text-[#DD5013]"}`}>
+                    <Icon className="h-7 w-7" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display text-[20px] text-[#0A0F1A] mt-4">{title}</h3>
-                  <p className="font-sans text-[15px] leading-relaxed text-[#0A0F1A]/70 mt-2 flex-1">
+                  <h3 className={`mt-4 font-display text-[20px] ${i === 0 ? "text-white" : "text-[#0A0F1A]"}`}>{title}</h3>
+                  <p className={`mt-2 flex-1 font-sans text-[15px] leading-relaxed ${i === 0 ? "text-white/80" : "text-[#0A0F1A]/70"}`}>
                     {body}
                   </p>
                   <Link to={to} className="btn-cta mt-6 w-full">
@@ -311,7 +311,7 @@ const Index = () => {
               ))}
             </div>
           </ScrollReveal>
-          <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-lg border border-[#D97706]/40 bg-[#E9E4A6] p-6 text-[#0A0F1A] sm:flex-row sm:items-center">
+          <div className="bubble bubble-hay mt-4 flex flex-col items-start justify-between gap-4 p-6 text-[#0A0F1A] sm:flex-row sm:items-center">
             <div className="max-w-xl">
               <p className="font-sans text-base leading-7 text-[#0A0F1A]">Own a local business? Get a free report card on how you show up on Google and AI search.</p>
               <p className="mt-1 font-sans text-[14px] leading-6 text-[#0A0F1A]/80">
@@ -344,10 +344,10 @@ const Index = () => {
             title="My books"
             sub="Three books, all live on Amazon. Pick the one that fits where you are."
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
-            {AMAZON_BOOKS.map((book) => (
+          <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {AMAZON_BOOKS.map((book, i) => (
               <ScrollReveal key={book.asin}>
-                <div className="card-lift rounded-2xl border border-[#E9E4A6] bg-white p-6 flex flex-col items-center text-center h-full">
+                <div className={`bubble card-lift flex h-full flex-col items-center p-6 text-center ${i === 2 ? "lg:col-span-12 lg:flex-row lg:items-center lg:gap-8 lg:text-left" : "lg:col-span-6"}`}>
                   <div className="cover-stage w-[148px] shrink-0">
                     <img
                       src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.LZZZZZZZ.jpg`}
@@ -385,21 +385,23 @@ const Index = () => {
       <Divider />
 
       {/* 4 — THE Z LETTER */}
-      <section id="z-letter" className={`np ${theme === "light" ? "np-light" : ""} scroll-mt-20 px-5 py-16`}>
-        <div className="signup-panel mx-auto max-w-2xl">
-          <h2 className="np-h">{NEWSLETTER_NAME}</h2>
-          <p className="mt-3 text-[17px] leading-relaxed">A short daily note on AI, money, and building. Two minutes. No fluff. Free forever.</p>
-          <form className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={(e) => handleSub(e, setMainSub)}>
+      <section id="z-letter" className="scroll-mt-24 px-4 py-8">
+        <div className="signup-panel mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h2 className="text-[36px] leading-none text-[#E9E4A6] md:text-[48px]">{NEWSLETTER_NAME}</h2>
+            <p className="mt-3 text-[17px] leading-relaxed text-white">A short daily note on AI, money, and building. Two minutes. No fluff. Free forever.</p>
+          </div>
+          <form className="flex flex-col gap-3" onSubmit={(e) => handleSub(e, setMainSub)}>
             <label htmlFor="zletterEmail" className="sr-only">Email address</label>
-            <input id="zletterEmail" name="email" type="email" placeholder="you@email.com" className="np-input min-w-0 flex-1" />
-            <button type="submit" className="np-submit">Send Me {NEWSLETTER_NAME}</button>
+            <input id="zletterEmail" name="email" type="email" placeholder="you@email.com" className="w-full rounded-full bg-white px-4 py-3 text-[16px] text-[#0A0F1A]" />
+            <button type="submit" className="btn-cta">Send Me {NEWSLETTER_NAME}</button>
+            <SubStatus state={mainSub} />
           </form>
-          <SubStatus state={mainSub} />
         </div>
       </section>
       <section aria-label="Recent issues" className="section-y">
         <div className="mt-10">
-          <p className="text-center font-sans text-[14px] font-semibold tracking-wide tone-muted mb-4">
+          <p className="mb-4 text-center font-sans text-[14px] font-semibold tracking-wide text-[#0A0F1A]/70">
             Fresh from the inbox
           </p>
           <ZLetterFeed />

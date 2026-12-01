@@ -11,7 +11,7 @@
 @layer base {
   :root {
     /* Raw brand tokens */
-    --color-bg: #FFFFFF;
+    --color-bg: #F7F4E8;
     --color-ink: #0A0F1A;
     --color-primary: #447BBE;
     --color-detail: #D97706;
@@ -19,7 +19,7 @@
     --color-warm: #E9E4A6;
 
     /* Semantic tokens (HSL) */
-    --background: 0 0% 100%;
+    --background: 45 42% 94%;
     --foreground: 222 44% 7%;
 
     --card: 0 0% 100%;
@@ -49,7 +49,7 @@
     --input: 213 30% 88%;
     --ring: 213 47% 51%;
 
-    --radius: 0.75rem;
+    --radius: 1.625rem;
 
     --hero-bg: 0 0% 100%;
     --hero-foreground: 222 44% 7%;
@@ -66,8 +66,8 @@
     --sidebar-border: 213 47% 88%;
     --sidebar-ring: 213 47% 51%;
 
-    --shadow-soft: 0 1px 2px rgba(10, 15, 26, 0.04), 0 8px 24px rgba(10, 15, 26, 0.06);
-    --shadow-lifted: 0 2px 4px rgba(10, 15, 26, 0.05), 0 14px 34px rgba(10, 15, 26, 0.09);
+    --shadow-soft: 0 10px 28px rgba(10, 15, 26, 0.07);
+    --shadow-lifted: 0 16px 40px rgba(10, 15, 26, 0.12);
     --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
@@ -83,7 +83,8 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: #F7F4E8;
+    color: #0A0F1A;
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -133,10 +134,11 @@
   }
 
   /* Light surface card — soft blue border, restrained shadow */
+  .bubble,
   .surface-card {
     background-color: #FFFFFF;
-    border: 1px solid rgba(68, 123, 190, 0.18);
-    border-radius: var(--radius);
+    border: 1px solid rgba(68, 123, 190, 0.12);
+    border-radius: 26px;
     box-shadow: var(--shadow-soft);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
@@ -151,7 +153,7 @@
   }
 
   .btn-cta {
-    @apply inline-flex items-center justify-center rounded-xl font-sans font-semibold text-[15px] px-6 py-3;
+    @apply inline-flex items-center justify-center rounded-full font-sans font-semibold text-[15px] px-6 py-3;
     background-color: #DD5013;
     color: #FFFFFF;
     transition: background-color 0.2s ease, transform 0.15s ease;
@@ -161,7 +163,7 @@
   .btn-cta:active { transform: scale(0.985); }
 
   .btn-secondary-outline {
-    @apply inline-flex items-center justify-center rounded-xl font-sans font-semibold text-[15px] px-6 py-3;
+    @apply inline-flex items-center justify-center rounded-full font-sans font-semibold text-[15px] px-6 py-3;
     background-color: #FFFFFF;
     color: #2F5C90;
     border: 1px solid rgba(68, 123, 190, 0.45);
@@ -398,58 +400,64 @@ body.hide-floating-controls button[aria-label="Back to top"] {
   display: none;
 }
 
-/* Softer semi-dark canvas. Page is a lifted navy mixed from #0A0F1A and #447BBE
-   so scrolling stays one color. Cards and cover mats sit lighter on top of it. */
-.tone-soft {
-  background-color: #203858;
-  color: #FFFFFF;
-}
-.tone-soft .tone-heading { color: #FFFFFF; }
-.tone-soft .tone-muted { color: #E9E4A6; }
-.tone-soft .tone-link { color: #E9E4A6; }
-.tone-soft .hairline { background-color: rgba(233, 228, 166, 0.35); }
-.tone-soft .surface-card,
-.tone-soft .card-lift {
-  box-shadow: 0 14px 34px rgba(10, 15, 26, 0.32);
-}
-.tone-soft:has(.np.np-light) {
-  background-color: #F6F3E8;
+/* Warm dashboard. Cream page, white bubbles, navy feature cards. */
+.page-warm { background: #F7F4E8; color: #0A0F1A; }
+.tone-heading { color: #0A0F1A; }
+.tone-muted { color: rgba(10, 15, 26, 0.68); }
+.tone-link { color: #447BBE; }
+.bubble-navy { background: #0A0F1A; color: #FFFFFF; border-color: transparent; }
+.bubble-hay { background: #E9E4A6; color: #0A0F1A; }
+.pill-nav {
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
   color: #0A0F1A;
 }
-.tone-soft:has(.np.np-light) .tone-heading { color: #0A0F1A; }
-.tone-soft:has(.np.np-light) .tone-muted,
-.tone-soft:has(.np.np-light) .tone-link { color: #2F5C90; }
-.tone-soft:has(.np.np-light) .hairline { background-color: rgba(68, 123, 190, 0.2); }
+.pill-nav:hover { background: rgba(68, 123, 190, 0.1); }
+.swoosh { display: block; width: 100%; height: 12px; margin-top: 2px; }
 
-/* Light mat so dark covers separate from the card and the page. */
 .cover-stage {
   background-color: #E9E4A6;
   border: 2px solid #FFFFFF;
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 10px;
-  box-shadow: 0 12px 28px rgba(10, 15, 26, 0.35);
+  box-shadow: 0 12px 28px rgba(10, 15, 26, 0.12);
 }
-
-/* Signup block: same navy family as the page, a step lighter so it reads as a block. */
 .signup-panel {
-  background-color: #2F5483;
-  border: 1px solid rgba(233, 228, 166, 0.55);
-  border-radius: 1rem;
-  padding: 1.5rem 1.25rem 1.25rem;
-  box-shadow: 0 16px 36px rgba(10, 15, 26, 0.28);
-}
-.tone-soft:has(.np.np-light) .signup-panel {
-  background-color: #FFFFFF;
-  border-color: rgba(68, 123, 190, 0.28);
-  color: #0A0F1A;
+  background: #0A0F1A;
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 16px 36px rgba(10, 15, 26, 0.16);
 }
 .signup-error { color: #E9E4A6; }
-.tone-soft:has(.np.np-light) .signup-error { color: #0A0F1A; }
 
-/* Homepage top, Z Letter, and Resources (softer navy by default, light via toggle) */
-.np { --np-bg: 214 47% 23.5%; --np-fg: 0 0% 100%; --np-muted: 55 60% 78%; background: #203858; color: #FFFFFF; font-family: "DM Sans", sans-serif; }
-.np.np-light { --np-bg: 45 33% 95%; --np-fg: 222 44% 7%; --np-muted: 0 0% 38%; background: #F6F3E8; color: #0A0F1A; }
-.tone-soft .np { background: transparent; color: inherit; }
+.bento-issues {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .bento-issues { grid-template-columns: repeat(6, 1fr); }
+  .bento-issues > :nth-child(1) { grid-column: span 4; }
+  .bento-issues > :nth-child(2),
+  .bento-issues > :nth-child(3) { grid-column: span 2; }
+  .bento-issues > :nth-child(n + 4) { grid-column: span 2; }
+}
+
+/* Optional dark mode. Same brand colors, navy page, lighter navy bubbles. */
+.theme-dark { background: #0A0F1A; color: #FFFFFF; }
+.theme-dark .bubble:not(.bubble-navy):not(.bubble-hay),
+.theme-dark .surface-card { background: #162033; color: #FFFFFF; border-color: rgba(233, 228, 166, 0.18); }
+.theme-dark .tone-heading,
+.theme-dark .tone-muted,
+.theme-dark .eyebrow { color: #E9E4A6; }
+.theme-dark .bubble :is(h1, h2, h3, p, li, span):not(.btn-cta):not(.btn-cta *) { color: inherit; }
+
+.np { --np-bg: 45 42% 94%; --np-fg: 222 44% 7%; --np-muted: 222 15% 32%; background: transparent; color: #0A0F1A; font-family: "DM Sans", sans-serif; }
+.np.np-dark { --np-bg: 222 44% 7%; --np-fg: 0 0% 100%; --np-muted: 55 60% 78%; background: transparent; color: #FFFFFF; }
 .np-serif, .np-h { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 .np-h { font-size: 20px; letter-spacing: 0.01em; }
 .np-muted { color: hsl(var(--np-muted)); }
@@ -459,7 +467,10 @@ body.hide-floating-controls button[aria-label="Back to top"] {
 .np-link-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
 .np a:focus-visible, .np button:focus-visible, .np input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .np-toggle { display: inline-flex; padding: 6px; color: inherit; background: none; border: 0; }
-.np-light .np-portrait { filter: invert(1); }
+.np-dark .np-portrait { filter: none; }
+#lovable-badge,
+a[aria-label="Edit with Lovable"],
+.lovable-badge { display: none !important; }
 .np-input { background: transparent; color: inherit; border: 0; border-bottom: 1px solid hsl(var(--np-muted)); padding: 10px 2px; font-size: 16px; }
 .np-input::placeholder { color: hsl(var(--np-muted)); }
 .np-submit { background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 4px; font-size: 16px; padding: 10px 2px; }
