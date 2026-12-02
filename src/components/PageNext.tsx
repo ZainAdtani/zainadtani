@@ -81,17 +81,9 @@ const STEPS: Record<string, { title: string; links: NextLink[] }> = {
   "/lifenotes": {
     title: "These are the daily lines",
     links: [
-      { label: "Searchable Life Notes", to: "/life-notes" },
       { label: "My books", to: "/#books" },
-      { label: "Home", to: "/" },
-    ],
-  },
-  "/life-notes": {
-    title: "A different set of notes",
-    links: [
-      { label: "Today's Note archive", to: "/lifenotes" },
-      { label: "Resources", to: "/resources" },
       { label: NEWSLETTER_NAME, to: "/#z-letter" },
+      { label: "Home", to: "/" },
     ],
   },
   "/resources": {
@@ -160,7 +152,7 @@ function stepsFor(pathname: string) {
       title: "More notes",
       links: [
         { label: "All of Today's Notes", to: "/lifenotes" },
-        { label: "Searchable Life Notes", to: "/life-notes" },
+        { label: NEWSLETTER_NAME, to: "/#z-letter" },
         { label: "Home", to: "/" },
       ],
     };

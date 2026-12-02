@@ -41,8 +41,7 @@ const TOP_NAV: NavItem[] = [
       { label: "Digital Product HQ", path: "/digital-products" },
       { label: "AI Prompt Library", path: "/ai-prompts" },
       { label: "10 starter prompts", path: "/prompts" },
-      { label: "Life Notes", path: "/life-notes" },
-      { label: "Life Notes (daily)", path: "/lifenotes" },
+      { label: "Life Notes", path: "/lifenotes" },
     ],
   },
   { label: "About", path: "/about" },
@@ -136,7 +135,7 @@ export const Header = () => {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden md:inline-flex items-center justify-center bg-[#DD5013] text-white font-sans font-semibold text-[14px] px-5 py-2.5 rounded-full hover:bg-[#C4460F] transition-colors ${focusRing}`}
+            className={`inline-flex items-center justify-center bg-[#DD5013] text-white font-sans font-semibold text-[13px] sm:text-[14px] px-3 sm:px-5 py-2.5 rounded-full hover:bg-[#C4460F] transition-colors ${focusRing}`}
           >
             Book a Call
           </a>
