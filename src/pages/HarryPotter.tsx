@@ -213,7 +213,7 @@ const Stat = ({ num, suffix, label }: { num: number; suffix: string; label: stri
       <div
         style={{
           fontFamily: '"Luckiest Guy", cursive',
-          fontSize: 48,
+          fontSize: "clamp(28px, 8.5vw, 48px)",
           lineHeight: 1,
           background: "linear-gradient(135deg, #DD5013, #D97706)",
           WebkitBackgroundClip: "text",
@@ -225,7 +225,7 @@ const Stat = ({ num, suffix, label }: { num: number; suffix: string; label: stri
         {suffix}
       </div>
       <div
-        className="mt-2 text-xs tracking-widest uppercase"
+        className="mt-2 text-xs tracking-wider sm:tracking-widest uppercase"
         style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', opacity: 0.75 }}
       >
         {label}
@@ -619,10 +619,10 @@ const HarryPotter = () => {
             backgroundColor: "rgba(68,123,190,0.06)",
             borderTop: "1px solid rgba(68,123,190,0.15)",
             borderBottom: "1px solid rgba(68,123,190,0.15)",
-            padding: "40px 24px",
+            padding: "40px 16px",
           }}
         >
-          <div className="container mx-auto max-w-6xl grid grid-cols-3 gap-8">
+          <div className="container mx-auto max-w-6xl px-0 grid grid-cols-3 gap-3 sm:gap-8 [&>*]:min-w-0">
             {STATS.map((s) => (
               <Stat key={s.label} num={s.num} suffix={s.suffix} label={s.label} />
             ))}

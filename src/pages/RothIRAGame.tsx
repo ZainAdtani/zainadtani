@@ -154,7 +154,7 @@ export default function RothIRAGame() {
       </Helmet>
 
       <div className="max-w-4xl mx-auto px-6 pt-8 pb-16">
-        <Link to="/resources" className="text-sm hover:underline" style={{ color: BLUE, fontFamily: "'DM Sans', sans-serif" }}>
+        <Link to="/resources" className="text-sm hover:underline" style={{ color: "#8FB4E3", fontFamily: "'DM Sans', sans-serif" }}>
           ← Back to Resources
         </Link>
 
@@ -183,7 +183,7 @@ export default function RothIRAGame() {
               >
                 Start the Game →
               </button>
-              <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif" }}>
+              <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.78)", fontFamily: "'DM Sans', sans-serif" }}>
                 For education only. Not financial advice. Always do your own research.
               </p>
             </div>
@@ -281,7 +281,7 @@ export default function RothIRAGame() {
                 className="rounded-full font-bold transition-transform duration-200"
                 style={{
                   background: allOpened ? `linear-gradient(135deg, ${CTA}, ${ORANGE_ACCENT})` : "rgba(255,255,255,0.08)",
-                  color: allOpened ? "#FFFFFF" : "rgba(255,255,255,0.4)",
+                  color: allOpened ? "#FFFFFF" : "rgba(255,255,255,0.7)",
                   padding: "14px 30px",
                   fontSize: "16px",
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -408,7 +408,7 @@ export default function RothIRAGame() {
               </Link>
             </div>
 
-            <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif" }}>
+            <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.78)", fontFamily: "'DM Sans', sans-serif" }}>
               This is for education only. Not financial advice. Always do your own research.
             </p>
           </div>

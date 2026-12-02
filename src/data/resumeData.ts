@@ -20,8 +20,8 @@ export interface ContactInfo {
 export const contactInfo: ContactInfo = {
   name: "Zain Adtani",
   location: "Euless, TX",
-  email: "zkadtani@gmail.com",
-  phone: "817-629-8220",
+  email: "", // kept off the public site; contact goes through the checkup form and Book a Call
+  phone: "",
   linkedinUrl: "https://linkedin.com/in/zainadtani",
   siteUrl: "/",
   lastUpdated: "October 2026",

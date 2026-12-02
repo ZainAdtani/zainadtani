@@ -130,7 +130,7 @@ const STEPS: Record<string, { title: string; links: NextLink[] }> = {
   "/ai-prompts": {
     title: "A shorter start",
     links: [
-      { label: "10 starter prompts", to: "/prompts" },
+      { label: "12 starter prompts (start here)", to: "/prompts" },
       { label: "Services", to: "/services" },
       { label: NEWSLETTER_NAME, to: "/#z-letter" },
     ],

@@ -22,12 +22,22 @@ const LIVE = [
     sentence: "See the closest food first, so you can stop scrolling and go eat.",
     url: "https://apps.apple.com/us/app/nomsters-food-discovery/id6815714189",
   },
+  {
+    name: "NovaLearn",
+    icon: "/images/apps/novalearn.jpg",
+    sentence: "Quick science lessons.",
+    url: "https://apps.apple.com/app/id6814003961",
+  },
+  {
+    name: "Zigest",
+    icon: "/images/apps/zigest.jpg",
+    sentence: "A short daily digest app.",
+    url: "https://apps.apple.com/app/id6834177603",
+  },
 ];
 
 const SOON = [
-  { name: "Zigest", icon: "/images/apps/zigest.svg", campaign: "zigest", hook: "A short daily digest app." },
-  { name: "StoryPond", icon: "/images/apps/storypond.svg", campaign: "storypond", hook: "A story app for kids and families." },
-  { name: "NovaLearn", icon: "/images/apps/novalearn.svg", campaign: "novalearn", hook: "Quick science lessons." },
+  { name: "StoryPond", icon: "/images/apps/storypond.jpg", hook: "A story app for kids and families." },
 ];
 
 export function AppsSection() {
@@ -37,9 +47,9 @@ export function AppsSection() {
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow tone-muted">On the App Store</p>
           <h2 id="apps-heading" className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">iPhone apps.</h2>
-          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">Three are on the App Store today. The others are on the way.</p>
+          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">Five are on the App Store today. One more is on the way.</p>
         </div>
-        <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 home-grid-gap">
+        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 home-grid-gap">
           {LIVE.map((a) => (
             <li key={a.name} className="surface-card home-pad flex flex-col items-center text-center">
               <PhoneDemo icon={a.icon} name={a.name} />
@@ -53,7 +63,7 @@ export function AppsSection() {
           ))}
           {SOON.map((a) => (
             <li key={a.name} className="surface-card home-pad flex flex-col items-center text-center">
-              <img src={a.icon} alt="" width={80} height={80} loading="lazy" className="w-20 h-20 rounded-[22%]" />
+              <img src={a.icon} alt="" width={80} height={80} loading="lazy" onError={(e) => { const i = e.currentTarget; if (i.src.endsWith(".jpg")) i.src = i.src.replace(/\.jpg$/, ".svg"); }} className="w-20 h-20 rounded-[22%]" />
               <h3 className="font-display text-[17px] leading-tight text-[#0A0F1A] mt-4">{a.name}</h3>
               <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">{a.hook}</p>
               <p className="mt-3 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6F1E]">Coming soon</p>

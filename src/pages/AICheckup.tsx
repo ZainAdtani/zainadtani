@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowDown, ArrowUpRight, Check, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CHECKUP_DELIVERY_BUSINESS_DAYS, CHECKUP_FORM_URL, PARTNER_CHECKOUT_URL, PARTNER_PLAN, SAMPLE_REPORTS } from "@/data/ai-checkup";
@@ -78,7 +78,6 @@ export default function AICheckup() {
             <Button asChild variant="outline" className="h-auto min-h-12 px-6 py-3 text-base"><a href="#samples">See real checkups <ArrowDown aria-hidden="true" /></a></Button>
           </div>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">Free. Researched by hand from public sources. Yours to keep either way.</p>
-          <p className="mt-5 text-sm">Call or text: <a className="inline-flex items-center gap-1 font-bold text-primary underline underline-offset-4" href="tel:+18176298220"><Phone className="h-3.5 w-3.5" aria-hidden="true" />817-629-8220</a></p>
         </div>
       </section>
 
@@ -115,7 +114,7 @@ export default function AICheckup() {
             <ul className="space-y-4">{benefits.map(benefit => <li key={benefit} className="flex items-start gap-3 leading-6"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{benefit}</span></li>)}</ul>
             <p className="mt-8"><span className="text-5xl font-bold">${PARTNER_PLAN.monthlyPrice}</span><span className="ml-2 text-lg text-background/75">/month</span></p>
             <Button asChild variant="secondary" className="mt-6 h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-base font-bold"><a href={PARTNER_CHECKOUT_URL} target="_blank" rel="noopener noreferrer">Start with the Partner Plan <ArrowUpRight aria-hidden="true" /></a></Button>
-            <p className="mt-4 text-sm leading-6 text-background/75">Questions first? That is fine too. Call or text Zain at <a className="text-accent underline underline-offset-4" href="tel:+18176298220">817-629-8220</a>.</p>
+            <p className="mt-4 text-sm leading-6 text-background/75">Questions first? That is fine too. Use the form above and Zain will reply.</p>
           </div>
         </div>
       </section>
@@ -128,7 +127,7 @@ export default function AICheckup() {
           <div className="mt-7"><CheckupButton /></div>
         </div>
       </section>
-      <div className="px-5 py-6 text-center text-sm leading-7 text-muted-foreground">Adtani Education Ventures LLC, Bedford, Texas · <a href="mailto:zkadtani@gmail.com" className="text-primary underline underline-offset-4">zkadtani@gmail.com</a> · <a href="tel:+18176298220" className="whitespace-nowrap text-primary underline underline-offset-4">817-629-8220</a></div>
+      <div className="px-5 py-6 text-center text-sm leading-7 text-muted-foreground">Adtani Education Ventures LLC, Bedford, Texas</div>
     </div>
   );
 }
