@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import harryPotterImg from "@/assets/harry-potter-world.png";
+import "@/styles/prophet.css";
 
 // ---------- Data ----------
 type Event = { emoji: string; text: string };
@@ -172,64 +172,81 @@ function useInView<T extends Element>(threshold = 0.15) {
 }
 
 // ---------- Components ----------
-const Particles = () => {
-  const particles = Array.from({ length: 30 }).map((_, i) => {
-    const colors = ["#447BBE", "#DD5013", "#E9E4A6"];
-    return {
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      size: 2 + Math.random() * 2,
-      color: colors[i % 3],
-      delay: Math.random() * 8,
-      duration: 6 + Math.random() * 6,
-    };
-  });
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((p, i) => (
-        <span
-          key={i}
-          style={{
-            position: "absolute",
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: p.size,
-            height: p.size,
-            borderRadius: "50%",
-            backgroundColor: p.color,
-            opacity: 0,
-            animation: `hpParticle ${p.duration}s ease-in-out ${p.delay}s infinite`,
-            boxShadow: `0 0 6px ${p.color}`,
-          }}
-        />
+const INK = "#151412";
+const PAPER = "#F4ECDA";
+
+// Each cloud is a cluster of circles [cx, cy, r] drawn as one outlined shape.
+const CLOUDS: [number, number, number][][] = [
+  [[150, 92, 40], [205, 72, 50], [265, 92, 40], [210, 108, 45]],
+  [[-20, 300, 90], [80, 250, 110], [200, 280, 85], [290, 322, 60], [130, 335, 90], [20, 345, 70]],
+  [[430, 150, 60], [500, 115, 75], [590, 130, 65], [655, 165, 45], [540, 172, 70], [460, 182, 50]],
+  [[560, 400, 80], [660, 350, 105], [790, 330, 120], [920, 360, 100], [1010, 410, 70], [780, 425, 110], [650, 432, 80], [900, 432, 85]],
+  [[1050, 140, 55], [1120, 100, 80], [1220, 120, 70], [1290, 160, 50], [1170, 166, 70], [1090, 176, 45]],
+  [[1260, 330, 80], [1360, 280, 110], [1470, 310, 95], [1400, 362, 90], [1300, 382, 60]],
+];
+
+const InkClouds = () => (
+  <svg
+    className="prophet-clouds"
+    viewBox="0 0 1440 520"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <pattern id="prophet-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke={INK} strokeWidth="0.9" />
+      </pattern>
+      <filter id="prophet-rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" />
+      </filter>
+      {CLOUDS.map((c, i) => (
+        <clipPath id={`prophet-cloud-${i}`} key={i}>
+          {c.map(([x, y, r], j) => (
+            <circle key={j} cx={x} cy={y} r={r} />
+          ))}
+        </clipPath>
       ))}
-    </div>
-  );
-};
+    </defs>
+    <g filter="url(#prophet-rough)">
+      {CLOUDS.map((c, i) => {
+        const dots = (props: React.SVGProps<SVGCircleElement>) =>
+          c.map(([x, y, r], j) => <circle key={j} cx={x} cy={y} r={r} {...props} />);
+        return (
+          <g key={i}>
+            {/* outline of the whole cloud */}
+            <g>{dots({ fill: PAPER, stroke: INK, strokeWidth: 4.5 })}</g>
+            <g>{dots({ fill: PAPER })}</g>
+            {/* hatch shading, kept to the lower part by the lifted cream copy */}
+            <g>{dots({ fill: "url(#prophet-hatch)" })}</g>
+            <g clipPath={`url(#prophet-cloud-${i})`}>
+              <g transform="translate(-12 -34)">
+                <g>{dots({ fill: PAPER, stroke: INK, strokeWidth: 2.4 })}</g>
+                <g>{dots({ fill: PAPER })}</g>
+              </g>
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+);
+
+const Ornament = () => (
+  <div className="prophet-ornament" aria-hidden="true">
+    <i />
+  </div>
+);
 
 const Stat = ({ num, suffix, label }: { num: number; suffix: string; label: string }) => {
   return (
-    <div className="text-center">
-      <div
-        style={{
-          fontFamily: '"Luckiest Guy", cursive',
-          fontSize: "clamp(28px, 8.5vw, 48px)",
-          lineHeight: 1,
-          background: "linear-gradient(135deg, #DD5013, #D97706)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-        }}
-      >
+    <div className="text-center px-1">
+      <div className="prophet-stat-num">
         {num}
         {suffix}
       </div>
-      <div
-        className="mt-2 text-xs tracking-wider sm:tracking-widest uppercase"
-        style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', opacity: 0.75 }}
-      >
-        {label}
-      </div>
+      <div className="prophet-kicker prophet-stat-label">{label}</div>
     </div>
   );
 };
@@ -239,7 +256,10 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   return (
     <div
       ref={ref}
+      data-reveal
       style={{
+        height: "100%",
+        minWidth: 0,
         opacity: 1,
         transform: inView ? "translateY(0)" : "translateY(30px)",
         transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
@@ -250,147 +270,95 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 };
 
-const WorldCard = ({ emoji, title, text }: { emoji: string; title: string; text: string }) => {
-  const [hover, setHover] = useState(false);
+// The emoji stays in the data. On the page it is shown as a plain ink ornament.
+const WorldCard = ({ title, text }: { emoji: string; title: string; text: string }) => {
   return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        backgroundColor: hover ? "rgba(68,123,190,0.08)" : "rgba(255,255,255,0.03)",
-        border: `1px solid ${hover ? "#447BBE" : "rgba(68,123,190,0.15)"}`,
-        borderRadius: 16,
-        padding: 28,
-        transform: hover ? "translateY(-4px)" : "translateY(0)",
-        boxShadow: hover ? "0 12px 32px rgba(68,123,190,0.15)" : "none",
-        transition: "all 0.25s ease",
-      }}
-    >
-      <div style={{ fontSize: 40, marginBottom: 12 }}>{emoji}</div>
-      <h3
-        className="text-[#F1F5F9] mb-2"
-        style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 800, fontSize: 18 }}
-      >
-        {title}
-      </h3>
-      <p
-        style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', fontSize: 14, lineHeight: 1.7 }}
-      >
-        {text}
-      </p>
+    <div className="prophet-card">
+      <div style={{ maxWidth: 120, marginBottom: 16 }}>
+        <Ornament />
+      </div>
+      <h3 className="mb-2">{title}</h3>
+      <p>{text}</p>
     </div>
   );
 };
 
 const TimelineEvent = ({
-  emoji,
   text,
   side,
   index,
+  number,
+  meta,
 }: {
   emoji: string;
   text: string;
   side: "left" | "right";
   index: number;
+  number: number;
+  meta: string;
 }) => {
   const { ref, inView } = useInView<HTMLDivElement>(0.15);
-  const [hover, setHover] = useState(false);
   const delay = (index % 8) * 0.08;
   const translate = inView ? "translateY(0)" : "translateY(6px)";
+  // Split at the dash so the first part is the headline. Every word is still shown.
+  const cut = text.indexOf(" — ");
+  const head = cut === -1 ? text : text.slice(0, cut);
+  const sub = cut === -1 ? null : text.slice(cut + 1);
   return (
     <div
       ref={ref}
+      data-reveal
       className={`relative md:w-1/2 ${side === "left" ? "md:pr-12 md:self-start" : "md:pl-12 md:self-end md:ml-auto"}`}
       style={{
+        minWidth: 0,
         opacity: 1,
         transform: translate,
         transition: `opacity 0.5s ease ${delay}s, transform 0.5s ease ${delay}s`,
       }}
     >
-      {/* Pulsing dot on center line */}
+      {/* Ink dot on the center rule */}
+      <div className="prophet-dot hidden md:block" style={{ [side === "left" ? "right" : "left"]: "-5px" }} />
       <div
-        className="hidden md:block absolute top-5"
+        className="prophet-moment"
         style={{
-          width: 12,
-          height: 12,
-          borderRadius: "50%",
-          backgroundColor: "#DD5013",
-          [side === "left" ? "right" : "left"]: "-49px",
-          animation: "hpPulse 2s infinite",
-          boxShadow: "0 0 0 3px #0A0F1A",
-        }}
-      />
-      <div
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-        className="flex items-start gap-3"
-        style={{
-          backgroundColor: hover ? "rgba(221,80,19,0.05)" : "rgba(255,255,255,0.025)",
-          border: `1px solid ${hover ? "#DD5013" : "rgba(68,123,190,0.12)"}`,
-          borderRadius: 12,
-          padding: "16px 20px",
-          maxWidth: 380,
           marginLeft: side === "right" ? "auto" : undefined,
           marginRight: side === "left" ? "auto" : undefined,
-          transform: hover ? "translateY(-2px)" : "translateY(0)",
-          transition: "all 0.2s ease",
         }}
       >
-        <span style={{ fontSize: 20, lineHeight: 1.2, marginRight: 4 }}>{emoji}</span>
-        <span style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', fontSize: 14, lineHeight: 1.6 }}>
-          {text}
+        <span className="prophet-tape" aria-hidden="true" />
+        <span className="prophet-mark" aria-hidden="true">
+          {number}
+        </span>
+        <span className="prophet-moment-text">
+          <span className="prophet-moment-head">{head}</span>{" "}
+          {sub ? (
+            <span className="prophet-moment-sub">{sub}</span>
+          ) : (
+            <span className="prophet-moment-sub" data-meta aria-hidden="true">
+              {meta}
+            </span>
+          )}
         </span>
       </div>
     </div>
   );
 };
 
-const BookCard = ({ dot, title, tag, n }: { dot: string; title: string; tag: string; n: number }) => {
-  const [hover, setHover] = useState(false);
+const BookCard = ({ title, tag, n }: { dot: string; title: string; tag: string; n: number }) => {
   return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className="flex flex-col"
-      style={{
-        backgroundColor: hover ? "rgba(68,123,190,0.08)" : "rgba(255,255,255,0.03)",
-        border: `1px solid ${hover ? "#447BBE" : "rgba(68,123,190,0.15)"}`,
-        borderRadius: 12,
-        padding: 20,
-        minWidth: 220,
-        transform: hover ? "translateY(-4px)" : "translateY(0)",
-        boxShadow: hover ? "0 12px 32px rgba(68,123,190,0.15)" : "none",
-        transition: "all 0.25s ease",
-      }}
-    >
-      <div
-        style={{
-          width: 14,
-          height: 14,
-          borderRadius: "50%",
-          backgroundColor: dot,
-          marginBottom: 14,
-          boxShadow: `0 0 12px ${dot}66`,
-        }}
-      />
-      <h3
-        className="text-[#F1F5F9] mb-1"
-        style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 700, fontSize: 16 }}
-      >
+    <div className="prophet-card flex flex-col" style={{ padding: 20, minWidth: 220 }}>
+      <span className="prophet-mark" aria-hidden="true" style={{ marginBottom: 14 }}>
+        {n}
+      </span>
+      <h3 className="mb-1" style={{ fontSize: 19 }}>
         {title}
       </h3>
-      <p
-        className="italic mb-4"
-        style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', fontSize: 13, opacity: 0.85 }}
-      >
-        {tag}
-      </p>
+      <p className="italic mb-4">{tag}</p>
       <a
         href={`https://www.amazon.com/s?k=harry+potter+${n}+book`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-auto font-semibold hover:underline"
-        style={{ color: "#DD5013", fontSize: 13 }}
+        className="prophet-link mt-auto"
       >
         Find on Amazon →
       </a>
@@ -440,189 +408,66 @@ const HarryPotter = () => {
   };
 
   return (
-    <div className="min-h-screen relative" style={{ backgroundColor: "#0A0F1A" }}>
+    <div className="prophet">
       <Helmet>
         <title>Harry Potter World — Zain Adtani</title>
         <meta name="description" content="Seven books. One journey. Every moment that mattered." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&display=swap"
+        />
       </Helmet>
 
-      <style>{`
-        @keyframes funFloatBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-        @keyframes hpParticle {
-          0% { opacity: 0; transform: translateY(0); }
-          20% { opacity: 1; }
-          100% { opacity: 0; transform: translateY(-120px); }
-        }
-        @keyframes hpPulse {
-          0% { box-shadow: 0 0 0 0 rgba(221,80,19,0.5), 0 0 0 3px #0A0F1A; }
-          70% { box-shadow: 0 0 0 8px rgba(221,80,19,0), 0 0 0 3px #0A0F1A; }
-          100% { box-shadow: 0 0 0 0 rgba(221,80,19,0), 0 0 0 3px #0A0F1A; }
-        }
-        @keyframes hpChevron {
-          0%,100% { transform: translateY(0); }
-          50% { transform: translateY(8px); }
-        }
-        @keyframes hpFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      `}</style>
-
-      {/* Atmospheric fog overlays */}
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 0% 0%, rgba(68,123,190,0.08), transparent 50%), radial-gradient(circle at 100% 100%, rgba(221,80,19,0.05), transparent 50%)",
-          zIndex: 1,
-        }}
-      />
-
-      <div className="relative" style={{ zIndex: 2 }}>
+      <div className="prophet-body">
         {/* Back button */}
         <div className="container mx-auto px-6 max-w-6xl pt-6 absolute top-0 left-0 right-0" style={{ zIndex: 10 }}>
-          <Link to="/" className="font-sans font-medium text-[15px]" style={{ color: "#447BBE" }}>
+          <Link to="/" className="prophet-back">
             ← Back to Home
           </Link>
         </div>
 
         {/* SECTION 1: HERO */}
-        <section className="relative w-full overflow-hidden" style={{ height: "100vh" }}>
-          <img
-            src={harryPotterImg}
-            alt="Harry Potter World"
-            className="absolute inset-0 w-full h-full"
-            style={{ objectFit: "cover", objectPosition: "center top" }}
-          />
-          {/* Layer 1 */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: "linear-gradient(to bottom, rgba(10,15,26,0.3), rgba(10,15,26,0.95))",
-            }}
-          />
-          {/* Layer 2 */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: "linear-gradient(to right, rgba(68,123,190,0.15), transparent)",
-            }}
-          />
-          {/* Layer 3 */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: "radial-gradient(circle at center, transparent 40%, rgba(10,15,26,0.6) 100%)",
-            }}
-          />
-          {/* Layer 4 */}
-          <Particles />
+        <section className="prophet-hero">
+          <InkClouds />
 
           {/* Content */}
-          <div
-            className="absolute inset-x-0 px-6 text-center"
-            style={{ top: "60%", transform: "translateY(-50%)" }}
-          >
-            <p
-              style={{
-                color: "#447BBE",
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                letterSpacing: "0.3em",
-                fontSize: 12,
-                opacity: 0,
-                animation: "hpFadeIn 0.6s ease 0.3s forwards",
-              }}
-            >
+          <div className="prophet-hero-inner">
+            <p className="prophet-kicker prophet-hero-kicker-rule prophet-fade" style={{ animationDelay: "0.3s" }}>
               ✦ THE WIZARDING WORLD ✦
             </p>
-            <h1
-              className="mt-4"
-              style={{
-                fontFamily: '"Luckiest Guy", cursive',
-                color: "#FFFFFF",
-                fontSize: "clamp(48px, 8vw, 80px)",
-                lineHeight: 1.05,
-                textShadow: "0 0 40px rgba(68,123,190,0.6), 0 0 80px rgba(68,123,190,0.3)",
-                opacity: 0,
-                animation: "hpFadeIn 0.6s ease 0.5s forwards",
-              }}
-            >
-              HARRY POTTER WORLD
+            <h1 className="prophet-title prophet-fade" style={{ animationDelay: "0.5s" }}>
+              Harry Potter World
             </h1>
-            <p
-              className="mt-5 max-w-2xl mx-auto italic"
-              style={{
-                color: "#E9E4A6",
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                fontSize: 20,
-                opacity: 0,
-                animation: "hpFadeIn 0.6s ease 0.7s forwards",
-              }}
-            >
+            <p className="prophet-tagline prophet-fade" style={{ animationDelay: "0.7s" }}>
               Seven books. One journey. Every moment that mattered.
             </p>
             <div
-              className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
-              style={{
-                opacity: 0,
-                animation: "hpFadeIn 0.6s ease 0.9s forwards",
-              }}
+              className="prophet-fade mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+              style={{ animationDelay: "0.9s" }}
             >
-              <button
-                onClick={() => scrollTo("timeline")}
-                className="font-bold text-white transition-transform duration-200 hover:scale-105"
-                style={{
-                  background: "linear-gradient(135deg, #DD5013, #D97706)",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  padding: "14px 32px",
-                  borderRadius: 999,
-                  boxShadow: "0 0 24px rgba(221,80,19,0.4)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 36px rgba(221,80,19,0.6)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 24px rgba(221,80,19,0.4)";
-                }}
-              >
+              <button onClick={() => scrollTo("timeline")} className="prophet-btn">
                 Explore the Timeline →
               </button>
-              <button
-                onClick={() => scrollTo("books")}
-                className="rounded-full bg-white px-7 py-3 font-bold text-[#17253A] hover:bg-[#E9E4A6]"
-              >
+              <button onClick={() => scrollTo("books")} className="prophet-btn prophet-btn-outline">
                 Find the Books →
               </button>
             </div>
           </div>
 
           {/* Scroll indicator */}
-          <button
-            onClick={() => scrollTo("stats")}
-            aria-label="Scroll down"
-            className="absolute left-1/2 -translate-x-1/2 cursor-pointer"
-            style={{
-              bottom: 28,
-              color: "#E9E4A6",
-              fontSize: 28,
-              background: "transparent",
-              border: "none",
-              animation: "hpChevron 1.6s ease-in-out infinite",
-            }}
-          >
+          <button onClick={() => scrollTo("stats")} aria-label="Scroll down" className="prophet-scroll">
             ↓
           </button>
         </section>
 
+        {/* Masthead rule */}
+        <div className="prophet-rule-double" role="presentation" />
+
         {/* SECTION 2: STATS BAR */}
-        <section
-          id="stats"
-          className="w-full"
-          style={{
-            backgroundColor: "rgba(68,123,190,0.06)",
-            borderTop: "1px solid rgba(68,123,190,0.15)",
-            borderBottom: "1px solid rgba(68,123,190,0.15)",
-            padding: "40px 16px",
-          }}
-        >
-          <div className="container mx-auto max-w-6xl px-0 grid grid-cols-3 gap-3 sm:gap-8 [&>*]:min-w-0">
+        <section id="stats" className="prophet-stats w-full">
+          <div className="prophet-stats-grid container mx-auto max-w-6xl px-0 grid grid-cols-3">
             {STATS.map((s) => (
               <Stat key={s.label} num={s.num} suffix={s.suffix} label={s.label} />
             ))}
@@ -633,24 +478,11 @@ const HarryPotter = () => {
         <section id="world" className="py-20">
           <div className="container mx-auto px-6 max-w-6xl">
             <FadeUp>
-              <p
-                className="text-center text-xs uppercase font-semibold"
-                style={{
-                  color: "#447BBE",
-                  letterSpacing: "0.2em",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                }}
-              >
-                The Wizarding World
-              </p>
-              <h2
-                className="text-center mt-3 text-[#F1F5F9]"
-                style={{ fontFamily: '"Luckiest Guy", cursive', fontSize: "clamp(32px, 5vw, 48px)" }}
-              >
-                Before the Timeline. The World Itself.
-              </h2>
+              <p className="prophet-kicker">The Wizarding World</p>
+              <h2 className="prophet-headline mt-3">Before the Timeline. The World Itself.</h2>
+              <hr className="prophet-rule-short" />
             </FadeUp>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 [&>*]:min-w-0">
               {WORLD_CARDS.map((c, i) => (
                 <FadeUp key={c.title} delay={i * 0.05}>
                   <WorldCard {...c} />
@@ -661,60 +493,35 @@ const HarryPotter = () => {
         </section>
 
         {/* SECTION 4: TIMELINE */}
-        <section id="timeline" className="py-20">
+        <section id="timeline" className="pt-20 pb-10">
           <div className="container mx-auto px-6 max-w-6xl">
             <FadeUp>
-              <p
-                className="text-center text-xs uppercase font-semibold"
-                style={{
-                  color: "#DD5013",
-                  letterSpacing: "0.2em",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                }}
-              >
-                The Complete Story
-              </p>
-              <h2
-                className="text-center mt-3 text-[#F1F5F9]"
-                style={{ fontFamily: '"Luckiest Guy", cursive', fontSize: "clamp(32px, 5vw, 48px)" }}
-              >
-                Every Moment. In Order.
-              </h2>
+              <p className="prophet-kicker">The Complete Story</p>
+              <h2 className="prophet-headline mt-3">Every Moment. In Order.</h2>
+              <hr className="prophet-rule-short" />
             </FadeUp>
+          </div>
 
-            <div className="mt-16 relative">
-              {/* Center line */}
-              <div
-                className="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
-                style={{ width: 2, backgroundColor: "rgba(68,123,190,0.4)" }}
-              />
-              <div className="flex flex-col gap-8">
-                {BOOKS.map((book, bi) => {
-                  let evIdx = 0;
-                  return (
-                    <div key={book.label} className="flex flex-col gap-6">
-                      {/* Book header */}
-                      <FadeUp>
-                        <div className="flex justify-center relative" style={{ zIndex: 2 }}>
-                          <div
-                            style={{
-                              backgroundColor: "#0A0F1A",
-                              border: "1px solid #447BBE",
-                              borderRadius: 999,
-                              padding: "8px 24px",
-                              color: "#447BBE",
-                              fontFamily: '"Plus Jakarta Sans", sans-serif',
-                              fontWeight: 700,
-                              fontSize: 12,
-                              letterSpacing: "0.15em",
-                            }}
-                          >
-                            {book.label}
-                          </div>
-                        </div>
-                      </FadeUp>
-                      {/* Events */}
-                      <div className="flex flex-col gap-6">
+          <div className="mt-16 flex flex-col">
+            {BOOKS.map((book, bi) => {
+              let evIdx = 0;
+              const [bookNumber, ...rest] = book.label.split(" — ");
+              const bookTitle = rest.join(" — ");
+              return (
+                <div key={book.label}>
+                  {/* Book header band */}
+                  <FadeUp>
+                    <div className="prophet-band" role="heading" aria-level={3} aria-label={book.label}>
+                      <div className="prophet-kicker">{bookNumber}</div>
+                      <div className="prophet-band-title">{bookTitle}</div>
+                      <Ornament />
+                    </div>
+                  </FadeUp>
+                  {/* Events */}
+                  <div className="container mx-auto px-6 max-w-6xl">
+                    <div className="relative py-12">
+                      <div className="prophet-line hidden md:block" />
+                      <div className="flex flex-col gap-8 md:gap-6">
                         {book.events.map((e, i) => {
                           const globalIdx = bi * 100 + evIdx++;
                           const side: "left" | "right" = i % 2 === 0 ? "left" : "right";
@@ -725,15 +532,17 @@ const HarryPotter = () => {
                               text={e.text}
                               side={side}
                               index={globalIdx}
+                              number={i + 1}
+                              meta={bookTitle.toLowerCase()}
                             />
                           );
                         })}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -741,77 +550,26 @@ const HarryPotter = () => {
         <section id="chapter-songs" className="py-20">
           <div className="container mx-auto px-6 max-w-6xl">
             <FadeUp>
-              <p
-                className="text-center text-xs uppercase font-semibold"
-                style={{
-                  color: "#447BBE",
-                  letterSpacing: "0.2em",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                }}
-              >
-                Book 1: The Philosopher's Stone
-              </p>
-              <h2
-                className="text-center mt-3 text-[#F1F5F9]"
-                style={{ fontFamily: '"Luckiest Guy", cursive', fontSize: "clamp(32px, 5vw, 48px)" }}
-              >
-                Chapter Songs
-              </h2>
-              <p
-                className="text-center mt-4 max-w-2xl mx-auto"
-                style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', fontSize: 15, lineHeight: 1.7 }}
-              >
+              <p className="prophet-kicker">Book 1: The Philosopher's Stone</p>
+              <h2 className="prophet-headline mt-3">Chapter Songs</h2>
+              <p className="prophet-lede mt-4 max-w-2xl mx-auto">
                 A custom song for each chapter. Play it while you read.
               </p>
             </FadeUp>
 
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 [&>*]:min-w-0">
               {CHAPTER_SONGS.map((song, i) => (
                 <FadeUp key={song.chapter} delay={i * 0.05}>
-                  <div
-                    style={{
-                      backgroundColor: "rgba(255,255,255,0.03)",
-                      border: "1px solid rgba(68,123,190,0.15)",
-                      borderRadius: 16,
-                      padding: 24,
-                    }}
-                  >
-                    <div
-                      style={{
-                        color: "#DD5013",
-                        fontFamily: '"Plus Jakarta Sans", sans-serif',
-                        fontWeight: 700,
-                        fontSize: 12,
-                        letterSpacing: "0.15em",
-                        textTransform: "uppercase",
-                        marginBottom: 6,
-                      }}
-                    >
+                  <div className="prophet-card" style={{ padding: 24 }}>
+                    <div className="prophet-kicker" style={{ textAlign: "left", marginBottom: 6 }}>
                       Chapter {song.chapter}
                     </div>
-                    <h3
-                      className="text-[#F1F5F9] mb-2"
-                      style={{ fontFamily: '"Plus Jakarta Sans", sans-serif', fontWeight: 800, fontSize: 20 }}
-                    >
-                      {song.title}
-                    </h3>
-                    <p
-                      className="mb-4"
-                      style={{ color: "#E9E4A6", fontFamily: '"DM Sans", sans-serif', fontSize: 14, lineHeight: 1.7 }}
-                    >
-                      {song.summary}
-                    </p>
-                    <div
-                      style={{
-                        borderRadius: 12,
-                        overflow: "hidden",
-                        border: "1px solid rgba(68,123,190,0.2)",
-                      }}
-                    >
+                    <h3 className="mb-2">{song.title}</h3>
+                    <p className="mb-4">{song.summary}</p>
+                    <div className="prophet-embed">
                       <iframe
                         src={song.embedUrl}
                         title={`Chapter ${song.chapter}: ${song.title}`}
-                        style={{ width: "100%", height: 160, border: 0, display: "block" }}
                         loading="lazy"
                         allow="autoplay"
                       />
@@ -824,37 +582,17 @@ const HarryPotter = () => {
         </section>
 
         {/* SECTION 5: BOOKS */}
-        <section
-          id="books"
-          className="py-20"
-          style={{
-            backgroundColor: "rgba(221,80,19,0.03)",
-            borderTop: "1px solid rgba(221,80,19,0.1)",
-          }}
-        >
+        <section id="books" className="prophet-books py-20">
           <div className="container mx-auto px-6 max-w-6xl">
             <FadeUp>
-              <p
-                className="text-center text-xs uppercase font-semibold"
-                style={{
-                  color: "#DD5013",
-                  letterSpacing: "0.2em",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                }}
-              >
-                Read the Series
-              </p>
-              <h2
-                className="text-center mt-3 text-[#F1F5F9]"
-                style={{ fontFamily: '"Luckiest Guy", cursive', fontSize: "clamp(32px, 5vw, 48px)" }}
-              >
-                Start at Book One. Don't Skip.
-              </h2>
+              <p className="prophet-kicker">Read the Series</p>
+              <h2 className="prophet-headline mt-3">Start at Book One. Don't Skip.</h2>
+              <hr className="prophet-rule-short" />
             </FadeUp>
 
             <div className="mt-12">
               {/* Horizontal scroll on mobile, grid on desktop */}
-              <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-5 [&>*]:min-w-0">
                 {BOOK_CARDS.map((b) => (
                   <BookCard key={b.title} {...b} />
                 ))}
@@ -875,13 +613,7 @@ const HarryPotter = () => {
                     href="https://www.amazon.com/s?k=harry+potter+complete+box+set"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-white transition-transform duration-200 hover:scale-105"
-                    style={{
-                      backgroundColor: "#DD5013",
-                      fontFamily: '"Plus Jakarta Sans", sans-serif',
-                      padding: "14px 32px",
-                      borderRadius: 999,
-                    }}
+                    className="prophet-btn"
                   >
                     Get the Full Box Set →
                   </a>
@@ -889,32 +621,12 @@ const HarryPotter = () => {
                     href="https://www.audible.com/search?keywords=harry+potter+jim+dale"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold transition-colors duration-200"
-                    style={{
-                      border: "2px solid #447BBE",
-                      color: "#447BBE",
-                      padding: "12px 30px",
-                      borderRadius: 999,
-                      fontFamily: '"Plus Jakarta Sans", sans-serif',
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "#447BBE";
-                      (e.currentTarget as HTMLElement).style.color = "#FFFFFF";
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.background = "transparent";
-                      (e.currentTarget as HTMLElement).style.color = "#447BBE";
-                    }}
+                    className="prophet-btn prophet-btn-outline"
                   >
                     Listen on Audible →
                   </a>
                 </div>
-                <p
-                  className="italic text-sm"
-                  style={{ color: "rgba(233,228,166,0.5)", fontFamily: '"DM Sans", sans-serif' }}
-                >
-                  Jim Dale's narration. Unmatched.
-                </p>
+                <p className="prophet-note">Jim Dale's narration. Unmatched.</p>
               </div>
             </FadeUp>
           </div>
@@ -923,40 +635,14 @@ const HarryPotter = () => {
         {/* SECTION 6: CLOSING QUOTE */}
         <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-6 max-w-4xl text-center relative">
-            <span
-              aria-hidden
-              className="absolute select-none pointer-events-none"
-              style={{
-                top: -40,
-                left: 0,
-                color: "rgba(68,123,190,0.15)",
-                fontSize: 200,
-                lineHeight: 1,
-                fontFamily: 'Georgia, serif',
-                zIndex: 0,
-              }}
-            >
+            <span aria-hidden className="prophet-quote-mark">
               &ldquo;
             </span>
             <FadeUp>
-              <p
-                className="italic relative"
-                style={{
-                  color: "#E9E4A6",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  fontSize: "clamp(20px, 3vw, 28px)",
-                  lineHeight: 1.5,
-                  zIndex: 1,
-                }}
-              >
+              <p className="prophet-quote">
                 "It is our choices that show what we truly are, far more than our abilities."
               </p>
-              <p
-                className="mt-4 text-sm relative"
-                style={{ color: "rgba(233,228,166,0.5)", zIndex: 1 }}
-              >
-                — Albus Dumbledore
-              </p>
+              <p className="prophet-kicker prophet-quote-by">— Albus Dumbledore</p>
             </FadeUp>
           </div>
         </section>
@@ -969,24 +655,9 @@ const HarryPotter = () => {
         onMouseEnter={() => setShowTip(true)}
         onMouseLeave={() => setShowTip(false)}
       >
-        {showTip && (
-          <div
-            className="absolute left-1/2 -translate-x-1/2 -top-10 whitespace-nowrap rounded-full text-white text-xs font-semibold"
-            style={{ backgroundColor: "#DD5013", padding: "6px 12px" }}
-          >
-            I open at the close
-          </div>
-        )}
-        <div
-          className="cursor-pointer transition-transform duration-200 hover:scale-[1.3]"
-          style={{
-            fontSize: 48,
-            lineHeight: 1,
-            animation: "funFloatBounce 1.5s ease-in-out infinite",
-          }}
-          aria-label="Golden snitch"
-        >
-          ✨
+        {showTip && <div className="prophet-tip">I open at the close</div>}
+        <div className="prophet-snitch" aria-label="Golden snitch">
+          ✦
         </div>
       </div>
 
@@ -994,22 +665,9 @@ const HarryPotter = () => {
       <button
         onClick={toggleAudio}
         aria-label={audioPlaying ? "Turn ambient sound off" : "Turn ambient sound on"}
-        className="fixed font-bold text-white transition-transform duration-200 hover:scale-105"
-        style={{
-          bottom: 100,
-          right: 88,
-          zIndex: 50,
-          background: "linear-gradient(135deg, #DD5013, #D97706)",
-          fontFamily: '"Plus Jakarta Sans", sans-serif',
-          fontSize: 12,
-          padding: "10px 16px",
-          borderRadius: 999,
-          border: "none",
-          boxShadow: "0 0 20px rgba(221,80,19,0.4)",
-          letterSpacing: "0.05em",
-        }}
+        className="prophet-sound"
       >
-        {audioPlaying ? "🔊 Sound On" : "🔇 Sound Off"}
+        {audioPlaying ? "Sound On" : "Sound Off"}
       </button>
     </div>
   );
