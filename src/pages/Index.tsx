@@ -19,7 +19,7 @@ import {
 
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ZLetterFeed } from "@/components/ZLetterFeed";
-import { MinimalHeader, MinimalHero, useNpTheme } from "@/components/home/MinimalHome";
+import { MinimalHeader, MinimalHero } from "@/components/home/MinimalHome";
 import { AppsSection } from "@/components/home/AppsSection";
 import { Button } from "@/components/ui/button";
 import { BOOKS } from "@/data/books";
@@ -234,7 +234,6 @@ function SubStatus({ state }: { state: SubState }) {
 }
 
 const Index = () => {
-  const [theme, setTheme] = useNpTheme();
   const [mainSub, setMainSub] = useState<SubState>({ kind: "idle" });
   const handleSub = (e: React.FormEvent<HTMLFormElement>, set: (s: SubState) => void) => {
     e.preventDefault();
@@ -261,7 +260,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className={theme === "dark" ? "theme-dark page-warm" : "page-warm"}>
+    <div className="page-warm">
       <div id="top" />
       <Helmet>
         <title>Zain Adtani | AI Consultant · Author · Licensed Financial Professional</title>
@@ -280,8 +279,8 @@ const Index = () => {
       </Helmet>
       <BooksJsonLd />
 
-      <div className={theme === "dark" ? "np np-dark" : "np"}>
-        <MinimalHeader theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
+      <div className="np">
+        <MinimalHeader />
         <MinimalHero />
       </div>
 
@@ -296,7 +295,7 @@ const Index = () => {
           <ScrollReveal>
             <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
               {VISITOR_PATHS.map(({ icon: Icon, title, body, cta, to }, i) => (
-                <div key={title} className={`bubble tilt-card flex flex-col p-7 ${i === 0 ? "bg-[#0A0F1A] text-white lg:col-span-5" : i === 1 ? "lg:col-span-7" : "lg:col-span-12 md:flex-row md:items-center md:gap-6"}`} onMouseMove={tiltMove} onMouseLeave={tiltLeave}>
+                <div key={title} className={`bubble tilt-card flex flex-col p-7 ${i === 0 ? "bg-[#0A0F1A] text-white lg:col-span-5" : i === 1 ? "lg:col-span-7" : "lg:col-span-12"}`} onMouseMove={tiltMove} onMouseLeave={tiltLeave}>
                   <span className={`inline-flex h-14 w-14 items-center justify-center rounded-full ${i === 0 ? "bg-[#E9E4A6] text-[#0A0F1A]" : "bg-[#E9E4A6] text-[#DD5013]"}`}>
                     <Icon className="h-7 w-7" aria-hidden="true" />
                   </span>
@@ -346,8 +345,8 @@ const Index = () => {
           />
           <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
             {AMAZON_BOOKS.map((book, i) => (
-              <ScrollReveal key={book.asin}>
-                <div className={`bubble card-lift flex h-full flex-col items-center p-6 text-center ${i === 2 ? "lg:col-span-12 lg:flex-row lg:items-center lg:gap-8 lg:text-left" : "lg:col-span-6"}`}>
+              <ScrollReveal key={book.asin} className={i === 2 ? "h-full lg:col-span-12" : "h-full lg:col-span-6"}>
+                <div className={`bubble card-lift flex h-full flex-col items-center p-6 text-center ${i === 2 ? "lg:flex-row lg:items-center lg:gap-8 lg:text-left" : ""}`}>
                   <div className="cover-stage w-[148px] shrink-0">
                     <img
                       src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.LZZZZZZZ.jpg`}
@@ -371,7 +370,7 @@ const Index = () => {
                     href={`https://www.amazon.com/dp/${book.asin}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-cta w-full mt-5"
+                    className={i === 2 ? "btn-cta mt-5 w-full lg:mt-0 lg:w-auto lg:shrink-0" : "btn-cta w-full mt-5"}
                   >
                     Get It on Amazon — {book.price}
                   </a>
