@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
-import { MinimalHeader } from "@/components/home/MinimalHome";
 
 interface ResourcePost {
   category: string;
@@ -107,7 +106,6 @@ export default function Resources() {
         <link rel="canonical" href="https://zainadtani.com/resources" />
       </Helmet>
 
-      <MinimalHeader />
 
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-4">
         <div className="bubble p-6 md:p-8">

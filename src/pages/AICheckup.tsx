@@ -42,7 +42,7 @@ function ReportCard({ report }: { report: typeof SAMPLE_REPORTS[number] }) {
 
 export default function AICheckup() {
   const steps = [
-    { title: "Tell us your business name.", text: "Fill in the short form with your business name, city, and trade. It takes about a minute, and it is free." },
+    { title: "Tell us your business name.", text: "Tap the button and fill in the short form with your business name, city, and trade. It takes about a minute, and it is free." },
     { title: "We research by hand.", text: "We study your public online presence the way a new customer would find you: your website, your Google listing and reviews, your social pages, and how you show up in AI search." },
     { title: "Your report card arrives.", text: `Within ${CHECKUP_DELIVERY_BUSINESS_DAYS} business day you get your grades, your three biggest gaps in plain words, and the fix spelled out. Yours to keep either way.` },
   ];

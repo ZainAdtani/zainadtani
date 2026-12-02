@@ -7,9 +7,9 @@ const WHATSAPP_URL = "https://wa.me/14698447354";
 const CALENDLY_URL = "https://calendly.com/zkadtani";
 
 const inputClass =
-  "w-full bg-card border border-[#447BBE]/20 focus:border-[#447BBE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] rounded-[10px] px-4 py-3.5 text-[15px] text-white placeholder:text-[#5C6570] font-sans transition-colors";
+  "w-full bg-card border border-[#447BBE]/20 focus:border-[#447BBE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] rounded-[10px] px-4 py-3.5 text-[15px] text-foreground placeholder:text-[#5C6570] font-sans transition-colors";
 
-const labelClass = "block text-[13px] font-semibold text-white/75 mb-1.5 font-sans";
+const labelClass = "block text-[13px] font-semibold text-muted-foreground mb-1.5 font-sans";
 
 const scrollTo = (id: string) => {
   const el = document.getElementById(id);
@@ -23,7 +23,7 @@ const Connect = () => {
   const [protState, protHandleSubmit] = useForm("mnjyeeyj");
 
   return (
-    <div className="min-h-screen bg-background text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <Helmet>
         <title>Connect with Zain Adtani | Income Opportunity & Family Protection</title>
         <meta
@@ -35,12 +35,12 @@ const Connect = () => {
       {/* HERO */}
       <section className="container mx-auto px-4 pt-20 pb-16 max-w-5xl">
         <h1
-          className="font-display text-[56px] md:text-[88px] leading-[0.95] text-white text-center"
+          className="font-display text-[56px] md:text-[88px] leading-[0.95] text-foreground text-center"
           style={{ }}
         >
           Let's Talk.
         </h1>
-        <p className="mt-6 font-sans text-[17px] md:text-[19px] text-white/70 text-center max-w-2xl mx-auto" style={{ lineHeight: 1.75 }}>
+        <p className="mt-6 font-sans text-[17px] md:text-[19px] text-muted-foreground text-center max-w-2xl mx-auto" style={{ lineHeight: 1.75 }}>
           Whether you're looking for a second income or want to protect what your family has built — you're in the right place. Pick what fits you.
         </p>
 
@@ -51,10 +51,10 @@ const Connect = () => {
             className="text-left bg-card border-2 border-[#447BBE] rounded-[16px] p-7 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(10,15,26,0.10)] transition-all duration-300"
           >
             <div className="text-[12px] tracking-[0.18em] font-semibold text-[#447BBE] mb-3">OPTION 1</div>
-            <h3 className="font-display-sans font-extrabold text-[24px] text-white mb-2">
+            <h3 className="font-display-sans font-extrabold text-[24px] text-foreground mb-2">
               I Want a Second Income
             </h3>
-            <p className="font-sans text-[15px] text-white/65 leading-relaxed">
+            <p className="font-sans text-[15px] text-muted-foreground leading-relaxed">
               Learn how to build a licensed financial services business part-time. No experience required.
             </p>
           </button>
@@ -65,10 +65,10 @@ const Connect = () => {
             className="text-left bg-card border-2 border-[#DD5013] rounded-[16px] p-7 pb-12 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(221,80,19,0.25)] transition-all duration-300"
           >
             <div className="text-[12px] tracking-[0.18em] font-semibold text-[#DD5013] mb-3">OPTION 2</div>
-            <h3 className="font-display-sans font-extrabold text-[24px] text-white mb-2">
+            <h3 className="font-display-sans font-extrabold text-[24px] text-foreground mb-2">
               I Want to Protect My Family
             </h3>
-            <p className="font-sans text-[15px] text-white/65 leading-relaxed">
+            <p className="font-sans text-[15px] text-muted-foreground leading-relaxed">
               Life insurance, wills, and trusts. Simple education, no pressure.
             </p>
           </button>
@@ -80,15 +80,15 @@ const Connect = () => {
       {/* OPPORTUNITY */}
       <WhatHappensNext />
 
-      <section id="opportunity" className="container mx-auto px-4 py-20 max-w-4xl scroll-mt-24">
+      <section id="opportunity" className="container mx-auto px-4 py-10 max-w-4xl scroll-mt-24">
         <div className="text-[12px] tracking-[0.22em] font-semibold text-[#447BBE] mb-4">INCOME OPPORTUNITY</div>
         <h2
-          className="font-display text-[40px] md:text-[56px] leading-[1] text-white"
+          className="font-display text-[40px] md:text-[56px] leading-[1] text-foreground"
           style={{ letterSpacing: "-0.5px", }}
         >
           Build something of your own. On your terms.
         </h2>
-        <p className="mt-6 font-sans text-[17px] text-white/70 max-w-2xl" style={{ lineHeight: 1.75 }}>
+        <p className="mt-6 font-sans text-[17px] text-muted-foreground max-w-2xl" style={{ lineHeight: 1.75 }}>
           I'm a licensed financial services agent and educator. I help people from all backgrounds start a part-time business helping families protect themselves financially. No sales background needed. Mentor-led. Legit.
         </p>
 
@@ -100,7 +100,7 @@ const Connect = () => {
           ].map((b) => (
             <div key={b.t} className="bg-card border border-[#447BBE]/40 rounded-[12px] p-5">
               <div className="font-display-sans font-extrabold text-[18px] text-[#D97706] mb-1">{b.t}</div>
-              <div className="font-sans text-[14px] text-white/65 leading-snug">{b.d}</div>
+              <div className="font-sans text-[14px] text-muted-foreground leading-snug">{b.d}</div>
             </div>
           ))}
         </div>
@@ -110,7 +110,7 @@ const Connect = () => {
           {oppState.succeeded ? (
             <div className="py-8 text-center">
               <div className="font-display-sans font-extrabold text-[22px] text-[#D97706] mb-2">Got it.</div>
-              <p className="font-sans text-[16px] text-white/75">
+              <p className="font-sans text-[16px] text-muted-foreground">
                 I'll reach out personally within 24 hours. — Zain
               </p>
             </div>
@@ -157,7 +157,7 @@ const Connect = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center font-sans font-semibold text-[14px] text-white border border-[#447BBE] px-5 py-3 rounded-[10px] hover:bg-[#447BBE]/10 transition-colors"
+                  className="btn-secondary"
                 >
                   💬 Text Me on WhatsApp
                 </a>
@@ -165,7 +165,7 @@ const Connect = () => {
                   href={CALENDLY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center font-sans font-semibold text-[14px] text-white border border-[#447BBE] px-5 py-3 rounded-[10px] hover:bg-[#447BBE]/10 transition-colors"
+                  className="btn-cta"
                 >
                   📅 Book a Call Instead
                 </a>
@@ -178,15 +178,15 @@ const Connect = () => {
       <div className="max-w-4xl mx-auto border-t border-white/10" />
 
       {/* PROTECTION */}
-      <section id="protection" className="container mx-auto px-4 py-20 max-w-4xl scroll-mt-24">
+      <section id="protection" className="container mx-auto px-4 py-10 max-w-4xl scroll-mt-24">
         <div className="text-[12px] tracking-[0.22em] font-semibold text-[#DD5013] mb-4">FAMILY PROTECTION</div>
         <h2
-          className="font-display text-[40px] md:text-[56px] leading-[1] text-white"
+          className="font-display text-[40px] md:text-[56px] leading-[1] text-foreground"
           style={{ letterSpacing: "-0.5px", }}
         >
           Is your family covered if life gets hard?
         </h2>
-        <p className="mt-6 font-sans text-[17px] text-white/70 max-w-2xl" style={{ lineHeight: 1.75 }}>
+        <p className="mt-6 font-sans text-[17px] text-muted-foreground max-w-2xl" style={{ lineHeight: 1.75 }}>
           Most families are one unexpected moment from financial chaos. A simple plan — term life insurance, a will, and a trust — can change everything. I walk you through it, no jargon, no pressure.
         </p>
 
@@ -198,7 +198,7 @@ const Connect = () => {
           ].map((b) => (
             <div key={b.t} className="bg-card border border-[#DD5013]/40 rounded-[12px] p-5">
               <div className="font-display-sans font-extrabold text-[18px] text-[#D97706] mb-1">{b.t}</div>
-              <div className="font-sans text-[14px] text-white/65 leading-snug">{b.d}</div>
+              <div className="font-sans text-[14px] text-muted-foreground leading-snug">{b.d}</div>
             </div>
           ))}
         </div>
@@ -207,7 +207,7 @@ const Connect = () => {
           {protState.succeeded ? (
             <div className="py-8 text-center">
               <div className="font-display-sans font-extrabold text-[22px] text-[#D97706] mb-2">Perfect.</div>
-              <p className="font-sans text-[16px] text-white/75">
+              <p className="font-sans text-[16px] text-muted-foreground">
                 I'll be in touch within 24 hours to walk you through your options. — Zain
               </p>
             </div>
@@ -254,7 +254,7 @@ const Connect = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center font-sans font-semibold text-[14px] text-white border border-[#DD5013] px-5 py-3 rounded-[10px] hover:bg-[#DD5013]/10 transition-colors"
+                  className="btn-secondary"
                 >
                   💬 Text Me on WhatsApp
                 </a>
@@ -262,7 +262,7 @@ const Connect = () => {
                   href={CALENDLY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center font-sans font-semibold text-[14px] text-white border border-[#DD5013] px-5 py-3 rounded-[10px] hover:bg-[#DD5013]/10 transition-colors"
+                  className="btn-cta"
                 >
                   📅 Book a Call Instead
                 </a>
@@ -275,11 +275,11 @@ const Connect = () => {
       <div className="max-w-4xl mx-auto border-t border-white/10" />
 
       {/* WHERE TO FIND ME + FOCUS */}
-      <section className="container mx-auto px-4 py-20 max-w-5xl">
+      <section className="container mx-auto px-4 py-10 max-w-5xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left: Websites & Social */}
           <div className="bg-card border border-[#447BBE]/20 rounded-[16px] p-7">
-            <h2 className="font-display text-[28px] md:text-[32px] leading-none text-white mb-6">
+            <h2 className="font-display text-[28px] md:text-[32px] leading-none text-foreground mb-6">
               Websites &amp; Social
             </h2>
             <ul className="space-y-3.5 font-sans text-[15px]">
@@ -301,7 +301,7 @@ const Connect = () => {
                     href={row.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/75 hover:text-[#447BBE] underline-offset-4 hover:underline transition-colors"
+                    className="text-muted-foreground hover:text-[#447BBE] underline-offset-4 hover:underline transition-colors"
                   >
                     {row.value}
                   </a>
@@ -312,10 +312,10 @@ const Connect = () => {
 
           {/* Right: Focus */}
           <div className="bg-card border border-[#DD5013]/50 rounded-[16px] p-7">
-            <h2 className="font-display text-[28px] md:text-[32px] leading-none text-white mb-6">
+            <h2 className="font-display text-[28px] md:text-[32px] leading-none text-foreground mb-6">
               Focus
             </h2>
-            <ul className="space-y-3.5 font-sans text-[15px] text-white/75">
+            <ul className="space-y-3.5 font-sans text-[15px] text-muted-foreground">
               {[
                 "AI Consulting for small businesses",
                 "Websites, automations & AI workflows",
@@ -336,7 +336,7 @@ const Connect = () => {
       {/* PAGE FOOTER STRIP */}
       <footer className="border-t border-white/10">
         <div className="container mx-auto px-4 py-8 text-center">
-          <p className="font-sans text-[13px] text-white/60">
+          <p className="font-sans text-[13px] text-muted-foreground">
             Zain Adtani · Licensed Financial Professional · TX Life #2787686 · Adtani Education Ventures LLC
           </p>
         </div>

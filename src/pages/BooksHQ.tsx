@@ -26,10 +26,10 @@ import {
 import { ExternalLink, Search, Star } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { BooksJsonLd } from "@/components/BooksJsonLd";
+import libraryCovers from "@/data/library-covers.json";
 import { BOOKS, type BookStatus } from "@/data/books";
 import { AMAZON_BOOKS } from "@/data/myBooks";
 import { BookCover3D } from "@/components/BookCover3D";
-import { findCover } from "@/lib/covers";
 
 const BOOKS_PER_PAGE = 12;
 
@@ -103,7 +103,6 @@ export default function BooksHQ() {
   const debouncedQuery = useDebounced(searchQuery, 150);
   const [statusFilter, setStatusFilter] = useState<BookStatus | "ALL" | "DIGITAL_FILES">("ALL");
   const [sortBy, setSortBy] = useState<SortOption>("title-asc");
-  const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
 
   // Reset to page 1 when filters change
@@ -145,7 +144,7 @@ export default function BooksHQ() {
       }
     });
     return result;
-  }, [debouncedQuery, statusFilter, sortBy, refreshTrigger]);
+  }, [debouncedQuery, statusFilter, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredAndSortedBooks.length / BOOKS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -167,22 +166,6 @@ export default function BooksHQ() {
     }
     return pages;
   }, [totalPages, safePage]);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      for (const b of paginatedBooks) {
-        if (!b.cover) {
-          const url = await findCover({ title: b.title, author: b.author, isbn: (b as any).isbn });
-          if (url && !cancelled) {
-            b.cover = url;
-            setRefreshTrigger((x) => x + 1);
-          }
-        }
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [paginatedBooks]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -209,9 +192,9 @@ export default function BooksHQ() {
           <h2 id="books-i-wrote" className="font-display text-[28px] md:text-[34px] text-center text-foreground mb-6">Books I wrote</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {AMAZON_BOOKS.map((book) => (
-              <div key={book.asin} className="bubble flex flex-col gap-4 p-5 sm:flex-row">
+              <div key={book.asin} className="bubble flex flex-col gap-4 p-5 sm:flex-row md:flex-col">
                 <BookCover3D
-                  src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.LZZZZZZZ.jpg`}
+                  src={`/book-covers/${book.asin}.jpg`}
                   alt={`${book.title} book cover by Zain Adtani`}
                   inside={book.blurb}
                 />
@@ -219,7 +202,7 @@ export default function BooksHQ() {
                   <span className="font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[#2F5C90]">{book.format}</span>
                   <h3 className="font-display text-[17px] leading-tight text-foreground mt-1">{book.title}</h3>
                   <p className="font-sans text-[13px] leading-relaxed text-foreground/75 mt-1 flex-1">{book.blurb}</p>
-                  <a href={`https://www.amazon.com/dp/${book.asin}`} target="_blank" rel="noopener noreferrer" className="btn-cta mt-3 text-[14px]">
+                  <a href={`https://www.amazon.com/dp/${book.asin}`} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 text-[14px]">
                     Get It on Amazon — {book.price}
                   </a>
                 </div>
@@ -260,7 +243,7 @@ export default function BooksHQ() {
               To Read ({bookCounts.TBR})
             </Button>
             <Button 
-              className={statusFilter === "DIGITAL_FILES" ? "bg-red-600 text-white hover:bg-red-700" : "bg-red-600/10 text-red-600 border border-red-600/20 hover:bg-red-600/20"}
+              className={statusFilter === "DIGITAL_FILES" ? "bg-muted text-foreground" : "border border-border bg-card text-muted-foreground hover:bg-muted"}
               onClick={() => setStatusFilter("DIGITAL_FILES")} 
               size="sm"
             >
@@ -289,19 +272,19 @@ export default function BooksHQ() {
         {/* Books Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {paginatedBooks.map((book, index) => {
-            const coverSrc = book.cover || GENERIC_COVER;
+            const coverSrc = book.cover || (libraryCovers as Record<string, string>)[book.id];
             const href = withAffiliate(book.link) || amazonSearchUrl(book.title, book.author);
 
             return (
               <ScrollReveal key={book.id} delay={index * 80}>
               <Card className="bubble overflow-hidden flex flex-col h-full border-0 shadow-[0_14px_36px_rgba(10,15,26,0.08)]">
                 <div className="aspect-[2/3] w-full bg-[#E9E4A6] p-1.5 relative overflow-hidden">
-                  <img
+                  {coverSrc ? <img
                     src={coverSrc}
                     alt={`${book.title} cover`}
                     className="w-full h-full object-cover rounded-sm"
                     onError={(e) => { e.currentTarget.src = GENERIC_COVER; }}
-                  />
+                  /> : <div className="flex h-full flex-col justify-center gap-4 border border-[#9B8B57] bg-[#F4F0DD] p-4 text-center"><strong>{book.title}</strong><span className="text-sm">{book.author}</span></div>}
                 </div>
 
                 <CardContent className="p-4 flex-1 flex flex-col">

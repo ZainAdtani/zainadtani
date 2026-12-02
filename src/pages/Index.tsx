@@ -19,7 +19,7 @@ import {
 
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ZLetterFeed } from "@/components/ZLetterFeed";
-import { MinimalHeader, MinimalHero } from "@/components/home/MinimalHome";
+import { MinimalHero } from "@/components/home/MinimalHome";
 import { AppsSection } from "@/components/home/AppsSection";
 import { BOOKS } from "@/data/books";
 import { AMAZON_BOOKS } from "@/data/myBooks";
@@ -28,13 +28,11 @@ import { BooksJsonLd } from "@/components/BooksJsonLd";
 import {
   NEWSLETTER_HOST,
   NEWSLETTER_NAME,
-  NEWSLETTER_SUBSCRIBE_URL,
   newsletterWithCadence,
   openNewsletterSignup,
 } from "@/data/newsletter";
 import pokemonImg from "@/assets/pokemon-pokedex.png";
 
-const CALENDLY_URL = "https://calendly.com/zkadtani";
 const MISSED_CALL_CALCULATOR_URL = "/missed-call-calculator";
 const OWNER_STRESS_TEST_URL = "/owner-stress-test";
 
@@ -275,9 +273,25 @@ const Index = () => {
       <BooksJsonLd />
 
       <div className="np">
-        <MinimalHeader />
         <MinimalHero />
       </div>
+
+      <section aria-label="Free AI Checkup" className="home-shell">
+          <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <p className="font-sans text-base leading-7 text-[#0A0F1A]">Own a local business? Get a free report card on how you show up on Google and AI search.</p>
+              <p className="mt-1 font-sans text-[14px] leading-6 text-[#0A0F1A]/80">
+                If you want the gaps handled each month, the Local AI Visibility Partner is ${PARTNER_PLAN.monthlyPrice}/month.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2 md:items-end">
+              <Link to="/ai-checkup" className="btn-secondary">Free AI Checkup <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link to="/ai-checkup#partner" className="font-sans text-[14px] font-semibold text-[#2F5C90] underline underline-offset-4">
+                See the ${PARTNER_PLAN.monthlyPrice}/month plan
+              </Link>
+            </div>
+          </div>
+      </section>
 
       {/* 2 — VISITOR PATHS */}
       <section id="how-i-help" className="section-y scroll-mt-20">
@@ -298,31 +312,17 @@ const Index = () => {
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed tone-muted">
                     {body}
                   </p>
-                  <Link to={to} className="btn-cta mt-6 w-full">
+                  <Link to={to} className="btn-secondary mt-6 w-full">
                     {cta}
                   </Link>
                 </div>
               ))}
             </div>
           </ScrollReveal>
-          <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-            <div className="max-w-xl">
-              <p className="font-sans text-base leading-7 text-[#0A0F1A]">Own a local business? Get a free report card on how you show up on Google and AI search.</p>
-              <p className="mt-1 font-sans text-[14px] leading-6 text-[#0A0F1A]/80">
-                If you want the gaps handled each month, the Local AI Visibility Partner is ${PARTNER_PLAN.monthlyPrice}/month.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-2 md:items-end">
-              <Link to="/ai-checkup" className="btn-cta">Free AI Checkup <ArrowRight size={16} aria-hidden="true" /></Link>
-              <Link to="/ai-checkup#partner" className="font-sans text-[14px] font-semibold text-[#2F5C90] underline underline-offset-4">
-                See the ${PARTNER_PLAN.monthlyPrice}/month plan
-              </Link>
-            </div>
-          </div>
+
         </div>
       </section>
 
-      <AppsSection />
 
       {/* 3 — BOOKS */}
       <section id="books" className="section-y scroll-mt-20">
@@ -360,7 +360,7 @@ const Index = () => {
                       href={`https://www.amazon.com/dp/${book.asin}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-cta mt-5"
+                      className="btn-secondary mt-5"
                     >
                       Get It on Amazon — {book.price}
                     </a>
@@ -382,7 +382,7 @@ const Index = () => {
           <form className="flex flex-col gap-3" onSubmit={(e) => handleSub(e, setMainSub)}>
             <label htmlFor="zletterEmail" className="sr-only">Email address</label>
             <input id="zletterEmail" name="email" type="email" placeholder="you@email.com" className="w-full rounded-full bg-white px-4 py-3 text-[16px] text-[#0A0F1A]" />
-            <button type="submit" className="btn-cta">Send Me {NEWSLETTER_NAME}</button>
+            <button type="submit" className="btn-secondary">Send Me {NEWSLETTER_NAME}</button>
             <SubStatus state={mainSub} />
           </form>
         </div>
@@ -395,6 +395,8 @@ const Index = () => {
           <ZLetterFeed />
         </div>
       </section>
+
+      <AppsSection />
 
       {/* 5 — FEATURED CONTENT / DISCOVERY */}
       <section className="section-y">
@@ -421,7 +423,7 @@ const Index = () => {
                     <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/70 mt-1.5 flex-1">
                       {body}
                     </p>
-                    <span className="btn-cta mt-5 self-start">
+                    <span className="btn-secondary mt-5 self-start">
                       Open <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </>
@@ -510,7 +512,7 @@ const Index = () => {
                     <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/70 flex-1">
                       {p.description}
                     </p>
-                    <span className="btn-cta mt-3 self-start">
+                    <span className="btn-secondary mt-3 self-start">
                       Open <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>
@@ -601,7 +603,7 @@ const Index = () => {
               href="https://gamma.app/docs/Master-BOP-75tzizrns082stq"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-cta mt-6"
+              className="btn-secondary mt-6"
             >
               Open the Deck
             </a>
@@ -610,30 +612,7 @@ const Index = () => {
       </section>
 
       {/* 9 — FINAL CTA */}
-      <section id="contact" className="section-y scroll-mt-20">
-        <div className="home-shell home-narrow text-center">
-          <h2 className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading">
-            Ready to build something useful?
-          </h2>
-          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-4">
-            Whether it's a website, a book, or a smarter way to run your business, let's talk. First
-            call is free.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-cta">
-              Book a Call
-            </a>
-            <a
-              href={NEWSLETTER_SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-cta"
-            >
-              Join {NEWSLETTER_NAME}
-            </a>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 };

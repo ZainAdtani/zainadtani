@@ -160,7 +160,7 @@ export default function RothIRAGame() {
 
         {/* STEP 1 */}
         {step === 1 && (
-          <div className="mt-16 animate-fade-in">
+          <div className="mt-5 animate-fade-in">
             <h1 className="text-5xl md:text-7xl mb-6 text-center" style={{ fontFamily: "'Luckiest Guy', cursive", color: HAY, letterSpacing: "1px" }}>
               The Roth IRA Game
             </h1>
@@ -168,6 +168,25 @@ export default function RothIRAGame() {
               A short, honest walkthrough of one of the most powerful retirement accounts available. About 3 minutes.
             </p>
 
+            <div className="text-center">
+              <button
+                onClick={() => setStep(2)}
+                className="rounded-full font-bold transition-transform duration-200 hover:scale-105"
+                style={{
+                  background: `linear-gradient(135deg, ${CTA}, ${ORANGE_ACCENT})`,
+                  color: "#FFFFFF",
+                  padding: "16px 36px",
+                  fontSize: "17px",
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  boxShadow: `0 0 24px rgba(221,80,19,0.4)`,
+                }}
+              >
+                Start the Game →
+              </button>
+              <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif" }}>
+                For education only. Not financial advice. Always do your own research.
+              </p>
+            </div>
             <div className="max-w-2xl mx-auto space-y-5 mb-10" style={{ fontFamily: "'DM Sans', sans-serif", color: "rgba(255,255,255,0.88)", fontSize: "17px", lineHeight: 1.7 }}>
               <div>
                 <h2 className="mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, color: HAY, fontSize: "18px" }}>
@@ -206,25 +225,7 @@ export default function RothIRAGame() {
               </div>
             </div>
 
-            <div className="text-center">
-              <button
-                onClick={() => setStep(2)}
-                className="rounded-full font-bold transition-transform duration-200 hover:scale-105"
-                style={{
-                  background: `linear-gradient(135deg, ${CTA}, ${ORANGE_ACCENT})`,
-                  color: "#FFFFFF",
-                  padding: "16px 36px",
-                  fontSize: "17px",
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  boxShadow: `0 0 24px rgba(221,80,19,0.4)`,
-                }}
-              >
-                Start the Game →
-              </button>
-              <p className="mt-12 text-xs" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'DM Sans', sans-serif" }}>
-                For education only. Not financial advice. Always do your own research.
-              </p>
-            </div>
+
           </div>
         )}
 

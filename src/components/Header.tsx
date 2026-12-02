@@ -40,7 +40,7 @@ const TOP_NAV: NavItem[] = [
       { label: "The Lab", path: "/lab" },
       { label: "Digital Product HQ", path: "/digital-products" },
       { label: "AI Prompt Library", path: "/ai-prompts" },
-      { label: "10 starter prompts", path: "/prompts" },
+      { label: "12 starter prompts", path: "/prompts" },
       { label: "Life Notes", path: "/lifenotes" },
     ],
   },

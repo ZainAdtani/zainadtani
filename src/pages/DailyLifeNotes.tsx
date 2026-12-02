@@ -6,7 +6,7 @@ import { SearchableLifeNotes } from "./LifeNotes";
 
 export default function DailyLifeNotes() {
   const todayIdx = todaysNoteIndex();
-  const order = [todayIdx, ...LIFE_NOTES.map((_, i) => i).filter((i) => i !== todayIdx)];
+  const order = LIFE_NOTES.map((_, i) => i);
   return (
     <div className="bg-background">
       <Helmet>
@@ -31,12 +31,12 @@ export default function DailyLifeNotes() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-white/55">
-                      {isToday ? <span className="text-[#DD5013]">Today's note</span> : `Note ${i + 1}`}
+                    <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      Note {i + 1}{isToday && <span className="text-[#A64212]"> · Today's note</span>}
                     </p>
                     <Link
                       to={notePath(i)}
-                      className="mt-1.5 block font-sans text-[17px] leading-snug text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] rounded"
+                      className="mt-1.5 block font-sans text-[17px] leading-snug text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] rounded"
                     >
                       {LIFE_NOTES[i]}
                     </Link>
@@ -92,10 +92,10 @@ export function LifeNotePage() {
       </Helmet>
       <section className="hero-warm px-5 py-14">
         <article className="mx-auto max-w-xl rounded-2xl border border-[#D97706]/30 bg-card p-7 shadow-sm">
-          <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-white/55">
+          <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {isToday ? <span className="text-[#DD5013]">Today's note</span> : `Life Note ${number}`}
           </p>
-          <h1 className="hero-greeting mt-3 text-[26px] sm:text-[32px] leading-snug text-white">
+          <h1 className="hero-greeting mt-3 text-[26px] sm:text-[32px] leading-snug text-foreground">
             {text}
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-4">

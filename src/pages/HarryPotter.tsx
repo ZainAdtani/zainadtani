@@ -116,10 +116,8 @@ const BOOK_CARDS = [
 
 const STATS = [
   { num: 7, suffix: "", label: "Books" },
-  { num: 8, suffix: "", label: "Films" },
   { num: 1997, suffix: "", label: "First Published" },
   { num: 500, suffix: "M+", label: "Copies Sold" },
-  { num: 195, suffix: "", label: "Countries" },
 ];
 
 const CHAPTER_SONGS = [
@@ -210,24 +208,8 @@ const Particles = () => {
 };
 
 const Stat = ({ num, suffix, label }: { num: number; suffix: string; label: string }) => {
-  const { ref, inView } = useInView<HTMLDivElement>(0.4);
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const duration = 1500;
-    const start = performance.now();
-    let raf: number;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(num * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, num]);
   return (
-    <div ref={ref} className="text-center">
+    <div className="text-center">
       <div
         style={{
           fontFamily: '"Luckiest Guy", cursive',
@@ -239,7 +221,7 @@ const Stat = ({ num, suffix, label }: { num: number; suffix: string; label: stri
           backgroundClip: "text",
         }}
       >
-        {val}
+        {num}
         {suffix}
       </div>
       <div
@@ -258,7 +240,7 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     <div
       ref={ref}
       style={{
-        opacity: inView ? 1 : 0,
+        opacity: 1,
         transform: inView ? "translateY(0)" : "translateY(30px)",
         transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
       }}
@@ -314,13 +296,13 @@ const TimelineEvent = ({
   const { ref, inView } = useInView<HTMLDivElement>(0.15);
   const [hover, setHover] = useState(false);
   const delay = (index % 8) * 0.08;
-  const translate = inView ? "translateX(0)" : `translateX(${side === "left" ? -40 : 40}px)`;
+  const translate = inView ? "translateY(0)" : "translateY(6px)";
   return (
     <div
       ref={ref}
       className={`relative md:w-1/2 ${side === "left" ? "md:pr-12 md:self-start" : "md:pl-12 md:self-end md:ml-auto"}`}
       style={{
-        opacity: inView ? 1 : 0,
+        opacity: 1,
         transform: translate,
         transition: `opacity 0.5s ease ${delay}s, transform 0.5s ease ${delay}s`,
       }}
@@ -604,23 +586,7 @@ const HarryPotter = () => {
               </button>
               <button
                 onClick={() => scrollTo("books")}
-                className="font-semibold transition-colors duration-200"
-                style={{
-                  border: "2px solid #447BBE",
-                  color: "#447BBE",
-                  background: "transparent",
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  padding: "12px 30px",
-                  borderRadius: 999,
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "#447BBE";
-                  (e.currentTarget as HTMLElement).style.color = "#FFFFFF";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "transparent";
-                  (e.currentTarget as HTMLElement).style.color = "#447BBE";
-                }}
+                className="rounded-full bg-white px-7 py-3 font-bold text-[#17253A] hover:bg-[#E9E4A6]"
               >
                 Find the Books →
               </button>
@@ -656,7 +622,7 @@ const HarryPotter = () => {
             padding: "40px 24px",
           }}
         >
-          <div className="container mx-auto max-w-6xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8">
+          <div className="container mx-auto max-w-6xl grid grid-cols-3 gap-8">
             {STATS.map((s) => (
               <Stat key={s.label} num={s.num} suffix={s.suffix} label={s.label} />
             ))}

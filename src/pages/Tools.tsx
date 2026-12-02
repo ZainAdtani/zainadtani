@@ -24,6 +24,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: "claude",
+    iconUrl: "/logos/claude.svg",
     name: "Claude",
     url: "https://claude.ai",
     description: "AI assistant by Anthropic for conversations and tasks",
@@ -52,6 +53,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: "elevenlabs",
+    iconUrl: "/logos/elevenlabs.svg",
     name: "ElevenLabs (TTS)",
     url: "https://elevenlabs.io",
     description: "Realistic text-to-speech and voice cloning",
@@ -355,15 +357,15 @@ function ToolCard({ tool }: { tool: Tool }) {
       href={tool.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block flex-shrink-0 w-[320px] snap-start"
+      className="group block flex-shrink-0 w-full min-w-0 snap-start"
     >
-      <div className="h-[280px] backdrop-blur-md bg-card/90 border border-border rounded-2xl shadow-lg hover:shadow-[0_10px_30px_rgba(10,15,26,0.10)] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 p-8 flex flex-col gap-6">
+      <div className="min-h-[250px] h-full backdrop-blur-md bg-card/90 border border-border rounded-2xl shadow-lg hover:shadow-[0_10px_30px_rgba(10,15,26,0.10)] transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 p-8 flex flex-col gap-6">
         <div className="flex items-start gap-4">
           {getIcon(tool) && (
             <img
               src={getIcon(tool)!}
               alt=""
-              className="w-12 h-12 rounded-xl flex-shrink-0"
+              className="w-12 h-12 object-contain rounded-lg flex-shrink-0"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -371,10 +373,10 @@ function ToolCard({ tool }: { tool: Tool }) {
           )}
           <div className="flex-1 min-w-0">
             <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-2">
-              <span className="truncate">{tool.name}</span>
+              <span className="break-words">{tool.name}</span>
               <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {tool.description}
             </p>
             {tool.id === "delta-emulator" && (
@@ -403,7 +405,7 @@ function ScrollableSection({ section }: { section: { name: string; items: Tool[]
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
-    const scrollAmount = 360;
+    const scrollAmount = (scrollRef.current.querySelector("a")?.getBoundingClientRect().width ?? scrollRef.current.clientWidth) + 16;
     scrollRef.current.scrollBy({
       left: direction === "left" ? -scrollAmount : scrollAmount,
       behavior: "smooth",
@@ -436,7 +438,7 @@ function ScrollableSection({ section }: { section: { name: string; items: Tool[]
         </div>
       </div>
       
-      <div className="relative">
+      <div className="relative px-10 md:px-4">
         {/* Mobile scroll arrows */}
         <Button
           variant="outline"
@@ -457,13 +459,8 @@ function ScrollableSection({ section }: { section: { name: string; items: Tool[]
           <ChevronRight className="h-4 w-4" />
         </Button>
 
-        {/* Gradient fade on edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-        
-        {/* Horizontal scroll container */}
-        <div ref={scrollRef} className="overflow-x-auto scrollbar-hide">
-          <div className="flex gap-6 px-4 pb-4 snap-x snap-mandatory" style={{ paddingLeft: 'max(1rem, calc((100vw - 72rem) / 2))', paddingRight: 'max(1rem, calc((100vw - 72rem) / 2))' }}>
+        <div ref={scrollRef} className="mx-auto max-w-6xl overflow-x-auto snap-x snap-mandatory">
+          <div className="grid grid-flow-col auto-cols-[100%] gap-4 sm:auto-cols-[calc((100%-1rem)/2)] lg:auto-cols-[calc((100%-2rem)/3)]">
             {section.items.map((tool) => (
               <ToolCard key={tool.id} tool={tool} />
             ))}
@@ -592,10 +589,10 @@ export default function Tools() {
                         })()}
                         <div className="flex-1 min-w-0">
                           <h3 className="font-semibold text-foreground flex items-center gap-2 mb-1">
-                            <span className="truncate">{tool.name}</span>
+                            <span className="break-words">{tool.name}</span>
                             <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
                           </h3>
-                          <p className="text-sm text-muted-foreground line-clamp-2">
+                          <p className="text-sm text-muted-foreground">
                             {tool.description}
                           </p>
                           {tool.id === "delta-emulator" && (

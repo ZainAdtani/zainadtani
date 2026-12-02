@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { projects } from "@/data/projects";
-import pokeballBg from "@/assets/pokeball-background.png";
+import pokeballBg from "@/assets/pokemon-pokedex.webp";
 import { TiltCard } from "@/components/motion/TiltCard";
 import pikachu from "@/assets/pikachu.png";
 
@@ -50,8 +50,8 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <ScrollReveal key={project.id} delay={index * 100}>
-            <TiltCard className={`rounded-lg ${project.id === "pokedex" || project.id === "harry-potter-world" ? "wiggle-hover" : ""}`}>
-            <Card className="overflow-hidden">
+            <TiltCard className={`h-full rounded-lg ${project.id === "pokedex" || project.id === "harry-potter-world" ? "wiggle-hover" : ""}`}>
+            <Card className="flex h-full flex-col overflow-hidden">
               {project.id === 'pokedex' ? (
                 <div className="aspect-video w-full overflow-hidden bg-muted relative">
                   <img 
@@ -76,7 +76,7 @@ export default function Projects() {
                 <CardTitle>{project.title}</CardTitle>
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
-              <CardFooter className="flex gap-2">
+              <CardFooter className="mt-auto flex gap-2">
                 <Button asChild className="flex-1 btn-shine btn-glow">
                   <Link to={project.route}>Open</Link>
                 </Button>

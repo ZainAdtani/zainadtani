@@ -98,7 +98,7 @@ export function ZLetterFeed() {
                     {formatDate(item.pubDate)}
                   </p>}
                   <span className="mt-auto pt-3">
-                    <span className="btn-cta">Read →</span>
+                    <span className="btn-secondary">Read →</span>
                   </span>
                 </a>
               ))}
