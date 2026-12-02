@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { TiltCard } from "@/components/motion/TiltCard";
-import pokemonImg from "@/assets/pokemon-pokedex.png";
-import harryPotterImg from "@/assets/harry-potter-world.png";
+import pokemonImg from "@/assets/pokemon-pokedex.webp";
+import harryPotterImg from "@/assets/harry-potter-world.webp";
 
 const PROJECTS = [
   {
@@ -29,7 +29,7 @@ const PROJECTS = [
     title: "AI Songs",
     description:
       "Fun study music made with AI to help you remember tricky topics. Press play and learn.",
-    image: "/images/ai-songs-banner.jpg",
+    image: "/images/projects/ai-songs.webp",
     href: "/projects/ai-songs",
     cta: "Listen Now →",
     badge: "AI Made",
@@ -56,7 +56,7 @@ const Lab = () => {
           <h1 className="font-display font-extrabold text-[40px] md:text-[56px] leading-[1.1] text-[#447BBE] text-center mt-3">
             Not everything has to make money.
           </h1>
-          <p className="font-sans text-[16px] text-white/70 text-center mt-4 max-w-2xl mx-auto">
+          <p className="font-sans text-[16px] text-muted-foreground text-center mt-4 max-w-2xl mx-auto">
             Sometimes I build things because they're cool. Pokémon. Harry Potter. More coming.
           </p>
 
@@ -67,7 +67,7 @@ const Lab = () => {
                 className={`rounded-xl overflow-hidden bg-card border border-[#447BBE]/20 flex flex-col hover:border-[#447BBE] ${p.href === "/pokedex" || p.href === "/harry-potter" ? "wiggle-hover" : ""}`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <img src={p.image} alt={p.title} className="wiggle-target w-full h-full object-cover" loading="lazy" />
+                  <img src={p.image} alt={p.title} className="wiggle-target w-full h-full object-cover" decoding="async" />
                   <span
                     className="absolute top-3 left-3 rounded-full text-white text-xs font-semibold px-3 py-1.5"
                     style={{ backgroundColor: p.badgeBg }}
@@ -76,7 +76,7 @@ const Lab = () => {
                   </span>
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
-                  <h3 className="font-sans font-bold text-xl text-white">{p.title}</h3>
+                  <h3 className="font-sans font-bold text-xl text-foreground">{p.title}</h3>
                   <p className="text-sm text-[#D97706] flex-1">{p.description}</p>
                   <Link
                     to={p.href}

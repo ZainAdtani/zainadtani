@@ -5,6 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AppLayout } from "@/components/AppLayout";
+import { SiteFooter } from "./components/SiteFooter";
+import { ClosingCard } from "./components/ClosingCard";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
@@ -41,7 +43,10 @@ const AiSongs = lazy(() => import("./pages/projects/AiSongs"));
 function PageFallback() {
   return (
     <div className="hero-warm min-h-[50vh]" role="status" aria-live="polite">
-      <span className="sr-only">Loading</span>
+      <div className="home-shell py-12" aria-hidden="true">
+        <div className="mx-auto mb-8 h-9 w-1/2 rounded-full bg-border" />
+        <div className="grid gap-5 md:grid-cols-3">{[1,2,3].map(i => <div key={i} className="bubble space-y-4 p-6"><div className="h-28 rounded-xl bg-muted" /><div className="h-5 w-2/3 rounded bg-border" /><div className="h-3 rounded bg-muted" /></div>)}</div>
+      </div><span className="sr-only">Loading</span>
     </div>
   );
 }
@@ -86,7 +91,7 @@ const App = () => (
       <BrowserRouter>
         <HeadTagCleanup />
         <Routes>
-          <Route path="/kdp-copilot" element={<Suspense fallback={<PageFallback />}><KDPCopilot /></Suspense>} />
+          <Route path="/kdp-copilot" element={<Suspense fallback={<PageFallback />}><KDPCopilot /><ClosingCard /><SiteFooter /></Suspense>} />
           <Route path="/speed" element={<PayRedirect slug="speed-to-lead" />} />
           <Route path="/pay/:slug" element={<PayRedirect />} />
           <Route
@@ -133,6 +138,7 @@ const App = () => (
                   <Route path="/archive" element={<Navigate to="/lifenotes" replace />} />
                   <Route path="/projects/pokedex" element={<Navigate to="/pokedex" replace />} />
                   <Route path="/projects/harry-potter-world" element={<Navigate to="/harry-potter" replace />} />
+                  <Route path="/z-letter" element={<Navigate to="/#z-letter" replace />} />
                   <Route path="/newsletter" element={<Navigate to="/#z-letter" replace />} />
                   <Route path="/the-z-letter" element={<Navigate to="/#z-letter" replace />} />
                   <Route path="/thezletter" element={<Navigate to="/#z-letter" replace />} />

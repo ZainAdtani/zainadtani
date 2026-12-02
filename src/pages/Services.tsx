@@ -54,6 +54,7 @@ const workflowBullets = [
 const offers = [
   {
     name: "Local Visibility Setup",
+    details: ["Local visibility setup", "One-time service"],
     price: "$400",
     cadence: "one time",
     button: "Buy now",
@@ -61,6 +62,7 @@ const offers = [
   },
   {
     name: "Local AI Visibility Partner",
+    details: ["Four social posts per month", "Two website updates", "A 30-minute check-in"],
     price: "$250",
     cadence: "a month",
     button: "Start monthly",
@@ -68,6 +70,7 @@ const offers = [
   },
   {
     name: "Permit Alerts",
+    details: ["Receive updates about permits.", "Monthly subscription"],
     price: "$99",
     cadence: "a month",
     button: "Start monthly",
@@ -76,7 +79,7 @@ const offers = [
 ];
 
 const ctaClass =
-  "inline-block bg-[#DD5013] text-white font-sans font-semibold text-[15px] px-7 py-3.5 rounded-full hover:opacity-90 transition-opacity w-fit";
+  "btn-secondary w-fit";
 
 function FeatureCard({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
@@ -121,7 +124,7 @@ export default function Services() {
           <span className="inline-block text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] bg-[#447BBE]/10 border border-[#447BBE]/20 rounded-full px-4 py-1.5 mb-6">
             REAL WORK. REAL RESULTS.
           </span>
-          <h1 className="font-display font-extrabold text-[48px] md:text-[64px] leading-[1.05] text-[#0A0F1A] mb-6">
+          <h1 className="font-display font-extrabold text-[clamp(2rem,8vw,3rem)] md:text-[64px] leading-[1.05] text-[#0A0F1A] mb-6">
             Let's Build<br />
             <span className="text-[#2F5C90]">Something Real.</span>
           </h1>
@@ -145,7 +148,7 @@ export default function Services() {
 
       {/* Section 2: Service 01 — AI Websites */}
       <section id="ai-consulting" className="scroll-mt-20 px-4 py-6">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="bubble flex flex-col gap-6 p-6 md:p-8">
             <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               SERVICE 01
@@ -172,7 +175,7 @@ export default function Services() {
 
       {/* Section 3: Service 02 — Publish Your Book */}
       <section id="book-publishing" className="scroll-mt-20 px-4 py-6">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="grid grid-cols-1 gap-4 order-2 sm:grid-cols-2 md:order-1">
             {bookCards.map((c) => <FeatureCard key={c.title} {...c} />)}
           </div>
@@ -199,7 +202,7 @@ export default function Services() {
 
       {/* Section 4: Service 03 — AI Workflow Consulting */}
       <section className="px-4 py-6">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="bubble flex flex-col gap-6 p-6 md:p-8">
             <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               SERVICE 03
@@ -263,11 +266,12 @@ export default function Services() {
                   <span className="font-display font-extrabold text-[34px]">{offer.price}</span>
                   <span className="text-[15px] text-[#0A0F1A]/65"> {offer.cadence}</span>
                 </p>
+                <ul className="mt-4 flex-1 list-disc pl-5 text-left text-muted-foreground">{offer.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
                 <a
                   href={offer.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 block w-full text-center bg-[#DD5013] text-white font-sans font-semibold text-[15px] px-7 py-3.5 rounded-full hover:opacity-90 transition-opacity"
+                  className="btn-secondary mt-8 w-full"
                 >
                   {offer.button}
                 </a>
@@ -292,7 +296,7 @@ export default function Services() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 bg-[#DD5013] text-white font-sans font-semibold text-[16px] px-8 py-4 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap"
+            className="shrink-0 bg-[#DD5013] text-white font-sans font-semibold text-[16px] px-8 py-4 rounded-full hover:opacity-90 transition-opacity whitespace-normal"
           >
             Schedule a Free Call →
           </a>

@@ -148,6 +148,7 @@ export default function AIPrompts() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-2">AI Prompt Library ⚡</h1>
+          <a className="text-primary underline" href="/prompts">Start with the collection of 12 starter prompts.</a>
           <p className="text-muted-foreground">Ready to use prompts for study, work, money, and daily life.</p>
         </div>
 

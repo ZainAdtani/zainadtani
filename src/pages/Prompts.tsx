@@ -77,6 +77,7 @@ export default function Prompts() {
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             12 Prompts That Will Change How You Work
           </h1>
+          <a className="text-primary underline" href="/ai-prompts">Explore the searchable AI Prompt Library.</a>
           <p className="text-base md:text-lg text-muted-foreground">
             Steal these. Use them today. No signup required.
           </p>

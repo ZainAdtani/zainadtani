@@ -25,7 +25,7 @@ export function StoryTimeline({ children, className = "" }: { children: ReactNod
       {items.map((child, i) => {
         const reached = progress >= (i + 0.3) / items.length;
         return (
-          <li key={i} className={`relative transition-all duration-500 motion-reduce:transition-none ${reached ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}>
+          <li key={i} className="relative">
             <span aria-hidden="true" className={`absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-[#DD5013] transition-colors ${reached ? "bg-[#DD5013]" : "bg-background"}`} />
             {child}
           </li>

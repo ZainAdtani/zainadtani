@@ -3,7 +3,7 @@ import { NEWSLETTER_HOST, NEWSLETTER_NAME } from "@/data/newsletter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Youtube, Linkedin, Calendar, ExternalLink } from "lucide-react";
-import zainSimba from "@/assets/zain-simba.png";
+import zainSimba from "@/assets/zain-simba.webp";
 import qbBadge from "@/assets/quickbooks-level2-badge.png";
 import awsBadge from "@/assets/aws-cloud-practitioner-badge.png";
 import eagleScoutBadge from "@/assets/eagle-scout-badge.png";
@@ -36,7 +36,7 @@ const About = () => {
         <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12 mb-6">
           <div className="bubble flex justify-center p-6 md:col-span-5">
             <img
-              src={zainSimba}
+              src={zainSimba} fetchPriority="high"
               alt="Zain with Simba"
               className="h-64 w-64 rounded-[26px] object-cover md:h-80 md:w-80"
             />

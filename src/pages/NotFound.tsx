@@ -33,7 +33,7 @@ const NotFound = () => {
           404: Nothing To See Here (Yet)
         </h1>
 
-        <p className="text-lg md:text-xl mb-10 max-w-md mx-auto text-white/80">
+        <p className="text-lg md:text-xl mb-10 max-w-md mx-auto text-muted-foreground">
           This page either moved, got deleted, or never existed. Kind of like a New Year's resolution. Let's get you somewhere real.
         </p>
 
@@ -69,7 +69,7 @@ const NotFound = () => {
           </Button>
         </div>
 
-        <p className="mt-12 text-xs text-white/70">
+        <p className="mt-12 text-xs text-muted-foreground">
           Path: <code className="font-mono">{location.pathname}</code>
         </p>
       </div>

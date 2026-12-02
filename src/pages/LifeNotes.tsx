@@ -69,25 +69,25 @@ export function SearchableLifeNotes() {
           {grouped.map(({ section, notes }) => (
             <div key={section}>
               <h3 className="text-2xl mb-4">{section}</h3>
-              <div className="stagger-list grid gap-4">
+              <div className="stagger-list grid grid-cols-1 gap-4">
                 {notes.map((n, idx) => {
                   const bodyPreview = preview(n.body);
                   const long = isLong(n.body);
                   return (
                     <Card key={`${section}-${idx}`} className="p-5 rounded-2xl border">
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 mb-2">
+                          <div className="flex flex-wrap items-center gap-2 mb-2">
                             {n.tags.map(t => <Badge key={t} variant="outline">{t}</Badge>)}
                           </div>
                           <h3 className="text-lg font-semibold mb-3">{n.title}</h3>
-                          <div className="rounded-xl bg-white/5 text-white border border-white/10 p-3 leading-relaxed whitespace-pre-line">
+                          <div className="rounded-xl bg-white/5 text-foreground border border-white/10 p-3 leading-relaxed whitespace-pre-line">
                             {bodyPreview}
                           </div>
                           {long && (
                             <button
                               onClick={() => setActiveNote(n)}
-                              className="mt-2 text-sm text-[#E9E4A6] hover:underline"
+                              className="mt-2 text-sm text-primary hover:underline"
                             >
                               Continue reading
                             </button>

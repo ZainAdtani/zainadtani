@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FREE_PRODUCTS, PAID_PRODUCTS, STORE_URL, type StoreProduct } from "@/data/products";
-import Logo3D from "@/components/Logo3D";
+import logo from "@/assets/za_logo.png";
 
 function ProductCard({ product, index }: { product: StoreProduct; index: number }) {
   const isFree = product.price === 0;
@@ -33,7 +33,7 @@ function ProductCard({ product, index }: { product: StoreProduct; index: number 
           <p className="text-sm text-muted-foreground line-clamp-3 mb-4">{product.blurb}</p>
 
           <div className="mt-auto">
-            <Button asChild className="w-full">
+            <Button asChild variant="outline" className="btn-secondary w-full">
               <a
                 href={product.url}
                 target="_blank"
@@ -91,7 +91,7 @@ export default function DigitalProductsPage() {
       <header className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4 max-w-6xl text-center">
           <div className="flex justify-center mb-4">
-            <Logo3D />
+            <a href="/" aria-label="Home"><img src={logo} alt="Zain Adtani" width="64" height="64" /></a>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-foreground">Digital Product HQ</h1>
           <p className="text-muted-foreground mt-2 text-lg">
@@ -101,7 +101,7 @@ export default function DigitalProductsPage() {
             {total} {total === 1 ? "product" : "products"}, sold through my Gumroad store
           </p>
           <div className="mt-6">
-            <Button asChild size="lg" className="btn-shine btn-glow">
+            <Button asChild size="lg" variant="outline" className="btn-secondary">
               <a href={STORE_URL} target="_blank" rel="noopener noreferrer">
                 Visit the full store on Gumroad →
               </a>

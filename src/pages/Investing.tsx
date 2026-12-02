@@ -57,7 +57,7 @@ const Investing = () => {
               ].map((item) => (
                 <Card key={item.title} className="p-5 text-center hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-[0_4px_24px_rgba(68,123,190,0.15)] transition-all duration-300 rounded-xl">
                   <item.Icon className="w-10 h-10 text-primary mx-auto mb-3" />
-                  <h3 className="font-bold text-lg mb-1">{item.emoji} {item.title}</h3>
+                  <h3 className="font-bold text-lg mb-1">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </Card>
               ))}

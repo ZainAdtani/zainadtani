@@ -23,7 +23,7 @@ const STEPS: Record<string, { title: string; links: NextLink[] }> = {
     ],
   },
   "/ai-checkup": {
-    title: "More for a local business",
+    title: "Book a call to discuss your next step",
     links: [
       { label: "Missed Call Calculator", to: "/missed-call-calculator" },
       { label: "Owner Stress Test", to: "/owner-stress-test" },
@@ -31,7 +31,7 @@ const STEPS: Record<string, { title: string; links: NextLink[] }> = {
     ],
   },
   "/missed-call-calculator": {
-    title: "Keep going",
+    title: "Get your Free AI Checkup",
     links: [
       { label: "Owner Stress Test", to: "/owner-stress-test" },
       { label: "Free AI Checkup", to: "/ai-checkup" },
@@ -39,8 +39,9 @@ const STEPS: Record<string, { title: string; links: NextLink[] }> = {
     ],
   },
   "/owner-stress-test": {
-    title: "What to look at next",
+    title: "Get your Free AI Checkup",
     links: [
+      { label: "Free AI Checkup", to: "/ai-checkup" },
       { label: "Missed Call Calculator", to: "/missed-call-calculator" },
       { label: "Family protection", to: "/family-protection-gap" },
       { label: "Book a call", to: CALENDLY },
