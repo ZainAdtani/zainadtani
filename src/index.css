@@ -447,17 +447,7 @@ body.hide-floating-controls button[aria-label="Back to top"] {
   .bento-issues > :nth-child(n + 4) { grid-column: span 2; }
 }
 
-/* Optional dark mode. Same brand colors, navy page, lighter navy bubbles. */
-.theme-dark { background: #0A0F1A; color: #FFFFFF; }
-.theme-dark .bubble:not(.bubble-navy):not(.bubble-hay),
-.theme-dark .surface-card { background: #162033; color: #FFFFFF; border-color: rgba(233, 228, 166, 0.18); }
-.theme-dark .tone-heading,
-.theme-dark .tone-muted,
-.theme-dark .eyebrow { color: #E9E4A6; }
-.theme-dark .bubble :is(h1, h2, h3, p, li, span):not(.btn-cta):not(.btn-cta *) { color: inherit; }
-
 .np { --np-bg: 45 42% 94%; --np-fg: 222 44% 7%; --np-muted: 222 15% 32%; background: transparent; color: #0A0F1A; font-family: "DM Sans", sans-serif; }
-.np.np-dark { --np-bg: 222 44% 7%; --np-fg: 0 0% 100%; --np-muted: 55 60% 78%; background: transparent; color: #FFFFFF; }
 .np-serif, .np-h { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 .np-h { font-size: 20px; letter-spacing: 0.01em; }
 .np-muted { color: hsl(var(--np-muted)); }
@@ -467,7 +457,6 @@ body.hide-floating-controls button[aria-label="Back to top"] {
 .np-link-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
 .np a:focus-visible, .np button:focus-visible, .np input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .np-toggle { display: inline-flex; padding: 6px; color: inherit; background: none; border: 0; }
-.np-dark .np-portrait { filter: none; }
 #lovable-badge,
 a[aria-label="Edit with Lovable"],
 .lovable-badge { display: none !important; }

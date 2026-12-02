@@ -1,19 +1,7 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon } from "lucide-react";
 import headshot from "@/assets/zain-headshot.png";
+import treePhoto from "@/assets/zain-tree.jpg";
 import { LIFE_NOTES, todaysNoteIndex } from "@/data/lifeNotes";
-
-export type NpTheme = "dark" | "light";
-const KEY = "home-theme";
-
-export function useNpTheme() {
-  const [theme, setTheme] = useState<NpTheme>(() =>
-    typeof window !== "undefined" && localStorage.getItem(KEY) === "dark" ? "dark" : "light",
-  );
-  useEffect(() => { localStorage.setItem(KEY, theme); }, [theme]);
-  return [theme, setTheme] as const;
-}
 
 const NAV = [
   { label: "Services", to: "/services" },
@@ -23,24 +11,18 @@ const NAV = [
   { label: "The Z Letter", to: "/#z-letter" },
 ];
 
-export function MinimalHeader({ theme, onToggle }: { theme: NpTheme; onToggle: () => void }) {
+export function MinimalHeader() {
   return (
     <header className="sticky top-0 z-40 px-4 py-3">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 rounded-[28px] bg-white px-3 py-2 shadow-[0_10px_28px_rgba(10,15,26,0.08)] sm:rounded-full sm:px-4">
-        <div className="flex w-full items-center justify-between sm:w-auto">
+        <div className="flex w-full items-center sm:w-auto">
           <Link to="/" className="font-display text-[18px] text-[#0A0F1A]">Zain Adtani</Link>
-          <button type="button" onClick={onToggle} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="pill-nav inline-flex sm:hidden">
-            {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
-          </button>
         </div>
         <nav aria-label="Main" className="flex flex-wrap items-center justify-center gap-1 text-[14px]">
           {NAV.map((n) => (
             <a key={n.label} href={n.to} className="pill-nav inline-flex">{n.label}</a>
           ))}
           <a href="https://calendly.com/zkadtani" target="_blank" rel="noopener noreferrer" className="btn-cta !px-4 !py-2 text-[14px]">Book a Call</a>
-          <button type="button" onClick={onToggle} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="pill-nav hidden sm:inline-flex">
-            {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
-          </button>
         </nav>
       </div>
     </header>
@@ -74,7 +56,10 @@ export function MinimalHero() {
     <section className="mx-auto max-w-6xl px-4 pb-6 pt-2">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="bubble relative flex flex-col items-center gap-6 p-6 md:flex-row md:p-8 lg:col-span-7">
-          <img src={headshot} alt="Zain Adtani" className="h-44 w-44 shrink-0 rounded-[26px] object-cover shadow-[0_12px_28px_rgba(10,15,26,0.12)] md:h-56 md:w-52" width={640} height={640} fetchPriority="high" />
+          <div className="flex shrink-0 gap-3">
+            <img src={headshot} alt="Zain Adtani" className="h-44 w-32 rounded-[26px] object-cover shadow-[0_12px_28px_rgba(10,15,26,0.12)] md:h-56 md:w-40" width={640} height={640} fetchPriority="high" />
+            <img src={treePhoto} alt="Zain Adtani by a Christmas tree" className="h-44 w-32 rounded-[26px] object-cover shadow-[0_12px_28px_rgba(10,15,26,0.12)] md:h-56 md:w-40" width={900} height={1200} loading="lazy" />
+          </div>
           <div>
             <p className="eyebrow">Hey friends</p>
             <h1 className="mt-1 text-[42px] leading-none text-[#0A0F1A] md:text-[56px]">
