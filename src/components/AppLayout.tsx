@@ -92,7 +92,8 @@ function LayoutShell({ children }: { children: ReactNode }) {
       <ReadingProgressBar />
       {/* Single document scroll — no nested scroll container, so reveal effects
           and full-page rendering always see real viewport intersections. */}
-      <div className="min-h-screen flex flex-col w-full bg-background">
+      <div className="min-h-screen flex flex-col w-full bg-[#F7F4E8]">
+
         {!isHome && <Header />}
 
         <main className="flex-1 w-full">{children}</main>

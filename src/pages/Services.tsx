@@ -76,15 +76,15 @@ const offers = [
 ];
 
 const ctaClass =
-  "inline-block bg-[#DD5013] text-white font-display font-semibold text-[15px] px-7 py-3.5 rounded-[10px] hover:opacity-90 transition-opacity w-fit";
+  "inline-block bg-[#DD5013] text-white font-sans font-semibold text-[15px] px-7 py-3.5 rounded-full hover:opacity-90 transition-opacity w-fit";
 
 function FeatureCard({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
-    <div className="bg-card border border-[#447BBE]/20 rounded-2xl p-6 flex gap-4 items-start hover:border-[#447BBE]/40 transition-colors">
+    <div className="bubble flex items-start gap-4 p-6">
       <span className="text-2xl shrink-0">{icon}</span>
       <div>
-        <h3 className="font-display font-bold text-[16px] text-white mb-1">{title}</h3>
-        <p className="font-sans text-[14px] text-white/65 leading-relaxed">{body}</p>
+        <h3 className="font-display font-bold text-[16px] text-[#0A0F1A] mb-1">{title}</h3>
+        <p className="font-sans text-[14px] text-[#0A0F1A]/65 leading-relaxed">{body}</p>
       </div>
     </div>
   );
@@ -93,15 +93,15 @@ function FeatureCard({ icon, title, body }: { icon: string; title: string; body:
 function Bullet({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="text-[#447BBE] mt-0.5 text-[16px] shrink-0">✓</span>
-      <span className="font-sans text-[15px] text-white/65">{children}</span>
+      <span className="text-[#2F5C90] mt-0.5 text-[16px] shrink-0">✓</span>
+      <span className="font-sans text-[15px] text-[#0A0F1A]/65">{children}</span>
     </div>
   );
 }
 
 export default function Services() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F7F4E8]">
       <Helmet>
         <title>Services — AI Consulting & Book Coaching | Zain Adtani</title>
         <meta
@@ -115,44 +115,46 @@ export default function Services() {
       </Helmet>
 
       {/* Section 1: Hero */}
-      <section className="bg-background pt-16 pb-20 text-center">
+      <section className="px-4 pt-10 pb-6 text-center">
+        <div className="bubble mx-auto max-w-4xl px-6 py-12">
         <div className="max-w-4xl mx-auto px-6">
-          <span className="inline-block text-[11px] font-medium tracking-widest uppercase text-[#447BBE] bg-[#447BBE]/10 border border-[#447BBE]/20 rounded-full px-4 py-1.5 mb-6">
+          <span className="inline-block text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] bg-[#447BBE]/10 border border-[#447BBE]/20 rounded-full px-4 py-1.5 mb-6">
             REAL WORK. REAL RESULTS.
           </span>
-          <h1 className="font-display font-extrabold text-[48px] md:text-[64px] leading-[1.05] text-white mb-6">
+          <h1 className="font-display font-extrabold text-[48px] md:text-[64px] leading-[1.05] text-[#0A0F1A] mb-6">
             Let's Build<br />
-            <span className="text-[#447BBE]">Something Real.</span>
+            <span className="text-[#2F5C90]">Something Real.</span>
           </h1>
-          <p className="font-sans text-[18px] text-white/65 max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="font-sans text-[18px] text-[#0A0F1A]/65 max-w-2xl mx-auto mb-10 leading-relaxed">
             I work with small businesses and creators who are done waiting. Whether it's a website, a book, or a smarter workflow — I get it done fast and I get it done right.
           </p>
           <a
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-[#DD5013] text-white font-display font-semibold text-[16px] px-8 py-4 rounded-[12px] hover:opacity-90 transition-opacity"
+            className="inline-block bg-[#DD5013] text-white font-sans font-semibold text-[16px] px-8 py-4 rounded-full hover:opacity-90 transition-opacity"
           >
             Book a Free Call →
           </a>
-          <p className="font-sans text-[13px] text-white/55 mt-4">
+          <p className="font-sans text-[13px] text-[#0A0F1A]/55 mt-4">
             No pitch. No pressure. 30 minutes. That's it.
           </p>
+        </div>
         </div>
       </section>
 
       {/* Section 2: Service 01 — AI Websites */}
-      <section id="ai-consulting" className="bg-background py-24 border-t border-[#447BBE]/20 scroll-mt-20">
+      <section id="ai-consulting" className="scroll-mt-20 px-4 py-6">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div className="flex flex-col gap-6">
-            <span className="text-[11px] font-medium tracking-widest uppercase text-[#447BBE] font-sans">
+          <div className="bubble flex flex-col gap-6 p-6 md:p-8">
+            <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               SERVICE 01
             </span>
-            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-white">
+            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-[#0A0F1A]">
               Your Website.<br />Built in Two Weeks.<br />
-              <span className="text-[#447BBE]">Not Two Months.</span>
+              <span className="text-[#2F5C90]">Not Two Months.</span>
             </h2>
-            <p className="font-sans text-[16px] text-white/65 leading-relaxed max-w-md">
+            <p className="font-sans text-[16px] text-[#0A0F1A]/65 leading-relaxed max-w-md">
               Most small businesses are running on outdated sites or no site at all. I fix that. Fast. I use AI tools and modern design to build you a clean, mobile-first website that actually converts. You show up with the vision. I handle everything else.
             </p>
             <div className="flex flex-col gap-3">
@@ -162,27 +164,27 @@ export default function Services() {
               Get Started →
             </a>
           </div>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {websiteCards.map((c) => <FeatureCard key={c.title} {...c} />)}
           </div>
         </div>
       </section>
 
       {/* Section 3: Service 02 — Publish Your Book */}
-      <section id="book-publishing" className="bg-background py-24 border-t border-[#447BBE]/20 scroll-mt-20">
+      <section id="book-publishing" className="scroll-mt-20 px-4 py-6">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div className="grid grid-cols-1 gap-4 order-2 md:order-1">
+          <div className="grid grid-cols-1 gap-4 order-2 sm:grid-cols-2 md:order-1">
             {bookCards.map((c) => <FeatureCard key={c.title} {...c} />)}
           </div>
-          <div className="flex flex-col gap-6 order-1 md:order-2">
-            <span className="text-[11px] font-medium tracking-widest uppercase text-[#447BBE] font-sans">
+          <div className="bubble order-1 flex flex-col gap-6 p-6 md:order-2 md:p-8">
+            <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               SERVICE 02
             </span>
-            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-white">
+            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-[#0A0F1A]">
               Your Story<br />Belongs on<br />
-              <span className="text-[#447BBE]">Amazon.</span>
+              <span className="text-[#2F5C90]">Amazon.</span>
             </h2>
-            <p className="font-sans text-[16px] text-white/65 leading-relaxed max-w-md">
+            <p className="font-sans text-[16px] text-[#0A0F1A]/65 leading-relaxed max-w-md">
               You have a book inside you. You just haven't finished it yet. I help everyday people write, format, and publish their first book on Amazon — Kindle, paperback, and audiobook. Done with you, not just for you. I've done it. I'll show you exactly how.
             </p>
             <div className="flex flex-col gap-3">
@@ -196,17 +198,17 @@ export default function Services() {
       </section>
 
       {/* Section 4: Service 03 — AI Workflow Consulting */}
-      <section className="bg-background py-24 border-t border-[#447BBE]/20">
+      <section className="px-4 py-6">
         <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-          <div className="flex flex-col gap-6">
-            <span className="text-[11px] font-medium tracking-widest uppercase text-[#447BBE] font-sans">
+          <div className="bubble flex flex-col gap-6 p-6 md:p-8">
+            <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               SERVICE 03
             </span>
-            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-white">
+            <h2 className="font-display font-extrabold text-[40px] md:text-[48px] leading-[1.1] text-[#0A0F1A]">
               Stop Doing<br />What AI Can<br />
-              <span className="text-[#447BBE]">Do Better.</span>
+              <span className="text-[#2F5C90]">Do Better.</span>
             </h2>
-            <p className="font-sans text-[16px] text-white/65 leading-relaxed max-w-md">
+            <p className="font-sans text-[16px] text-[#0A0F1A]/65 leading-relaxed max-w-md">
               You're spending hours every week on tasks that could be automated in an afternoon. I come in, audit your workflow, identify the leaks, and build you a custom AI system using Claude, Notion, and automation tools. One session can realistically save you 5 to 10 hours every week.
             </p>
             <div className="flex flex-col gap-3">
@@ -216,19 +218,19 @@ export default function Services() {
               Book a Workflow Audit →
             </a>
           </div>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {workflowCards.map((c) => <FeatureCard key={c.title} {...c} />)}
           </div>
         </div>
       </section>
 
-      <section id="local-visibility" className="bg-background py-16 border-t border-[#447BBE]/20 scroll-mt-20">
+      <section id="local-visibility" className="scroll-mt-20 px-4 py-6">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="font-sans text-[12px] font-semibold tracking-[0.14em] uppercase text-[#447BBE]">Local businesses</p>
-          <h2 className="font-display font-extrabold text-[32px] md:text-[40px] leading-[1.1] text-white mt-3">
+          <p className="font-sans text-[12px] font-semibold tracking-[0.14em] uppercase text-[#2F5C90]">Local businesses</p>
+          <h2 className="font-display font-extrabold text-[32px] md:text-[40px] leading-[1.1] text-[#0A0F1A] mt-3">
             See how you show up online
           </h2>
-          <p className="font-sans text-[16px] text-white/75 mt-4 leading-relaxed">
+          <p className="font-sans text-[16px] text-[#0A0F1A]/75 mt-4 leading-relaxed">
             The free AI checkup is a report card on your website, Google reviews, social pages, and AI search.
             If you want that work handled each month, the Local AI Visibility Partner is ${PARTNER_PLAN.monthlyPrice}/month.
           </p>
@@ -240,13 +242,13 @@ export default function Services() {
       </section>
 
       {/* Work with me — pricing */}
-      <section id="work-with-me" className="bg-background py-20 border-t border-[#447BBE]/20 scroll-mt-20">
+      <section id="work-with-me" className="scroll-mt-20 px-4 py-6">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-[11px] font-medium tracking-widest uppercase text-[#447BBE] font-sans">
+            <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
               WORK WITH ME
             </span>
-            <h2 className="font-display font-extrabold text-[36px] md:text-[44px] leading-[1.1] text-white mt-3">
+            <h2 className="font-display font-extrabold text-[36px] md:text-[44px] leading-[1.1] text-[#0A0F1A] mt-3">
               Simple offers. Clear prices.
             </h2>
           </div>
@@ -254,18 +256,18 @@ export default function Services() {
             {offers.map((offer) => (
               <div
                 key={offer.name}
-                className="bg-card border border-[#447BBE]/20 rounded-2xl p-8 flex flex-col text-center hover:border-[#447BBE]/40 transition-colors"
+                className="bubble flex flex-col p-8 text-center"
               >
-                <h3 className="font-display font-bold text-[22px] text-white">{offer.name}</h3>
-                <p className="mt-4 font-sans text-white">
+                <h3 className="font-display font-bold text-[22px] text-[#0A0F1A]">{offer.name}</h3>
+                <p className="mt-4 font-sans text-[#0A0F1A]">
                   <span className="font-display font-extrabold text-[34px]">{offer.price}</span>
-                  <span className="text-[15px] text-white/65"> {offer.cadence}</span>
+                  <span className="text-[15px] text-[#0A0F1A]/65"> {offer.cadence}</span>
                 </p>
                 <a
                   href={offer.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 block w-full text-center bg-[#DD5013] text-white font-display font-semibold text-[15px] px-7 py-3.5 rounded-[10px] hover:opacity-90 transition-opacity"
+                  className="mt-8 block w-full text-center bg-[#DD5013] text-white font-sans font-semibold text-[15px] px-7 py-3.5 rounded-full hover:opacity-90 transition-opacity"
                 >
                   {offer.button}
                 </a>
@@ -276,13 +278,13 @@ export default function Services() {
       </section>
 
       {/* Section 5: Not sure strip */}
-      <section className="bg-background py-16 border-t border-[#447BBE]/20">
+      <section className="px-4 py-6">
         <div className="max-w-4xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
-            <h3 className="font-display font-bold text-[28px] text-white mb-2">
+            <h3 className="font-display font-bold text-[28px] text-[#0A0F1A] mb-2">
               Not sure which service fits?
             </h3>
-            <p className="font-sans text-[16px] text-white/65">
+            <p className="font-sans text-[16px] text-[#0A0F1A]/65">
               Book a 30-minute call and we'll figure it out together. First call is always free.
             </p>
           </div>
@@ -290,7 +292,7 @@ export default function Services() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 bg-[#DD5013] text-white font-display font-semibold text-[16px] px-8 py-4 rounded-[12px] hover:opacity-90 transition-opacity whitespace-nowrap"
+            className="shrink-0 bg-[#DD5013] text-white font-sans font-semibold text-[16px] px-8 py-4 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap"
           >
             Schedule a Free Call →
           </a>

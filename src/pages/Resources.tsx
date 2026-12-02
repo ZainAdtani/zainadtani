@@ -1,6 +1,8 @@
+import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { MinimalHeader } from "@/components/home/MinimalHome";
+import { Search } from "lucide-react";
+import { MinimalHeader, useNpTheme } from "@/components/home/MinimalHome";
 
 interface ResourcePost {
   category: string;
@@ -49,7 +51,7 @@ const POSTS: ResourcePost[] = [
   {
     category: "Free courses",
     title: "Claude Academy",
-    text: "Free courses from Anthropic on Claude, Claude Code and AI agents. The best free classroom I have found.",
+    text: "Free courses from Anthropic on Claude, Claude Code, and practical AI. The best free classroom I have found.",
     link: { label: "Visit Claude Academy", to: "https://academy.claude.com", external: true },
   },
   {
@@ -73,7 +75,7 @@ const POSTS: ResourcePost[] = [
   {
     category: "AI builder",
     title: "Google AI Studio",
-    text: "Describe an app and Google's agent builds it. A fast free way to test an idea.",
+    text: "Describe an app and Google builds it. A fast free way to test an idea.",
     link: { label: "Visit Google AI Studio", to: "https://aistudio.google.com", external: true },
   },
   {
@@ -85,8 +87,18 @@ const POSTS: ResourcePost[] = [
 ];
 
 export default function Resources() {
+  const [theme, setTheme] = useNpTheme();
+  const [query, setQuery] = useState("");
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return POSTS;
+    return POSTS.filter((post) =>
+      [post.title, post.text, post.category, post.link.label].join(" ").toLowerCase().includes(q),
+    );
+  }, [query]);
+
   return (
-    <div className="np min-h-screen">
+    <div className={theme === "dark" ? "theme-dark page-warm min-h-screen" : "page-warm min-h-screen"}>
       <Helmet>
         <title>Resources — Tools, Books & Links I Recommend | Zain Adtani</title>
         <meta name="description" content="A curated library of tools, books, articles, and links Zain Adtani recommends for AI, building small businesses, writing, and personal growth." />
@@ -96,45 +108,59 @@ export default function Resources() {
         <link rel="canonical" href="https://zainadtani.com/resources" />
       </Helmet>
 
-      <MinimalHeader />
+      <MinimalHeader theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
 
-      <main className="mx-auto max-w-2xl px-5 pb-24 pt-6">
-        <h1 className="np-serif text-[34px] leading-tight">Resources</h1>
-        <p className="np-muted mt-3 text-[16px] leading-relaxed">
-          Tools, guides, and finds I actually use or recommend. Newest first.
-        </p>
+      <main className="mx-auto max-w-6xl px-4 pb-24 pt-4">
+        <div className="bubble p-6 md:p-8">
+          <h1 className="text-[40px] leading-none text-[#0A0F1A] md:text-[56px]">Resources</h1>
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#0A0F1A]/70">
+            Tools, guides, and finds I actually use or recommend. Newest first.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative min-w-0 flex-1">
+              <Search aria-hidden="true" className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#447BBE]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search tools, guides, or finds"
+                aria-label="Search resources"
+                className="w-full rounded-full border border-[#447BBE]/20 bg-[#F7F4E8] py-3 pl-11 pr-4 font-sans text-[16px] text-[#0A0F1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE]"
+              />
+            </div>
+            <p className="shrink-0 font-sans text-[14px] font-semibold text-[#0A0F1A]/70">{shown.length} resources</p>
+          </div>
+        </div>
 
-        <ol className="mt-14 space-y-14">
-          {POSTS.map((post, i) => (
-            <li key={post.title} className="flex gap-5">
-              <span className="np-muted np-serif w-8 shrink-0 pt-1 text-right text-[15px]" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <p className="np-muted text-[13px] tracking-wide">
-                  {post.category}
-                </p>
-                <h2 className="np-serif mt-2 text-[22px] leading-snug">{post.title}</h2>
-                <p className="mt-2 text-[16px] leading-relaxed">{post.text}</p>
-                <p className="mt-3 text-[16px]">
-                  {post.link.external ? (
-                    <a href={post.link.to} target="_blank" rel="noopener noreferrer" className="np-link">
-                      {post.link.label}
-                    </a>
-                  ) : (
-                    <Link to={post.link.to} className="np-link">
-                      {post.link.label}
-                    </Link>
-                  )}
-                </p>
-              </div>
-            </li>
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {shown.map((post, i) => (
+            <article key={post.title} className={`bubble flex flex-col p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
+              <p className="font-sans text-[13px] text-[#D97706]">
+                {post.category}
+              </p>
+              <h2 className="mt-2 text-[28px] leading-tight text-[#0A0F1A]">{post.title}</h2>
+              <p className="mt-2 flex-1 text-[16px] leading-relaxed text-[#0A0F1A]/75">{post.text}</p>
+              <p className="mt-4">
+                {post.link.external ? (
+                  <a href={post.link.to} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#447BBE] underline underline-offset-4">
+                    {post.link.label}
+                  </a>
+                ) : (
+                  <Link to={post.link.to} className="font-semibold text-[#447BBE] underline underline-offset-4">
+                    {post.link.label}
+                  </Link>
+                )}
+              </p>
+            </article>
           ))}
-        </ol>
+        </div>
+        {shown.length === 0 && (
+          <p className="bubble mt-4 p-6 text-[#0A0F1A]">No matches. Try a shorter word.</p>
+        )}
 
-        <p className="np-muted mt-20 text-[13px]">
+        <p className="mt-8 text-[13px] text-[#0A0F1A]/60">
           Some finds first seen on{" "}
-          <a href="https://nicksaraev.com/resources" target="_blank" rel="noopener noreferrer" className="np-link">
+          <a href="https://nicksaraev.com/resources" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
             nicksaraev.com/resources
           </a>
           .

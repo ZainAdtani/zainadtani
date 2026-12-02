@@ -66,13 +66,13 @@ export function ZLetterFeed() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search issues"
             aria-label="Search issues by title"
-            className="w-full rounded-full border border-border bg-card py-2.5 pl-9 pr-4 font-sans text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-full rounded-full border border-[#447BBE]/20 bg-white py-3 pl-9 pr-4 font-sans text-[15px] shadow-[0_8px_20px_rgba(10,15,26,0.05)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE]"
           />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="bento-issues">
           {loading
             ? Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="rounded-xl border border-border bg-card p-6 space-y-3">
+                <div key={i} className="bubble p-6 space-y-3">
                   <Skeleton className="h-4 w-3/4" />
                   <Skeleton className="h-3 w-1/3" />
                   <Skeleton className="h-3 w-1/4" />
@@ -84,20 +84,20 @@ export function ZLetterFeed() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-xl border-l-4 border-l-secondary border border-border bg-card p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-[0_4px_24px_rgba(68,123,190,0.12)]"
+                  className="bubble group flex flex-col p-6 transition-transform duration-300 hover:-translate-y-1"
                 >
                   <img
                     src={zLetterLogo}
                     alt={NEWSLETTER_NAME}
-                    className="w-12 h-12 rounded-lg border border-border object-cover mb-3"
+                    className="mb-3 h-12 w-12 rounded-2xl object-cover"
                   />
-                  <h3 className="font-display font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
+                  <h3 className="mb-2 line-clamp-3 font-display text-[18px] text-[#0A0F1A] group-hover:text-[#447BBE]">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground mb-3">
+                  <p className="mb-3 text-xs text-[#0A0F1A]/60">
                     {formatDate(item.pubDate)}
                   </p>
-                  <span className="text-sm text-primary font-medium">
+                  <span className="mt-auto text-sm font-semibold text-[#DD5013]">
                     Read →
                   </span>
                 </a>
