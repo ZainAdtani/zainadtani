@@ -32,6 +32,7 @@ export type Database = {
           website_goals: string[] | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           business_description?: string | null
           business_name?: string | null
