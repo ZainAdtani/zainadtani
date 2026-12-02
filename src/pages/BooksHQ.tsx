@@ -272,7 +272,9 @@ export default function BooksHQ() {
         {/* Books Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {paginatedBooks.map((book, index) => {
-            const coverSrc = book.cover || (libraryCovers as Record<string, string>)[book.id];
+            const coverMap = libraryCovers as Record<string, string>;
+            const titleSlug = book.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+            const coverSrc = book.cover || coverMap[book.id] || coverMap[titleSlug] || coverMap[`the-${titleSlug}`];
             const href = withAffiliate(book.link) || amazonSearchUrl(book.title, book.author);
 
             return (

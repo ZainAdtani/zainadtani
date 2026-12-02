@@ -114,7 +114,7 @@ const DISCOVERY = [
   {
     label: "On the App Store",
     title: "iPhone apps",
-    body: "BuzzerBlock, PathFolk, and NOMsters are on the App Store. Three more are on the way.",
+    body: "Five apps are on the App Store today. One more is on the way.",
     to: "/#apps",
     icon: Smartphone,
     internal: true,

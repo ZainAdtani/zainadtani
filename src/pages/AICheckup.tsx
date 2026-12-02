@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowDown, ArrowUpRight, Check, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CHECKUP_DELIVERY_BUSINESS_DAYS, CHECKUP_FORM_URL, PARTNER_CHECKOUT_URL, PARTNER_PLAN, SAMPLE_REPORTS } from "@/data/ai-checkup";

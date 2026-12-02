@@ -108,7 +108,7 @@ export function AIChatWidget() {
       }
     } catch (e) {
       console.error("chat error", e);
-      setError("Sorry, I am having trouble connecting. Please email zkadtani@gmail.com instead.");
+      setError("Sorry, I am having trouble connecting. Please use Book a Call on this site instead.");
     } finally {
       setLoading(false);
     }
@@ -171,7 +171,7 @@ export function AIChatWidget() {
             {error && <p className="text-xs text-destructive text-center">{error}</p>}
             {reachedLimit && (
               <p className="text-xs text-white/60 text-center">
-                You've reached the message limit for this session. Email zkadtani@gmail.com to keep the conversation going.
+                You've reached the message limit for this session. Use Book a Call on this site to keep the conversation going.
               </p>
             )}
           </div>

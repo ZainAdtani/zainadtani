@@ -526,3 +526,14 @@ a[aria-label="Edit with Lovable"],
 @media (max-width: 767px) {
   .home-header { position: sticky; top: 0; padding-block: .35rem; }
 }
+
+/* Round 2: Z Letter carousel and app cards. Soft easing, lift on hover, calm when motion is reduced. */
+.z-letter-carousel a.surface-card { height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .z-letter-carousel [class*="overflow-hidden"] > div { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  #apps li.surface-card { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease; }
+  #apps li.surface-card:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .z-letter-carousel * { scroll-behavior: auto !important; transition: none !important; }
+}

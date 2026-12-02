@@ -70,7 +70,7 @@ const offers = [
   },
   {
     name: "Permit Alerts",
-    details: ["Receive updates about permits.", "Monthly subscription"],
+    details: ["Permit update alerts for local businesses", "New and changed permits in your area sent to you each month", "Monthly subscription"],
     price: "$99",
     cadence: "a month",
     button: "Start monthly",
