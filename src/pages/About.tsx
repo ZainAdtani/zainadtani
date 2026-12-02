@@ -22,7 +22,7 @@ import { StoryTimeline } from "@/components/StoryTimeline";
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F7F4E8]">
       <Helmet>
         <title>About Zain Adtani — AI Consultant & Author in DFW Texas</title>
         <meta name="description" content="Get to know Zain Adtani — an AI consultant, author, and systems builder based in Dallas-Fort Worth helping small businesses use AI and helping everyday people publish books." />
@@ -31,72 +31,67 @@ const About = () => {
         <meta property="og:type" content="profile" />
         <link rel="canonical" href="https://zainadtani.com/about" />
       </Helmet>
-      <main className="container mx-auto px-4 py-16 md:py-24 max-w-2xl">
+      <main className="container mx-auto px-4 py-10 md:py-16 max-w-5xl">
         {/* Photo */}
-        <div className="flex justify-center mb-12">
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-3xl" />
+        <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12 mb-6">
+          <div className="bubble flex justify-center p-6 md:col-span-5">
             <img
               src={zainSimba}
               alt="Zain with Simba"
-              className="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-2xl border-2 border-primary/20"
+              className="h-64 w-64 rounded-[26px] object-cover md:h-80 md:w-80"
             />
+          </div>
+          <div className="bubble space-y-4 p-6 text-center md:col-span-7 md:p-8 md:text-left">
+            <h1 className="text-3xl md:text-4xl font-display font-bold text-[#0A0F1A]">Hey, I'm Zain.</h1>
+            <p className="text-lg text-[#0A0F1A]/70 italic">
+              Mechanical Engineer. Eagle Scout. Author. AI consultant.
+            </p>
+            <StoryTimeline className="text-[#0A0F1A]/80 leading-relaxed">
+              <p>Hey friends. I'm Zain Adtani. Most people call me Z.</p>
+              <p>
+                I'm an AI consultant, a licensed financial professional, and an author, based in
+                Dallas-Fort Worth.
+              </p>
+              <p>I teach families how money actually works. Then I help them protect it.</p>
+              <p>
+                Most families are not broke. They are unprepared. So I explain life insurance, wills,
+                and trusts in plain words. Education first. No pitch. No pressure.
+              </p>
+              <p>
+                I do this for family first. My goal is to retire my mom with peace of mind, and to
+                help every family I teach feel prepared instead of worried.
+              </p>
+              <p>
+                I also help small businesses use practical AI without the overwhelm, and I help people
+                publish the book they keep putting off.
+              </p>
+              <p>
+                Every morning I send{" "}
+                <a href={NEWSLETTER_HOST} target="_blank" rel="noopener noreferrer" className="text-[#447BBE] hover:underline">{NEWSLETTER_NAME}</a>
+                : one useful money idea, one fun thing, and one line to remember.
+              </p>
+              <p>I run all of this through Adtani Education Ventures LLC.</p>
+              <p>Glad you're here.</p>
+            </StoryTimeline>
           </div>
         </div>
 
-        {/* Bio */}
-        <div className="text-center space-y-4 mb-12">
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">Hey, I'm Zain.</h1>
-          <p className="text-lg text-muted-foreground italic">
-            Mechanical Engineer. Eagle Scout. Author. AI consultant.
-          </p>
-        </div>
-
-        <StoryTimeline className="text-muted-foreground leading-relaxed mb-12">
-          <p>Hey friends. I'm Zain Adtani. Most people call me Z.</p>
-          <p>
-            I'm an AI consultant, a licensed financial professional, and an author, based in
-            Dallas-Fort Worth.
-          </p>
-          <p>I teach families how money actually works. Then I help them protect it.</p>
-          <p>
-            Most families are not broke. They are unprepared. So I explain life insurance, wills,
-            and trusts in plain words. Education first. No pitch. No pressure.
-          </p>
-          <p>
-            I do this for family first. My goal is to retire my mom with peace of mind, and to
-            help every family I teach feel prepared instead of worried.
-          </p>
-          <p>
-            I also help small businesses use practical AI without the overwhelm, and I help people
-            publish the book they keep putting off.
-          </p>
-          <p>
-            Every morning I send{" "}
-            <a href={NEWSLETTER_HOST} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{NEWSLETTER_NAME}</a>
-            : one useful money idea, one fun thing, and one line to remember.
-          </p>
-          <p>I run all of this through Adtani Education Ventures LLC.</p>
-          <p>Glad you're here.</p>
-        </StoryTimeline>
-
-        {/* Stat blocks */}
-        <div className="grid grid-cols-3 gap-4 mb-12">
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { value: "4", label: "Languages spoken" },
             { value: "Eagle Scout", label: "BSA" },
             { value: "UTSA BSME", label: "Dean's List" },
           ].map((stat) => (
-            <div key={stat.label} className="text-center p-4 rounded-xl border border-border/50 bg-card/50">
-              <p className="text-xl md:text-2xl font-bold text-foreground">{stat.value}</p>
-              <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+            <div key={stat.label} className="bubble p-5 text-center">
+              <p className="text-xl md:text-2xl font-bold text-[#0A0F1A]">{stat.value}</p>
+              <p className="mt-1 text-xs text-[#0A0F1A]/60">{stat.label}</p>
             </div>
           ))}
         </div>
 
         {/* CTA */}
         <div className="flex justify-center mb-16">
-          <Button asChild size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 text-base font-semibold">
+          <Button asChild size="lg" className="rounded-full bg-[#DD5013] text-white hover:bg-[#C4460F] px-8 text-base font-semibold">
             <a href="https://calendly.com/zkadtani" target="_blank" rel="noopener noreferrer">
               Book a Free Call
             </a>
@@ -105,13 +100,13 @@ const About = () => {
 
         {/* Social buttons */}
         <div className="flex justify-center gap-4 mb-16">
-          <Button asChild size="lg" className="bg-red-600 hover:bg-red-700 shadow-[0_8px_0_0_rgb(153,27,27)] hover:shadow-[0_4px_0_0_rgb(153,27,27)] active:shadow-[0_0px_0_0_rgb(153,27,27)] hover:translate-y-1 active:translate-y-2 transition-all">
+          <Button asChild size="lg" className="rounded-full bg-[#DD5013] text-white hover:bg-[#C4460F]">
             <a href="https://www.youtube.com/@BuildThenProtect" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
               <Youtube className="h-5 w-5" />
               YouTube
             </a>
           </Button>
-          <Button asChild size="lg" className="bg-[#447BBE] hover:bg-[#2F5C90] text-white shadow-[0_8px_0_0_#2F5C90] hover:shadow-[0_4px_0_0_#2F5C90] active:shadow-[0_0px_0_0_#2F5C90] hover:translate-y-1 active:translate-y-2 transition-all">
+          <Button asChild size="lg" className="rounded-full bg-[#447BBE] text-white hover:bg-[#2F5C90]">
             <a href="https://www.linkedin.com/in/zainadtani" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
               <Linkedin className="h-5 w-5" />
               LinkedIn
