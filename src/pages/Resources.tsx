@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
-import { MinimalHeader, useNpTheme } from "@/components/home/MinimalHome";
+import { MinimalHeader } from "@/components/home/MinimalHome";
 
 interface ResourcePost {
   category: string;
@@ -87,7 +87,6 @@ const POSTS: ResourcePost[] = [
 ];
 
 export default function Resources() {
-  const [theme, setTheme] = useNpTheme();
   const [query, setQuery] = useState("");
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -98,7 +97,7 @@ export default function Resources() {
   }, [query]);
 
   return (
-    <div className={theme === "dark" ? "theme-dark page-warm min-h-screen" : "page-warm min-h-screen"}>
+    <div className="page-warm min-h-screen">
       <Helmet>
         <title>Resources — Tools, Books & Links I Recommend | Zain Adtani</title>
         <meta name="description" content="A curated library of tools, books, articles, and links Zain Adtani recommends for AI, building small businesses, writing, and personal growth." />
@@ -108,7 +107,7 @@ export default function Resources() {
         <link rel="canonical" href="https://zainadtani.com/resources" />
       </Helmet>
 
-      <MinimalHeader theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
+      <MinimalHeader />
 
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-4">
         <div className="bubble p-6 md:p-8">
