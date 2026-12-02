@@ -314,7 +314,7 @@ export default function MissedCallCalculator() {
             </button>
             <button
               type="button"
-              className="btn-secondary-outline"
+              className="btn-cta"
               onClick={async () => {
                 const text = summaryText(missedCalls, customerWorth, neverTryAgain, wouldBook, calc.monthly, calc.yearly);
                 const url = shareUrl(missedCalls, customerWorth, neverTryAgain, wouldBook);

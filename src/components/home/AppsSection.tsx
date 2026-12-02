@@ -32,16 +32,16 @@ const SOON = [
 
 export function AppsSection() {
   return (
-    <section id="apps" aria-labelledby="apps-heading" className="section-y scroll-mt-20 max-sm:pb-32">
-      <div className="container mx-auto px-5 sm:px-6 max-w-6xl">
+    <section id="apps" aria-labelledby="apps-heading" className="section-y scroll-mt-20">
+      <div className="home-shell">
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow tone-muted">On the App Store</p>
           <h2 id="apps-heading" className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">iPhone apps.</h2>
           <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">Three are on the App Store today. The others are on the way.</p>
         </div>
-        <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 home-grid-gap">
           {LIVE.map((a) => (
-            <li key={a.name} className="surface-card p-5 flex flex-col items-center text-center">
+            <li key={a.name} className="surface-card home-pad flex flex-col items-center text-center">
               <PhoneDemo icon={a.icon} name={a.name} />
               <h3 className="font-display text-[17px] leading-tight text-[#0A0F1A] mt-4">{a.name}</h3>
               <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">{a.sentence}</p>
@@ -52,7 +52,7 @@ export function AppsSection() {
             </li>
           ))}
           {SOON.map((a) => (
-            <li key={a.name} className="surface-card p-5 flex flex-col items-center text-center">
+            <li key={a.name} className="surface-card home-pad flex flex-col items-center text-center">
               <img src={a.icon} alt="" width={80} height={80} loading="lazy" className="w-20 h-20 rounded-[22%]" />
               <h3 className="font-display text-[17px] leading-tight text-[#0A0F1A] mt-4">{a.name}</h3>
               <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">{a.hook}</p>

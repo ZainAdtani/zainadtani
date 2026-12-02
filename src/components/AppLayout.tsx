@@ -102,8 +102,8 @@ function LayoutShell({ children }: { children: ReactNode }) {
         <PageNext />
 
         <footer className="bg-[#0A0F1A] text-white">
-          <div className="container mx-auto px-4 sm:px-6 py-10 max-w-6xl">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10">
+          <div className="home-shell py-9">
+            <div className="grid gap-8 lg:grid-cols-[1fr_3fr]">
               {/* Brand */}
               <div className="flex flex-col gap-3 max-w-sm">
                 <Link to="/" aria-label="Home" className="inline-flex items-center gap-2 w-fit">
@@ -121,14 +121,14 @@ function LayoutShell({ children }: { children: ReactNode }) {
                   href={`${NEWSLETTER_HOST}/subscribe`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-fit inline-flex items-center justify-center rounded-lg border border-white/25 px-4 py-2 font-sans font-semibold text-[13px] text-white hover:border-[#E9E4A6] hover:text-[#E9E4A6] transition-colors"
+                  className="btn-cta w-fit"
                 >
                   Join {NEWSLETTER_NAME}
                 </a>
               </div>
 
               {/* Sitemap columns */}
-              <nav className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 flex-1" aria-label="Footer">
+              <nav className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-4" aria-label="Footer">
                 {FOOTER_COLUMNS.map((col) => (
                   <div key={col.heading}>
                     <p className="font-sans text-[12px] font-semibold tracking-[0.14em] uppercase text-white/50 mb-3">{col.heading}</p>
@@ -151,7 +151,7 @@ function LayoutShell({ children }: { children: ReactNode }) {
               </nav>
 
               {/* Socials */}
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-2">
                 <p className="font-sans text-[12px] font-semibold tracking-[0.14em] uppercase text-white/50">
                   Find me
                 </p>
@@ -173,7 +173,7 @@ function LayoutShell({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <p className="font-sans text-[12px] text-white/60">
                 © 2026 Zain Adtani · Adtani Education Ventures LLC · DFW, Texas
               </p>

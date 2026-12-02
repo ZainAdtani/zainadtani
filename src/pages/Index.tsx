@@ -21,7 +21,6 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { ZLetterFeed } from "@/components/ZLetterFeed";
 import { MinimalHeader, MinimalHero } from "@/components/home/MinimalHome";
 import { AppsSection } from "@/components/home/AppsSection";
-import { Button } from "@/components/ui/button";
 import { BOOKS } from "@/data/books";
 import { AMAZON_BOOKS } from "@/data/myBooks";
 import { PARTNER_PLAN } from "@/data/ai-checkup";
@@ -192,10 +191,6 @@ const FINANCIAL_SITUATIONS = [
   },
 ];
 
-function Divider() {
-  return <div className="h-2" />;
-}
-
 function SectionHead({
   eyebrow,
   title,
@@ -286,21 +281,21 @@ const Index = () => {
 
       {/* 2 — VISITOR PATHS */}
       <section id="how-i-help" className="section-y scroll-mt-20">
-        <div className="container mx-auto px-5 sm:px-6 max-w-6xl">
+        <div className="home-shell">
           <SectionHead
             eyebrow="Start here"
             title="How can I help you?"
             sub="One partner. Three ways forward."
           />
           <ScrollReveal>
-            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-              {VISITOR_PATHS.map(({ icon: Icon, title, body, cta, to }, i) => (
-                <div key={title} className={`bubble tilt-card flex flex-col p-7 ${i === 0 ? "bg-[#0A0F1A] text-white lg:col-span-5" : i === 1 ? "lg:col-span-7" : "lg:col-span-12"}`} onMouseMove={tiltMove} onMouseLeave={tiltLeave}>
-                  <span className={`inline-flex h-14 w-14 items-center justify-center rounded-full ${i === 0 ? "bg-[#E9E4A6] text-[#0A0F1A]" : "bg-[#E9E4A6] text-[#DD5013]"}`}>
-                    <Icon className="h-7 w-7" aria-hidden="true" />
+            <div className="home-trio">
+              {VISITOR_PATHS.map(({ icon: Icon, title, body, cta, to }) => (
+                <div key={title} className="service-card bubble home-pad flex min-w-0 flex-col">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6F2DB] text-[#9C480D]">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className={`mt-4 font-display text-[20px] ${i === 0 ? "text-white" : "text-[#0A0F1A]"}`}>{title}</h3>
-                  <p className={`mt-2 flex-1 font-sans text-[15px] leading-relaxed ${i === 0 ? "text-white/80" : "text-[#0A0F1A]/70"}`}>
+                  <h3 className="mt-5 font-display text-xl leading-tight">{title}</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed tone-muted">
                     {body}
                   </p>
                   <Link to={to} className="btn-cta mt-6 w-full">
@@ -310,17 +305,15 @@ const Index = () => {
               ))}
             </div>
           </ScrollReveal>
-          <div className="bubble bubble-hay mt-4 flex flex-col items-start justify-between gap-4 p-6 text-[#0A0F1A] sm:flex-row sm:items-center">
+          <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="font-sans text-base leading-7 text-[#0A0F1A]">Own a local business? Get a free report card on how you show up on Google and AI search.</p>
               <p className="mt-1 font-sans text-[14px] leading-6 text-[#0A0F1A]/80">
                 If you want the gaps handled each month, the Local AI Visibility Partner is ${PARTNER_PLAN.monthlyPrice}/month.
               </p>
             </div>
-            <div className="flex flex-col gap-2 sm:items-end">
-              <Button asChild variant="outline" className="h-auto min-h-12 shrink-0 whitespace-normal px-5 py-3 font-semibold text-primary">
-                <Link to="/ai-checkup">Free AI Checkup <ArrowRight aria-hidden="true" /></Link>
-              </Button>
+            <div className="flex shrink-0 flex-col gap-2 md:items-end">
+              <Link to="/ai-checkup" className="btn-cta">Free AI Checkup <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link to="/ai-checkup#partner" className="font-sans text-[14px] font-semibold text-[#2F5C90] underline underline-offset-4">
                 See the ${PARTNER_PLAN.monthlyPrice}/month plan
               </Link>
@@ -329,63 +322,59 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       <AppsSection />
-
-      <Divider />
 
       {/* 3 — BOOKS */}
       <section id="books" className="section-y scroll-mt-20">
-        <div className="container mx-auto px-5 sm:px-6 max-w-6xl">
+        <div className="home-shell">
           <SectionHead
             eyebrow="Author"
             title="My books"
             sub="Three books, all live on Amazon. Pick the one that fits where you are."
           />
-          <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {AMAZON_BOOKS.map((book, i) => (
-              <ScrollReveal key={book.asin} className={i === 2 ? "h-full lg:col-span-12" : "h-full lg:col-span-6"}>
-                <div className={`bubble card-lift flex h-full flex-col items-center p-6 text-center ${i === 2 ? "lg:flex-row lg:items-center lg:gap-8 lg:text-left" : ""}`}>
-                  <div className="cover-stage w-[148px] shrink-0">
+          <div className="home-trio">
+            {AMAZON_BOOKS.map((book) => (
+              <ScrollReveal key={book.asin} className="min-w-0">
+                <article className="bubble book-card">
+                  <div className="cover-stage">
                     <img
-                      src={`https://images-na.ssl-images-amazon.com/images/P/${book.asin}.01.LZZZZZZZ.jpg`}
+                      src={`/book-covers/${book.asin}.jpg`}
                       alt={`${book.title} book cover by Zain Adtani`}
-                      className="block aspect-[2/3] w-full rounded-md object-contain"
+                      className="h-full w-full object-contain"
                       width={148}
                       height={222}
                       loading="lazy"
                     />
                   </div>
-                  <span className="inline-flex items-center rounded-full bg-white border border-[#447BBE]/30 px-3 py-1 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[#2F5C90] mt-4">
-                    {book.format}
-                  </span>
-                  <h3 className="font-display text-[22px] leading-tight text-[#0A0F1A] mt-3">
-                    {book.title}
-                  </h3>
-                  <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">
-                    {book.blurb}
-                  </p>
-                  <a
-                    href={`https://www.amazon.com/dp/${book.asin}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={i === 2 ? "btn-cta mt-5 w-full lg:mt-0 lg:w-auto lg:shrink-0" : "btn-cta w-full mt-5"}
-                  >
-                    Get It on Amazon — {book.price}
-                  </a>
-                </div>
+                  <div className="book-details">
+                    <span className="eyebrow">
+                      {book.format}
+                    </span>
+                    <h3 className="font-display text-[22px] leading-tight text-[#0A0F1A] mt-3">
+                      {book.title}
+                    </h3>
+                    <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">
+                      {book.blurb}
+                    </p>
+                    <a
+                      href={`https://www.amazon.com/dp/${book.asin}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-cta mt-5"
+                    >
+                      Get It on Amazon — {book.price}
+                    </a>
+                  </div>
+                </article>
               </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <Divider />
-
       {/* 4 — THE Z LETTER */}
-      <section id="z-letter" className="scroll-mt-24 px-4 py-8">
-        <div className="signup-panel mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-[1.3fr_1fr]">
+      <section id="z-letter" className="home-shell section-y scroll-mt-24">
+        <div className="signup-panel grid items-center gap-6 md:grid-cols-[1.35fr_1fr]">
           <div>
             <h2 className="text-[36px] leading-none text-[#E9E4A6] md:text-[48px]">{NEWSLETTER_NAME}</h2>
             <p className="mt-3 text-[17px] leading-relaxed text-white">A short daily note on AI, money, and building. Two minutes. No fluff. Free forever.</p>
@@ -398,8 +387,8 @@ const Index = () => {
           </form>
         </div>
       </section>
-      <section aria-label="Recent issues" className="section-y">
-        <div className="mt-10">
+      <section aria-label="Recent issues" className="home-issues">
+        <div>
           <p className="mb-4 text-center font-sans text-[14px] font-semibold tracking-wide text-[#0A0F1A]/70">
             Fresh from the inbox
           </p>
@@ -407,18 +396,16 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       {/* 5 — FEATURED CONTENT / DISCOVERY */}
       <section className="section-y">
-        <div className="container mx-auto px-5 sm:px-6 max-w-6xl">
+        <div className="home-shell">
           <SectionHead
             eyebrow="Explore"
             title="Featured content"
             sub="Everything here is real work you can read, use, or watch today."
           />
           <ScrollReveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+            <div className="discovery-grid home-grid-gap mt-8">
               {DISCOVERY.map(({ label, title, body, to, icon: Icon, internal }) => {
                 const inner = (
                   <>
@@ -434,13 +421,13 @@ const Index = () => {
                     <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/70 mt-1.5 flex-1">
                       {body}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 font-sans text-[14px] font-semibold text-[#2F5C90] mt-4">
+                    <span className="btn-cta mt-5 self-start">
                       Open <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </>
                 );
                 return internal ? (
-                  <Link key={title} to={to} className="surface-card p-6 flex flex-col">
+                  <Link key={title} to={to} className="surface-card home-pad flex flex-col">
                     {inner}
                   </Link>
                 ) : (
@@ -449,7 +436,7 @@ const Index = () => {
                     href={to}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="surface-card p-6 flex flex-col"
+                    className="surface-card home-pad flex flex-col"
                   >
                     {inner}
                   </a>
@@ -460,12 +447,10 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       {/* 6 — MEET ZAIN */}
       <section className="section-y">
-        <div className="container mx-auto px-5 sm:px-6 max-w-4xl">
-          <div className="rounded-2xl border border-[#E9E4A6] bg-white p-7 md:p-10 shadow-[0_14px_34px_rgba(10,15,26,0.32)]">
+        <div className="home-shell home-reading">
+          <div className="bubble home-pad">
             <p className="eyebrow">Meet Zain</p>
             <h2 className="font-display text-[28px] md:text-[36px] leading-tight text-[#0A0F1A] mt-2">
               Hi, I'm Z.
@@ -495,18 +480,16 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       {/* 7 — CURRENT PROJECTS + SOCIAL */}
       <section className="section-y">
-        <div className="container mx-auto px-5 sm:px-6 max-w-6xl">
+        <div className="home-shell">
           <SectionHead
             eyebrow="Built by Z"
             title="Things I'm building"
             sub="Side builds and experiments. Same curiosity, less pressure."
           />
           <ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 home-grid-gap mt-8">
               {FUN_PROJECTS.map((p) => (
                 <Link key={p.title} to={p.href} className="surface-card overflow-hidden flex flex-col">
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#F3F6FA]">
@@ -522,12 +505,12 @@ const Index = () => {
                       {p.badge}
                     </span>
                   </div>
-                  <div className="p-6 flex flex-col gap-2 flex-1">
+                  <div className="home-pad flex flex-col gap-2 flex-1">
                     <h3 className="font-display text-[18px] text-[#0A0F1A]">{p.title}</h3>
                     <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/70 flex-1">
                       {p.description}
                     </p>
-                    <span className="inline-flex items-center gap-1.5 font-sans text-[14px] font-semibold text-[#2F5C90] mt-2">
+                    <span className="btn-cta mt-3 self-start">
                       Open <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>
@@ -536,7 +519,7 @@ const Index = () => {
             </div>
           </ScrollReveal>
 
-          <div className="mt-8 rounded-xl border border-[#447BBE]/15 bg-[#F7F9FC] px-5 py-5">
+          <div className="bubble home-pad mt-5">
             <p className="font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/70">
               Follow the build
             </p>
@@ -582,20 +565,18 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       {/* 8 — FINANCIAL EDUCATION */}
       <section className="section-y">
-        <div className="container mx-auto px-5 sm:px-6 max-w-4xl">
+        <div className="home-shell home-reading">
           <SectionHead
             eyebrow="Financial education"
             title="It's not about how much you earn. It's about how much you keep and grow."
             sub="Most families earn decent money and still feel behind. Not because of income. Because nobody taught them the four situations that either protect a family or break one."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 home-grid-gap mt-8">
             {FINANCIAL_SITUATIONS.map((c) => (
-              <div key={c.title} className="surface-card p-6">
+              <div key={c.title} className="surface-card home-pad">
                 <h3 className="font-display text-[17px] text-[#0A0F1A]">{c.title}</h3>
                 <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/70 mt-2">
                   {c.desc}
@@ -604,7 +585,7 @@ const Index = () => {
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[#E9E4A6] bg-white p-7 md:p-9 text-center shadow-[0_14px_34px_rgba(10,15,26,0.32)]">
+          <div className="bubble home-pad mt-5 text-center">
             <p className="font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-[#A85B05]">
               Free resource
             </p>
@@ -628,11 +609,9 @@ const Index = () => {
         </div>
       </section>
 
-      <Divider />
-
       {/* 9 — FINAL CTA */}
       <section id="contact" className="section-y scroll-mt-20">
-        <div className="container mx-auto px-5 sm:px-6 max-w-2xl text-center">
+        <div className="home-shell home-narrow text-center">
           <h2 className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading">
             Ready to build something useful?
           </h2>
@@ -648,7 +627,7 @@ const Index = () => {
               href={NEWSLETTER_SUBSCRIBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary-outline"
+              className="btn-cta"
             >
               Join {NEWSLETTER_NAME}
             </a>
@@ -658,21 +637,5 @@ const Index = () => {
     </div>
   );
 };
-
-const canTilt = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function tiltMove(e: React.MouseEvent<HTMLDivElement>) {
-  if (!canTilt()) return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-4px)`;
-}
-function tiltLeave(e: React.MouseEvent<HTMLDivElement>) {
-  e.currentTarget.style.transform = "";
-}
 
 export default Index;

@@ -57,7 +57,7 @@ export function ZLetterFeed() {
 
   return (
     <div className="py-0">
-      <div className="container mx-auto px-4 max-w-6xl">
+      <div className="home-shell">
         <div className="relative mx-auto mb-6 max-w-md">
           <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -72,7 +72,7 @@ export function ZLetterFeed() {
         <div className="bento-issues">
           {loading
             ? Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="bubble p-6 space-y-3">
+                <div key={i} className="bubble home-pad space-y-3">
                   <Skeleton className="h-4 w-3/4" />
                   <Skeleton className="h-3 w-1/3" />
                   <Skeleton className="h-3 w-1/4" />
@@ -84,21 +84,21 @@ export function ZLetterFeed() {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bubble group flex flex-col p-6 transition-transform duration-300 hover:-translate-y-1"
+                  className="surface-card home-pad group flex flex-col"
                 >
                   <img
                     src={zLetterLogo}
                     alt={NEWSLETTER_NAME}
                     className="mb-3 h-12 w-12 rounded-2xl object-cover"
                   />
-                  <h3 className="mb-2 line-clamp-3 font-display text-[18px] text-[#0A0F1A] group-hover:text-[#447BBE]">
+                  <h3 className="mb-2 font-display text-[18px] text-[#0A0F1A] group-hover:text-[#447BBE]">
                     {item.title}
                   </h3>
-                  <p className="mb-3 text-xs text-[#0A0F1A]/60">
+                  {item.pubDate && <p className="mb-3 text-xs text-[#0A0F1A]/60">
                     {formatDate(item.pubDate)}
-                  </p>
-                  <span className="mt-auto text-sm font-semibold text-[#DD5013]">
-                    Read →
+                  </p>}
+                  <span className="mt-auto pt-3">
+                    <span className="btn-cta">Read →</span>
                   </span>
                 </a>
               ))}

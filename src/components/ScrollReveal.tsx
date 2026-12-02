@@ -31,9 +31,6 @@ export function ScrollReveal({ children, delay = 0, className = "" }: ScrollReve
     document.documentElement.classList.add("js-reveal-ready");
     el.classList.add("reveal-anim");
 
-    // Safety net: if the observer never fires for any reason, force-show.
-    const failsafe = window.setTimeout(() => el.classList.add("is-visible"), 1200);
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -49,7 +46,6 @@ export function ScrollReveal({ children, delay = 0, className = "" }: ScrollReve
     observer.observe(el);
 
     return () => {
-      window.clearTimeout(failsafe);
       observer.disconnect();
     };
   }, []);
@@ -58,7 +54,7 @@ export function ScrollReveal({ children, delay = 0, className = "" }: ScrollReve
     <div
       ref={ref}
       className={`reveal ${className}`}
-      style={{ transitionDelay: delay ? `${delay}ms` : undefined }}
+      style={{ animationDelay: delay ? `${delay}ms` : undefined }}
     >
       {children}
     </div>
