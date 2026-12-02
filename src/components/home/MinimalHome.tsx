@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import headshot from "@/assets/zain-headshot.png";
-import treePhoto from "@/assets/zain-tree.jpg";
 import { LIFE_NOTES, todaysNoteIndex } from "@/data/lifeNotes";
 
 const NAV = [
@@ -68,10 +67,7 @@ export function MinimalHero() {
     <section className="home-shell home-hero">
       <div className="hero-layout">
         <div className="bubble home-pad hero-intro relative">
-          <div className="hero-portraits">
-            <img src={headshot} alt="Zain Adtani" className="portrait" width={640} height={640} fetchPriority="high" />
-            <img src={treePhoto} alt="Zain Adtani by a Christmas tree" className="portrait" width={900} height={1200} decoding="async" />
-          </div>
+          <img src={headshot} alt="Zain Adtani" className="hero-headshot" width={697} height={848} fetchPriority="high" />
           <div>
             <p className="eyebrow">Hey friends</p>
             <h1 className="mt-2 w-fit text-[clamp(3rem,5vw,4.5rem)] leading-none">
