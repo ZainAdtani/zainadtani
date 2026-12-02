@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const root = new URL("../../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 
-test("the site no longer ships a light theme toggle", () => {
+test("the site uses only the light color scheme", () => {
   const home = read("src/components/home/MinimalHome.tsx");
   const resources = read("src/pages/Resources.tsx");
   const css = read("src/index.css");
@@ -17,7 +17,7 @@ test("the site no longer ships a light theme toggle", () => {
   assert.doesNotMatch(css, /np-light/);
   assert.doesNotMatch(main, /ThemeProvider/);
   assert.doesNotMatch(layout, /AppSidebar|SidebarProvider/);
-  assert.match(css, /color-scheme:\s*dark/);
+  assert.match(css, /color-scheme:\s*only light/);
   assert.match(home, /Book a Call/);
   assert.match(home, /Open menu/);
 });

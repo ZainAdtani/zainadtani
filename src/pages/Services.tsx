@@ -236,7 +236,7 @@ export default function Services() {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/ai-checkup" className={ctaClass}>Free AI Checkup</Link>
-            <Link to="/ai-checkup#partner" className="btn-secondary-outline">See the ${PARTNER_PLAN.monthlyPrice}/month plan</Link>
+            <Link to="/ai-checkup#partner" className="btn-cta">See the ${PARTNER_PLAN.monthlyPrice}/month plan</Link>
           </div>
         </div>
       </section>

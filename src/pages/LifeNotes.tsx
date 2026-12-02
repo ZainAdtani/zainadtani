@@ -108,7 +108,7 @@ export function SearchableLifeNotes() {
         <DialogContent className="max-w-2xl w-[92vw] rounded-2xl bg-[#121826] text-white shadow-2xl border border-white/10">
           <button
             onClick={() => setActiveNote(null)}
-            className="absolute right-4 top-4 h-8 w-8 grid place-items-center rounded-full hover:bg-white/60 hover:dark:bg-white/10 transition-colors"
+            className="absolute right-4 top-4 h-8 w-8 grid place-items-center rounded-full hover:bg-white/60 transition-colors"
             aria-label="Close"
           >
             <X className="h-4 w-4" />

@@ -3,14 +3,12 @@ import * as RechartsPrimitive from "recharts";
 
 import { cn } from "@/lib/utils";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: "", dark: ".dark" } as const;
-
 export type ChartConfig = {
   [k in string]: {
     label?: React.ReactNode;
     icon?: React.ComponentType;
-  } & ({ color?: string; theme?: never } | { color?: never; theme: Record<keyof typeof THEMES, string> });
+    color?: string;
+  };
 };
 
 type ChartContextProps = {
@@ -71,34 +69,15 @@ function safeCssIdent(value: string): string {
 }
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(([_, config]) => config.theme || config.color);
-
-  if (!colorConfig.length) {
-    return null;
-  }
-
-  return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${safeCssIdent(id)}] {
-${colorConfig
-  .map(([key, itemConfig]) => {
-    const raw = itemConfig.theme?.[theme as keyof typeof itemConfig.theme] || itemConfig.color;
-    const color = raw ? safeCssToken(raw) : null;
+  const declarations = Object.entries(config).map(([key, item]) => {
+    const color = item.color && safeCssToken(item.color);
     const name = safeCssIdent(key);
-    return color && name ? `  --color-${name}: ${color};` : null;
-  })
-  .join("\n")}
-}
-`,
-          )
-          .join("\n"),
-      }}
-    />
-  );
+    return color && name ? `--color-${name}: ${color};` : "";
+  }).filter(Boolean);
+
+  if (!declarations.length) return null;
+
+  return <style>{`[data-chart=${safeCssIdent(id)}] { ${declarations.join("\n")} }`}</style>;
 };
 
 const ChartTooltip = RechartsPrimitive.Tooltip;

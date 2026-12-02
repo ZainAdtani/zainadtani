@@ -41,8 +41,8 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function CardButton({ b, primary }: { b: Btn; primary: boolean }) {
-  const cls = `${primary ? "btn-cta" : "btn-secondary-outline"} w-full sm:w-auto`;
+function CardButton({ b }: { b: Btn }) {
+  const cls = "btn-cta w-full sm:w-auto";
   if (b.external) return <a href={b.to} target="_blank" rel="noopener noreferrer" className={cls}>{b.label}</a>;
   if (b.to.startsWith("#")) return <a href={b.to} className={cls}>{b.label}</a>;
   return <Link to={b.to} className={cls}>{b.label}</Link>;
@@ -117,8 +117,8 @@ export function StarMap() {
                 <h3 className="font-display text-[22px] text-white mt-2">{star.title}</h3>
                 <p className="font-sans text-[16px] leading-relaxed text-white/75 mt-2">{star.sentence}</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <CardButton b={star.primary} primary />
-                  {star.secondary && <CardButton b={star.secondary} primary={false} />}
+                  <CardButton b={star.primary} />
+                  {star.secondary && <CardButton b={star.secondary} />}
                 </div>
                 {star.extra && (
                   <Link to={star.extra.to} className="mt-3 font-sans text-[14px] font-semibold text-[#447BBE] underline underline-offset-4 w-fit">
