@@ -34,7 +34,7 @@ const POSTS: ResourcePost[] = [
     category: "Prompt library",
     title: "My Prompt Library",
     text: "The prompts I actually use in my work, free to copy.",
-    link: { label: "Browse the prompts", to: "/prompts" },
+    link: { label: "Browse the prompts", to: "/ai-prompts" },
   },
   {
     category: "Quiz",
@@ -86,8 +86,6 @@ const POSTS: ResourcePost[] = [
   },
 ];
 
-const DATE_LABEL = "Nov 23, 2026";
-
 export default function Resources() {
   const [theme, setTheme] = useNpTheme();
   const [query, setQuery] = useState("");
@@ -138,7 +136,7 @@ export default function Resources() {
           {shown.map((post, i) => (
             <article key={post.title} className={`bubble flex flex-col p-6 ${i === 0 ? "md:col-span-2" : ""}`}>
               <p className="font-sans text-[13px] text-[#D97706]">
-                {DATE_LABEL} · {post.category}
+                {post.category}
               </p>
               <h2 className="mt-2 text-[28px] leading-tight text-[#0A0F1A]">{post.title}</h2>
               <p className="mt-2 flex-1 text-[16px] leading-relaxed text-[#0A0F1A]/75">{post.text}</p>
