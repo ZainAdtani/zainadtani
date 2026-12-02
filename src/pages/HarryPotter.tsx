@@ -288,14 +288,12 @@ const TimelineEvent = ({
   side,
   index,
   number,
-  meta,
 }: {
   emoji: string;
   text: string;
   side: "left" | "right";
   index: number;
   number: number;
-  meta: string;
 }) => {
   const { ref, inView } = useInView<HTMLDivElement>(0.15);
   const delay = (index % 8) * 0.08;
@@ -330,14 +328,8 @@ const TimelineEvent = ({
           {number}
         </span>
         <span className="prophet-moment-text">
-          <span className="prophet-moment-head">{head}</span>{" "}
-          {sub ? (
-            <span className="prophet-moment-sub">{sub}</span>
-          ) : (
-            <span className="prophet-moment-sub" data-meta aria-hidden="true">
-              {meta}
-            </span>
-          )}
+          <span className="prophet-moment-head">{head}</span>
+          {sub ? <> <span className="prophet-moment-sub">{sub}</span></> : null}
         </span>
       </div>
     </div>
@@ -533,7 +525,6 @@ const HarryPotter = () => {
                               side={side}
                               index={globalIdx}
                               number={i + 1}
-                              meta={bookTitle.toLowerCase()}
                             />
                           );
                         })}

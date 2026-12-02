@@ -215,7 +215,6 @@
 .prophet-moment-text { min-width: 0; }
 .prophet-moment-head { display: block; font-family: var(--condensed); font-weight: 700; text-transform: uppercase; font-size: 19px; line-height: 1.25; letter-spacing: 0.02em; color: var(--ink); overflow-wrap: anywhere; }
 .prophet-moment-sub { display: block; margin-top: 6px; font-family: var(--body); font-style: italic; font-size: 15px; line-height: 1.5; color: var(--ink); }
-.prophet-moment-sub[data-meta] { text-transform: capitalize; }
 
 /* ---------- Songs ---------- */
 .prophet-embed { border: 1.5px solid var(--ink); overflow: hidden; background: var(--paper); }
