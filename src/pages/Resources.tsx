@@ -48,6 +48,48 @@ const POSTS: ResourcePost[] = [
     link: { label: "Read The Z Letter", to: "/the-z-letter" },
   },
   {
+    category: "Daily notes",
+    title: "Life Notes",
+    text: "Short lines I live by. A new one is featured every day.",
+    link: { label: "Read Life Notes", to: "/lifenotes" },
+  },
+  {
+    category: "Money",
+    title: "Investing",
+    text: "Simple steps to grow your money over time.",
+    link: { label: "Open Investing", to: "/investing" },
+  },
+  {
+    category: "Tools",
+    title: "Tools I Use",
+    text: "Everything I use, organized by category.",
+    link: { label: "See the tools", to: "/tools" },
+  },
+  {
+    category: "Projects",
+    title: "Fun Projects",
+    text: "Side projects, experiments, and fun builds.",
+    link: { label: "See the projects", to: "/projects" },
+  },
+  {
+    category: "The Lab",
+    title: "The Lab",
+    text: "Sometimes I build things because they're cool. Pokémon. Harry Potter. More coming.",
+    link: { label: "Enter the Lab", to: "/lab" },
+  },
+  {
+    category: "Free guides",
+    title: "Digital Product HQ",
+    text: "Free guides and simple tools, all in one place.",
+    link: { label: "Open Digital Product HQ", to: "/digital-products" },
+  },
+  {
+    category: "Prompt library",
+    title: "12 Starter Prompts",
+    text: "Steal these. Use them today. No signup required.",
+    link: { label: "Get the 12 prompts", to: "/prompts" },
+  },
+  {
     category: "Free courses",
     title: "Claude Academy",
     text: "Free courses from Anthropic on Claude, Claude Code, and practical AI. The best free classroom I have found.",

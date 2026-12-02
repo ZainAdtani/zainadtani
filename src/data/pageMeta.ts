@@ -135,7 +135,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/resources/ai-news-songs": {
     title: "AI News Songs | Zain Adtani",
     description:
-      "The day's headlines, turned into a song. A fresh track lands here every morning. Press play and hear what the world sounded like today.",
+      "The day's headlines, turned into a song.",
   },
   "/roth-ira-game": {
     title: "The Roth IRA Game | Zain Adtani",

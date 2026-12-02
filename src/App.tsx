@@ -19,26 +19,26 @@ import AICheckup from "./pages/AICheckup";
 import BuzzerBlockPrivacy from "./pages/BuzzerBlockPrivacy";
 import DailyLifeNotes, { LifeNotePage } from "./pages/DailyLifeNotes";
 import PayRedirect from "./pages/PayRedirect";
+import OwnerStressTest from "./pages/OwnerStressTest";
+import Investing from "./pages/Investing";
+import Prompts from "./pages/Prompts";
+import TermVsWholeLifeQuiz from "./pages/TermVsWholeLifeQuiz";
+import FinalExpenseEstimator from "./pages/FinalExpenseEstimator";
+import LifeInsuranceCalculator from "./pages/LifeInsuranceCalculator";
+import LabelIQ from "./pages/LabelIQ";
+import AINewsSongs from "./pages/AINewsSongs";
 
 const Projects = lazy(() => import("./pages/Projects"));
 const Tools = lazy(() => import("./pages/Tools"));
 const Resources = lazy(() => import("./pages/Resources"));
 const AIPrompts = lazy(() => import("./pages/AIPrompts"));
 const BooksHQ = lazy(() => import("./pages/BooksHQ"));
-const Investing = lazy(() => import("./pages/Investing"));
 const DigitalProductsPage = lazy(() => import("./pages/DigitalProductsPage"));
-const Prompts = lazy(() => import("./pages/Prompts"));
 const HarryPotter = lazy(() => import("./pages/HarryPotter"));
 const PokemonDex = lazy(() => import("./pages/PokemonDex"));
-const LabelIQ = lazy(() => import("./pages/LabelIQ"));
 const Lab = lazy(() => import("./pages/Lab"));
 const KDPCopilot = lazy(() => import("./pages/KDPCopilot"));
 const RothIRAGame = lazy(() => import("./pages/RothIRAGame"));
-const LifeInsuranceCalculator = lazy(() => import("./pages/LifeInsuranceCalculator"));
-const FinalExpenseEstimator = lazy(() => import("./pages/FinalExpenseEstimator"));
-const TermVsWholeLifeQuiz = lazy(() => import("./pages/TermVsWholeLifeQuiz"));
-const OwnerStressTest = lazy(() => import("./pages/OwnerStressTest"));
-const AINewsSongs = lazy(() => import("./pages/AINewsSongs"));
 const AiSongs = lazy(() => import("./pages/projects/AiSongs"));
 
 function PageFallback() {
