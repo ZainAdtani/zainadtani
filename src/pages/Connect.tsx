@@ -1,5 +1,4 @@
 import { WhatHappensNext } from "@/components/motion/StepsRow";
-import { Helmet } from "react-helmet-async";
 import { useForm, ValidationError } from "@formspree/react";
 import { NEWSLETTER_HOST, newsletterWithCadence } from "@/data/newsletter";
 
@@ -24,13 +23,7 @@ const Connect = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Helmet>
-        <title>Connect with Zain Adtani | Income Opportunity & Family Protection</title>
-        <meta
-          name="description"
-          content="Talk to Zain about a second income opportunity in financial education or about protecting your family with life insurance, wills, and trusts."
-        />
-      </Helmet>
+      
 
       {/* HERO */}
       <section className="container mx-auto px-4 pt-20 pb-16 max-w-5xl">
@@ -51,9 +44,9 @@ const Connect = () => {
             className="text-left bg-card border-2 border-[#447BBE] rounded-[16px] p-7 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(10,15,26,0.10)] transition-all duration-300"
           >
             <div className="text-[12px] tracking-[0.18em] font-semibold text-[#447BBE] mb-3">OPTION 1</div>
-            <h3 className="font-display-sans font-extrabold text-[24px] text-foreground mb-2">
+            <h2 className="sub-heading font-display-sans font-extrabold text-[24px] text-foreground mb-2">
               I Want a Second Income
-            </h3>
+            </h2>
             <p className="font-sans text-[15px] text-muted-foreground leading-relaxed">
               Learn how to build a licensed financial services business part-time. No experience required.
             </p>
@@ -65,9 +58,9 @@ const Connect = () => {
             className="text-left bg-card border-2 border-[#DD5013] rounded-[16px] p-7 pb-12 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(221,80,19,0.25)] transition-all duration-300"
           >
             <div className="text-[12px] tracking-[0.18em] font-semibold text-[#DD5013] mb-3">OPTION 2</div>
-            <h3 className="font-display-sans font-extrabold text-[24px] text-foreground mb-2">
+            <h2 className="sub-heading font-display-sans font-extrabold text-[24px] text-foreground mb-2">
               I Want to Protect My Family
-            </h3>
+            </h2>
             <p className="font-sans text-[15px] text-muted-foreground leading-relaxed">
               Life insurance, wills, and trusts. Simple education, no pressure.
             </p>

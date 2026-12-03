@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 
 const CALENDLY_URL = "https://calendly.com/zkadtani";
@@ -155,26 +154,7 @@ export default function TermVsWholeLifeQuiz() {
 
   return (
     <div className="min-h-screen bg-background text-[#0A0F1A]">
-      <Helmet>
-        <title>Term vs. Whole Life Quiz | Zain Adtani</title>
-        <meta
-          name="description"
-          content="Five questions, sixty seconds. Find the life insurance strategy that fits your real life. Free from Zain Adtani, no email required."
-        />
-        <link
-          rel="canonical"
-          href="https://zainadtani.com/resources/term-vs-whole-life-quiz"
-        />
-        <meta property="og:title" content="Term vs. Whole Life Quiz | Zain Adtani" />
-        <meta
-          property="og:description"
-          content="Five questions, sixty seconds. Find the life insurance strategy that fits your real life."
-        />
-        <meta
-          property="og:url"
-          content="https://zainadtani.com/resources/term-vs-whole-life-quiz"
-        />
-      </Helmet>
+      
 
       <main className="max-w-5xl mx-auto px-6 py-16 md:py-20">
         {/* Heading */}

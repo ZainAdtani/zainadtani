@@ -1,11 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CHECKUP_DELIVERY_BUSINESS_DAYS, CHECKUP_FORM_URL, PARTNER_CHECKOUT_URL, PARTNER_PLAN, SAMPLE_REPORTS } from "@/data/ai-checkup";
 
-const TITLE = "Free AI Checkup | Adtani Education Ventures";
-const DESCRIPTION = "A free report card for your business: how your website, Google reviews, social pages, and AI search visibility stack up, and what to fix first. From Adtani Education Ventures in Bedford, Texas.";
 
 function CheckupButton() {
   return <Button asChild variant="secondary" className="h-auto min-h-12 whitespace-normal px-6 py-3 text-base font-bold"><a href={CHECKUP_FORM_URL} target="_blank" rel="noopener noreferrer">Get my free checkup <ArrowUpRight aria-hidden="true" /></a></Button>;
@@ -55,18 +52,7 @@ export default function AICheckup() {
   ];
   return (
     <div className="bg-background font-sans text-foreground">
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href="https://zainadtani.com/ai-checkup" />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://zainadtani.com/ai-checkup" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-      </Helmet>
+      
 
       <section className="surface-warm px-5 py-14 text-center md:py-20">
         <div className="mx-auto max-w-3xl">

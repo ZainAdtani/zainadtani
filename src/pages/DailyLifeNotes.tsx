@@ -9,11 +9,7 @@ export default function DailyLifeNotes() {
   const order = LIFE_NOTES.map((_, i) => i);
   return (
     <div className="bg-background">
-      <Helmet>
-        <title>Life Notes | Zain Adtani</title>
-        <meta name="description" content="Fifteen short Life Notes from Zain Adtani. One new note is featured each day, and each note has its own page." />
-        <link rel="canonical" href="https://zainadtani.com/lifenotes" />
-      </Helmet>
+      
       <section className="hero-warm px-5 py-12 text-center">
         <h1 className="text-[44px] sm:text-[56px] text-foreground">Life Notes</h1>
         <p className="mx-auto mt-3 max-w-xl font-sans text-[17px] text-foreground/80">
@@ -82,14 +78,7 @@ export function LifeNotePage() {
   const url = noteUrl(index);
   return (
     <div className="bg-background">
-      <Helmet>
-        <title>{`Life Note ${number} | Zain Adtani`}</title>
-        <meta name="description" content={text} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={`Life Note ${number} | Zain Adtani`} />
-        <meta property="og:description" content={text} />
-        <meta property="og:url" content={url} />
-      </Helmet>
+      
       <section className="hero-warm px-5 py-14">
         <article className="mx-auto max-w-xl rounded-2xl border border-[#D97706]/30 bg-card p-7 shadow-sm">
           <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

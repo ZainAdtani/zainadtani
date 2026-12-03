@@ -402,8 +402,6 @@ const HarryPotter = () => {
   return (
     <div className="prophet">
       <Helmet>
-        <title>Harry Potter World — Zain Adtani</title>
-        <meta name="description" content="Seven books. One journey. Every moment that mattered." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

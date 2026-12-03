@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Helmet } from "react-helmet-async";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -79,14 +78,7 @@ export default function DigitalProductsPage() {
 
   return (
     <div className="motion-page min-h-screen bg-background">
-      <Helmet>
-        <title>Digital Product HQ — Free Guides & Tools | Zain Adtani</title>
-        <meta name="description" content="Free guides and simple tools from Zain Adtani — AI prompt packs, budget worksheets, and family protection planners, all sold through Gumroad." />
-        <meta property="og:title" content="Digital Product HQ — Zain Adtani" />
-        <meta property="og:description" content="Free guides and simple tools for your money, your family, and your business." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com/digital-products" />
-      </Helmet>
+      
 
       <header className="py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4 max-w-6xl text-center">

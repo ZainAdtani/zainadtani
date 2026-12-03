@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import pokemonImg from "@/assets/pokemon-pokedex.png";
@@ -61,10 +60,7 @@ const FactCard = ({ emoji, text, index }: { emoji: string; text: string; index: 
 const PokemonDex = () => {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#0A0F1A" }}>
-      <Helmet>
-        <title>Zain's Notion Pokédex — Zain Adtani</title>
-        <meta name="description" content="All 151 original Pokémon. Built in Notion." />
-      </Helmet>
+      
 
       <style>{`
         @keyframes funFloatBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }

@@ -102,6 +102,10 @@ export function MinimalHero() {
         </div>
       </div>
 
+      <p className="mx-auto mt-5 max-w-3xl px-2 text-center text-[14px] leading-relaxed text-[#0A0F1A]/70">
+        This site shares plain financial education and simple AI help for families and local businesses. You will find free tools, books, and ways to work with Zain.
+      </p>
+
       <div className="hero-links mt-5 grid gap-5">
         <div className="bubble home-pad">
           <h2 className="text-[28px] text-[#0A0F1A]">Elsewhere</h2>

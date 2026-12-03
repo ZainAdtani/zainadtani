@@ -1,123 +1,124 @@
+import { LIFE_NOTES, parseNoteNumber } from "./lifeNotes.ts";
+
 export const SITE_ORIGIN = "https://zainadtani.com";
 export const OG_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
 
-export type PageMeta = { title: string; description: string };
+export type PageMeta = { title: string; description: string; noindex?: boolean };
 
-/** Social and fallback descriptions. Page-level Helmet tags still win when they set the same field. */
+/**
+ * The one source for each page's search title and description.
+ * Titles stay 50 to 60 characters and descriptions 150 to 160; pageMeta.test.ts checks both.
+ */
 export const PAGE_META: Record<string, PageMeta> = {
   "/": {
-    title: "Zain Adtani | AI Consultant · Author · Licensed Financial Professional",
+    title: "Financial Education and AI Consulting | Zain Adtani",
     description:
-      "AI Consultant, Author, and Licensed Financial Professional based in DFW Texas. I help small businesses run on AI, help creators publish books, and help families protect what they build.",
+      "Plain financial education for families, free tools and resources, books, and AI consulting that helps local businesses save time and catch missed calls.",
   },
   "/about": {
-    title: "About Zain Adtani — AI Consultant & Author in DFW Texas",
+    title: "About Zain Adtani, Licensed Financial Professional",
     description:
-      "Get to know Zain Adtani — an AI consultant, author, and systems builder based in Dallas-Fort Worth helping small businesses use AI and helping everyday people publish books.",
+      "See what Zain Adtani does: financial education for families, AI consulting for local businesses, and books. Find his credentials and ways to get in touch.",
   },
   "/services": {
-    title: "Services — AI Consulting & Book Coaching | Zain Adtani",
+    title: "AI Consulting Services for Local Businesses | Zain Adtani",
     description:
-      "AI websites, book publishing help, and AI workflow consulting from Zain Adtani — practical services for small businesses and first-time authors in DFW Texas.",
+      "AI websites, AI workflow help, and book publishing support from Adtani Education Ventures. Simple services for local businesses, with a free first call.",
   },
   "/ai-checkup": {
-    title: "Free AI Checkup | Adtani Education Ventures",
+    title: "Free AI Checkup for Your Local Business | Zain Adtani",
     description:
-      "A free report card for your business: how your website, Google reviews, social pages, and AI search visibility stack up, and what to fix first. From Adtani Education Ventures in Bedford, Texas.",
+      "Get a free report card for your business. See how your website, Google reviews, social pages, and AI search visibility stack up, and what to fix first.",
   },
   "/connect": {
-    title: "Connect with Zain Adtani | Income Opportunity & Family Protection",
+    title: "Connect With Zain Adtani: Family Protection and Income",
     description:
-      "Talk to Zain about a second income opportunity in financial education or about protecting your family with life insurance, wills, and trusts.",
+      "Talk with Zain Adtani about protecting your family with life insurance, wills, and trusts, or about a second income opportunity in financial education.",
   },
   "/books": {
-    title: "Book Portal — Reading List & Recommendations | Zain Adtani",
+    title: "Book Portal: My Books and Reading List | Zain Adtani",
     description:
-      "Zain Adtani's full reading list — books I've read, books I'm reading, and books I want to read, with notes, ratings, and recommendations across business, tech, and personal growth.",
+      "Browse the books Zain Adtani wrote and his full reading list, with notes, ratings, and recommendations across business, technology, and personal growth.",
   },
   "/family-protection-gap": {
-    title: "The Family Protection Gap | Zain Adtani",
+    title: "The Family Protection Gap: Free Guide | Zain Adtani",
     description:
-      "A plain-language guide to help families understand the gap between job benefits, savings, retirement accounts, and real protection. Free PDF.",
+      "A plain-language guide that helps families see the gap between job benefits, savings, retirement accounts, and real protection. Download the free PDF.",
   },
   "/resources": {
-    title: "Resources — Tools, Books & Links I Recommend | Zain Adtani",
+    title: "Free Resources: Tools, Quizzes, and Guides | Zain Adtani",
     description:
-      "A curated library of tools, books, articles, and links Zain Adtani recommends for AI, building small businesses, writing, and personal growth.",
+      "A running list of free tools, quizzes, guides, and prompt libraries for families and local business owners, plus other helpful finds from around the web.",
   },
   "/missed-call-calculator": {
-    title: "Missed Call Cost Calculator | Zain Adtani",
+    title: "Free Missed Call Cost Calculator for Owners | Zain Adtani",
     description:
-      "Move the sliders and see what missed calls cost your business every month and year. No email needed. From Zain Adtani.",
-  },
-  "/calculator": {
-    title: "Missed Call Money Calculator | Zain Adtani",
-    description:
-      "See what missed calls could be costing your business. Free, takes about a minute. From Zain Adtani.",
+      "Move the sliders and see what missed calls may cost your business each month and each year. Free to use, takes two minutes, and no email is needed to see it.",
   },
   "/owner-stress-test": {
-    title: "Owner Stress Test | Zain Adtani",
+    title: "Owner Stress Test for Local Business Owners | Zain Adtani",
     description:
-      "If you stopped working tomorrow, what breaks first? A free 2 minute test for local business owners. See your missed call leak and your safety net in one grade. Educational only.",
+      "If you stopped working tomorrow, what breaks first? A free two minute test for local business owners that grades your missed call leak and safety net.",
   },
   "/investing": {
-    title: "Investing — Simple Long-Term Money Philosophy | Zain Adtani",
+    title: "Simple Long-Term Investing Philosophy | Zain Adtani",
     description:
-      "Zain Adtani's plain-English investing philosophy — simple, steady steps to grow your money over decades without the noise, hype, or stock tips.",
+      "A plain-English investing philosophy built on simple, steady steps to grow money over decades, without the noise, hype, or stock tips. Education only.",
   },
   "/tools": {
-    title: "Tools — Software I Use Every Day | Zain Adtani",
+    title: "Tools: Software and AI Apps I Use Daily | Zain Adtani",
     description:
-      "A categorized list of the software, AI tools, and apps Zain Adtani uses every day for building, writing, designing, automating, and running a small business.",
+      "A categorized list of the software, AI tools, and apps Zain Adtani uses every day for building, writing, designing, automating, and running a business.",
   },
   "/projects": {
-    title: "Fun Projects — Zain Adtani",
+    title: "Fun Projects: Notion Builds and AI Songs | Zain Adtani",
     description:
-      "A collection of fun side projects by Zain Adtani — a Notion Pokédex, a Harry Potter timeline, AI songs, and other creative experiments.",
+      "A collection of fun side projects by Zain Adtani, including a Notion Pokédex, a Harry Potter timeline, AI songs, and other creative experiments to explore.",
   },
   "/projects/ai-songs": {
-    title: "AI Songs | Zain Adtani",
-    description: "Fun study music made with AI to help you remember tricky topics.",
+    title: "AI Songs: Fun Study Music Made With AI | Zain Adtani",
+    description:
+      "Fun study music made with AI to help you remember tricky topics. Press play, listen along, and pick up ideas through simple songs you can replay anytime.",
   },
   "/lab": {
-    title: "The Lab — Just For Fun | Zain Adtani",
-    description: "Pokémon, Harry Potter, and other side projects Zain built for fun in Notion.",
+    title: "The Lab: Side Projects Built Just for Fun | Zain Adtani",
+    description:
+      "Pokémon, Harry Potter, and other side projects Zain Adtani built for fun in Notion. Not everything has to make money, so take a look around and explore.",
   },
   "/pokedex": {
-    title: "Zain's Notion Pokédex — Zain Adtani",
-    description: "All 151 original Pokémon. Built in Notion.",
+    title: "Notion Pokédex: All 151 Original Pokémon | Zain Adtani",
+    description:
+      "Browse all 151 original Pokémon in a Pokédex built in Notion. A fun side project from Zain Adtani that is free to open, explore, and enjoy at your own pace.",
   },
   "/harry-potter": {
-    title: "Harry Potter World — Zain Adtani",
-    description: "Seven books. One journey. Every moment that mattered.",
+    title: "Harry Potter World: Seven Books, One Journey | Zain Adtani",
+    description:
+      "Seven books, one journey, and every moment that mattered. A fan timeline of the Harry Potter series, built for fun by Zain Adtani and free to explore.",
   },
   "/digital-products": {
-    title: "Digital Product HQ — Free Guides & Tools | Zain Adtani",
+    title: "Digital Product HQ: Guides and Simple Tools | Zain Adtani",
     description:
-      "Free guides and simple tools from Zain Adtani — AI prompt packs, budget worksheets, and family protection planners, all sold through Gumroad.",
+      "Guides and simple tools from Zain Adtani, including AI prompt packs, budget worksheets, and family protection planners, sold through his Gumroad store.",
   },
   "/ai-prompts": {
-    title: "AI Prompt Library — Curated ChatGPT & Claude Prompts | Zain Adtani",
+    title: "AI Prompt Library for ChatGPT and Claude | Zain Adtani",
     description:
-      "Zain Adtani's curated library of AI prompts for ChatGPT, Claude, and Gemini — searchable, tagged, and built for real work across writing, business, and learning.",
+      "A curated library of AI prompts for ChatGPT, Claude, and Gemini. Searchable, tagged, and built for real work across writing, business, and everyday learning.",
   },
   "/prompts": {
-    title: "AI Starter Prompts — 12 Prompts That Will Change How You Work",
-    description: "12 free AI starter prompts you can steal and use today. No signup required.",
-  },
-  "/life-notes": {
-    title: "Life Notes — Short Ideas Worth Re-Using | Zain Adtani",
+    title: "12 Free AI Starter Prompts You Can Use Today | Zain Adtani",
     description:
-      "Short, searchable life notes from Zain Adtani — bite-sized ideas, lessons, and reminders on work, money, parenting, and personal growth, easy to copy and re-use.",
+      "12 free AI starter prompts you can steal and use today. No signup required. Copy a prompt, paste it into your AI tool, and get better answers right away.",
   },
   "/lifenotes": {
-    title: "Life Notes | Zain Adtani",
-    description: "Fifteen short Life Notes from Zain Adtani. One new note is featured each day, and each note has its own page.",
+    title: "Life Notes: 15 Short Lines to Live By | Zain Adtani",
+    description:
+      "Fifteen short Life Notes from Zain Adtani. One new note is featured each day, and each note has its own page that you can open, copy, and share freely.",
   },
   "/resources/label-iq": {
-    title: "Label IQ: Read Any Food Label in 10 Seconds",
+    title: "Label IQ: Read Any Food Label in 10 Seconds | Zain Adtani",
     description:
-      "Food brands hide junk behind fancy words. Learn the one rule, the serving size trick, and the 4 villains. Free cheat sheet from Zain Adtani.",
+      "Food brands hide junk behind fancy words. Learn the one simple rule, the serving size trick, and the 4 villains with this free cheat sheet from Zain Adtani.",
   },
   "/resources/life-insurance-calculator": {
     title: "Life Insurance Calculator: How Much Coverage Do You Need?",
@@ -125,24 +126,66 @@ export const PAGE_META: Record<string, PageMeta> = {
       "Answer 7 quick questions and get a plain-English estimate of how much life insurance your family might need. Free from Zain Adtani, no email required.",
   },
   "/resources/final-expense-estimator": {
-    title: "Final Expense Estimator | Zain Adtani",
-    description: "Free 30-second estimator for burial costs, debts, and legacy. See the full math, no email needed. From Zain Adtani.",
+    title: "Final Expense Estimator: Burial and Legacy | Zain Adtani",
+    description:
+      "A free 30-second estimator for burial costs, debts, and legacy. See the full math behind your number with no email needed. Education from Zain Adtani.",
   },
   "/resources/term-vs-whole-life-quiz": {
-    title: "Term vs. Whole Life Quiz | Zain Adtani",
-    description: "Five questions, sixty seconds. Find the life insurance strategy that fits your real life. Free from Zain Adtani, no email required.",
+    title: "Term vs. Whole Life Insurance: Free Quiz | Zain Adtani",
+    description:
+      "Five questions, sixty seconds. Find the life insurance strategy that fits your real life with this free quiz from Zain Adtani. No email is required to start.",
   },
   "/resources/ai-news-songs": {
-    title: "AI News Songs | Zain Adtani",
+    title: "AI News Songs: The Day's Headlines as Music | Zain Adtani",
     description:
-      "The day's headlines, turned into a song.",
+      "The day's headlines, turned into a song. Browse the song library, press play, and catch up on the news in a few minutes with AI News Songs from Zain Adtani.",
   },
   "/roth-ira-game": {
-    title: "The Roth IRA Game | Zain Adtani",
-    description: "A fun 3-minute game that teaches how a Roth IRA works and walks through 7 ETFs. Education only.",
+    title: "The Roth IRA Game: See How a Roth IRA Works | Zain Adtani",
+    description:
+      "A fun 3-minute game that teaches how a Roth IRA works and walks through 7 ETFs. Built for education only, not advice, and free to play from Zain Adtani.",
+    noindex: true,
   },
   "/buzzerblock-privacy": {
     title: "BuzzerBlock Privacy Policy | Adtani Education Ventures",
-    description: "BuzzerBlock does not collect, store, or share personal information.",
+    description:
+      "BuzzerBlock does not collect, store, or share personal information. Read the full privacy policy for the app from Adtani Education Ventures LLC right here.",
   },
 };
+
+const NOTE_EXTRAS = [
+  " A new note is featured every day.",
+  " Read it, copy it, and share it.",
+  " Each note has its own page.",
+  " Free to read.",
+  " Short and plain.",
+];
+
+/** Each Life Note gets its own title and a description padded to search length with whole sentences. */
+export function lifeNoteMeta(number: number): PageMeta {
+  const base = `Life Note ${number}: "${LIFE_NOTES[number - 1]}" One of ${LIFE_NOTES.length} short Life Notes from Zain Adtani.`;
+  let best = base;
+  for (let mask = 0; mask < 1 << NOTE_EXTRAS.length; mask++) {
+    const text = base + NOTE_EXTRAS.filter((_, i) => mask & (1 << i)).join("");
+    if (text.length <= 160 && text.length > best.length) best = text;
+  }
+  return {
+    title: `Life Note ${number} of ${LIFE_NOTES.length}: A Short Idea to Live By | Zain Adtani`,
+    description: best,
+  };
+}
+
+/** Canonical address for a path on the live domain. */
+export function canonicalFor(pathname: string): string {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return path === "/" || path === "" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
+}
+
+export function metaForPath(pathname: string): PageMeta | undefined {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path.startsWith("/lifenotes/")) {
+    const number = parseNoteNumber(path.slice("/lifenotes/".length));
+    return number ? lifeNoteMeta(number) : undefined;
+  }
+  return PAGE_META[path];
+}

@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 
@@ -139,14 +138,7 @@ export default function Resources() {
 
   return (
     <div className="page-warm min-h-screen">
-      <Helmet>
-        <title>Resources — Tools, Books & Links I Recommend | Zain Adtani</title>
-        <meta name="description" content="A curated library of tools, books, articles, and links Zain Adtani recommends for AI, building small businesses, writing, and personal growth." />
-        <meta property="og:title" content="Resources — Zain Adtani's Recommended Tools & Reading" />
-        <meta property="og:description" content="Curated tools, books, articles, and links for AI, small business, writing, and personal growth." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com/resources" />
-      </Helmet>
+      
 
 
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-4">

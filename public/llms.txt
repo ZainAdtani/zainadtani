@@ -1,23 +1,44 @@
 # Zain Adtani
 
-> AI consultant, author, and systems builder based in Dallas–Fort Worth. Helps small businesses use AI to work smarter, and helps everyday people publish their first book.
+> Plain financial education for families and simple AI help for local businesses, with free tools, books, and a short daily newsletter.
 
-## Pages
+This site is run by Zain Adtani, a Licensed Financial Professional, AI consultant, and author. Through Adtani Education Ventures LLC, he builds simple AI systems that save local businesses time and catch the calls they miss. The site is for families who want to understand protection and money basics, and for local business owners who want practical help with AI. Financial content is educational only.
 
-- [Home](/): Overview of Zain Adtani's work, services, and writing.
-- [About](/about): Background, credentials, and what Zain works on.
-- [Services](/services): AI consulting, AI websites, and book coaching offerings.
-- [Digital Product HQ](/digital-products): Courses, guides, templates, and tools.
-- [Book Portal](/books): Reading list with notes, ratings, and recommendations.
-- [Tools](/tools): Categorized list of software and AI tools used daily.
-- [Resources](/resources): Curated tools, books, articles, and links.
-- [AI Prompt Library](/ai-prompts): Searchable, tagged prompts for ChatGPT, Claude, Gemini.
-- [Life Notes](/life-notes): Short, copy-ready ideas on work, money, and growth.
-- [Investing](/investing): Plain-English long-term investing philosophy.
-- [Fun Projects](/projects): Side projects including a Notion Pokédex and Harry Potter timeline.
+## Main pages
+
+- [Home](https://zainadtani.com/): What the site offers, today's Life Note, and where to start.
+- [Services](https://zainadtani.com/services): AI websites, AI workflow help, and book publishing support for local businesses.
+- [Free AI Checkup](https://zainadtani.com/ai-checkup): A free report card on a business's website, reviews, social pages, and AI search visibility.
+- [Books](https://zainadtani.com/books): Books Zain Adtani wrote, plus his reading list with notes and ratings.
+- [Resources](https://zainadtani.com/resources): Free tools, quizzes, guides, and prompt libraries.
+- [About](https://zainadtani.com/about): What Zain Adtani does, his credentials, and how to get in touch.
+- [Connect](https://zainadtani.com/connect): Talk about family protection or an income opportunity in financial education.
+
+## Free tools for business owners
+
+- [Missed Call Cost Calculator](https://zainadtani.com/missed-call-calculator): Estimate what missed calls cost a business each month and year.
+- [Owner Stress Test](https://zainadtani.com/owner-stress-test): A two minute test that grades a business's missed call leak and safety net.
+- [AI Starter Prompts](https://zainadtani.com/prompts): 12 free prompts to copy and use.
+- [AI Prompt Library](https://zainadtani.com/ai-prompts): Searchable, tagged prompts for ChatGPT, Claude, and Gemini.
+- [Tools](https://zainadtani.com/tools): The software and AI tools Zain uses every day.
+
+## Financial education for families
+
+- [The Family Protection Gap](https://zainadtani.com/family-protection-gap): A plain-language guide with a free PDF.
+- [Life Insurance Calculator](https://zainadtani.com/resources/life-insurance-calculator): Seven questions for a rough coverage estimate.
+- [Term vs. Whole Life Quiz](https://zainadtani.com/resources/term-vs-whole-life-quiz): A five question quiz on which approach may fit.
+- [Final Expense Estimator](https://zainadtani.com/resources/final-expense-estimator): Estimate burial costs, debts, and legacy.
+- [Investing](https://zainadtani.com/investing): A simple long-term investing philosophy. Education only.
+
+## Writing
+
+- [Life Notes](https://zainadtani.com/lifenotes): Fifteen short lines to live by, one featured each day.
+- [The Z Letter](https://the-z-letter.beehiiv.com/subscribe): A short daily note on AI, money, and building.
+- [Digital Product HQ](https://zainadtani.com/digital-products): Guides and simple tools.
 
 ## Optional
 
-- [Pokédex Project](/pokedex): All 151 original Pokémon, built in Notion.
-- [Harry Potter Timeline](/harry-potter): Full series timeline and fan tribute.
-- [Archive](/archive): Older pages kept for reference.
+- [Label IQ](https://zainadtani.com/resources/label-iq): A cheat sheet for reading food labels.
+- [AI News Songs](https://zainadtani.com/resources/ai-news-songs): The day's headlines as songs.
+- [Fun Projects](https://zainadtani.com/projects): Side projects, including a Notion Pokédex and a Harry Potter timeline.
+- [The Lab](https://zainadtani.com/lab): Projects built just for fun.

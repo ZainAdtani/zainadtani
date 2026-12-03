@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { NEWSLETTER_HOST, NEWSLETTER_NAME } from "@/data/newsletter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,14 +22,7 @@ import { StoryTimeline } from "@/components/StoryTimeline";
 const About = () => {
   return (
     <div className="min-h-screen bg-[#F7F4E8]">
-      <Helmet>
-        <title>About Zain Adtani — AI Consultant & Author in DFW Texas</title>
-        <meta name="description" content="Get to know Zain Adtani — an AI consultant, author, and systems builder based in Dallas-Fort Worth helping small businesses use AI and helping everyday people publish books." />
-        <meta property="og:title" content="About Zain Adtani — AI Consultant & Author" />
-        <meta property="og:description" content="AI consultant, author, and systems builder in Dallas-Fort Worth helping small businesses use AI and publish books." />
-        <meta property="og:type" content="profile" />
-        <link rel="canonical" href="https://zainadtani.com/about" />
-      </Helmet>
+      
       <main className="container mx-auto px-4 py-10 md:py-16 max-w-5xl">
         {/* Photo */}
         <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12 mb-6">

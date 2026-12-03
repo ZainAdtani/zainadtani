@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import cheatSheetPdf from "@/assets/label-iq-cheatsheet.pdf.asset.json";
 import { NEWSLETTER_NAME, NEWSLETTER_SUBSCRIBE_URL } from "@/data/newsletter";
 
@@ -7,20 +6,7 @@ export default function LabelIQ() {
 
   return (
     <div className="min-h-screen bg-background text-[#0A0F1A]">
-      <Helmet>
-        <title>Label IQ: Read Any Food Label in 10 Seconds</title>
-        <meta
-          name="description"
-          content="Food brands hide junk behind fancy words. Learn the one rule, the serving size trick, and the 4 villains. Free cheat sheet from Zain Adtani."
-        />
-        <link rel="canonical" href="https://zainadtani.com/resources/label-iq" />
-        <meta property="og:title" content="Label IQ: Read Any Food Label in 10 Seconds" />
-        <meta
-          property="og:description"
-          content="The one rule, the serving size trick, and the 4 villains hiding in your pantry."
-        />
-        <meta property="og:url" content="https://zainadtani.com/resources/label-iq" />
-      </Helmet>
+      
 
       <style>{`
         @media print {

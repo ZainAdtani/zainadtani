@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { PARTNER_PLAN } from "@/data/ai-checkup";
 
@@ -105,17 +104,7 @@ function Bullet({ children }: { children: React.ReactNode }) {
 export default function Services() {
   return (
     <div className="min-h-screen bg-[#F7F4E8]">
-      <Helmet>
-        <title>Services — AI Consulting & Book Coaching | Zain Adtani</title>
-        <meta
-          name="description"
-          content="AI websites, book publishing help, and AI workflow consulting from Zain Adtani — practical services for small businesses and first-time authors in DFW Texas."
-        />
-        <meta property="og:title" content="Services — Zain Adtani | AI Consulting & Book Coaching" />
-        <meta property="og:description" content="AI websites, book publishing help, and AI workflow consulting from Zain Adtani — practical services for small businesses and first-time authors." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com/services" />
-      </Helmet>
+      
 
       {/* Section 1: Hero */}
       <section className="px-4 pt-10 pb-6 text-center">

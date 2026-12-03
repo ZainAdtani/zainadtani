@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 import { useTweenedNumber } from "@/hooks/useTweenedNumber";
 import { GaugeBar } from "@/components/money/GaugeBar";
@@ -106,26 +105,7 @@ export default function FinalExpenseEstimator() {
 
   return (
     <div className="min-h-screen bg-background text-[#0A0F1A]">
-      <Helmet>
-        <title>Final Expense Estimator | Zain Adtani</title>
-        <meta
-          name="description"
-          content="Free 30-second estimator for burial costs, debts, and legacy. See the full math, no email needed. From Zain Adtani."
-        />
-        <link
-          rel="canonical"
-          href="https://zainadtani.com/resources/final-expense-estimator"
-        />
-        <meta property="og:title" content="Final Expense Estimator | Zain Adtani" />
-        <meta
-          property="og:description"
-          content="Free 30-second estimator for burial costs, debts, and legacy. No email needed."
-        />
-        <meta
-          property="og:url"
-          content="https://zainadtani.com/resources/final-expense-estimator"
-        />
-      </Helmet>
+      
 
       <main className="max-w-5xl mx-auto px-6 py-16 md:py-20">
         {/* Heading */}

@@ -54,6 +54,7 @@ function PageFallback() {
 
 const HEAD_SELECTORS = [
   'meta[name="description"]',
+  'meta[name="robots"]',
   'meta[property="og:title"]',
   'meta[property="og:description"]',
   'meta[property="og:url"]',

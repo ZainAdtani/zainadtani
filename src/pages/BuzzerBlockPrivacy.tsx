@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 
 const CONTACT_EMAIL = "zkadtani@gmail.com";
 
@@ -7,14 +6,7 @@ const paragraphClass = "mt-5 font-sans text-[16px] text-white/85 leading-[1.8]";
 const BuzzerBlockPrivacy = () => {
   return (
     <div className="min-h-screen bg-background text-white">
-      <Helmet>
-        <title>BuzzerBlock Privacy Policy | Adtani Education Ventures</title>
-        <meta
-          name="description"
-          content="BuzzerBlock does not collect, store, or share personal information."
-        />
-        <link rel="canonical" href="https://zainadtani.com/buzzerblock-privacy" />
-      </Helmet>
+      
 
       <div className="container mx-auto px-4 py-16 md:py-24 max-w-3xl">
         <p className="font-sans text-[12px] font-semibold tracking-[0.18em] uppercase text-[#447BBE]">

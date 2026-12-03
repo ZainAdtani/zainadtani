@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail, PhoneOff, ShieldCheck } from "lucide-react";
@@ -28,10 +27,6 @@ import {
   type StressInputs,
 } from "@/data/owner-stress-test";
 
-const TITLE = "Owner Stress Test | Zain Adtani";
-const DESCRIPTION =
-  "If you stopped working tomorrow, what breaks first? A free 2 minute test for local business owners. See your missed call leak and your safety net in one grade. Educational only.";
-const CANONICAL = "https://zainadtani.com/owner-stress-test";
 
 const LUCKIEST = { fontFamily: "'Luckiest Guy', cursive", letterSpacing: "0.02em" };
 
@@ -444,18 +439,7 @@ export default function OwnerStressTest() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-card text-foreground">
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={CANONICAL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={CANONICAL} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-      </Helmet>
+      
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20">
         {/* Hero */}

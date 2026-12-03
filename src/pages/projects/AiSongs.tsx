@@ -1,5 +1,4 @@
-import { Helmet } from "react-helmet-async";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -123,13 +122,7 @@ Prior year whisper becomes your song`;
 export default function AiSongs() {
   return (
     <>
-      <Helmet>
-        <title>AI Songs | Zain Adtani</title>
-        <meta
-          name="description"
-          content="Fun study music made with AI to help you remember tricky topics."
-        />
-      </Helmet>
+      
 
       <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/20">
         {/* Breadcrumbs */}
@@ -168,7 +161,7 @@ export default function AiSongs() {
             {/* Song 1: File Size Flow */}
             <Card className="overflow-hidden">
               <CardHeader>
-                <CardTitle className="text-2xl">File Size Flow: KB MB GB Rap</CardTitle>
+                <h2 className="sub-heading text-2xl font-semibold leading-none tracking-tight">File Size Flow: KB MB GB Rap</h2>
                 <CardDescription>
                   Rap lesson that explains bits, bytes, kilobytes, megabytes, and gigabytes in simple terms.
                 </CardDescription>
@@ -204,7 +197,7 @@ export default function AiSongs() {
             {/* Song 2: Carry It Forward */}
             <Card className="overflow-hidden">
               <CardHeader>
-                <CardTitle className="text-2xl">Carry It Forward</CardTitle>
+                <h2 className="sub-heading text-2xl font-semibold leading-none tracking-tight">Carry It Forward</h2>
                 <CardDescription>
                   Pop style song about prior year tax returns, carryforwards, and why you always check last year's file.
                 </CardDescription>

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CopyBlock } from "@/components/CopyBlock";
-import { Helmet } from "react-helmet-async";
 
 interface Prompt {
   title: string;
@@ -63,13 +62,7 @@ const PROMPTS: Prompt[] = [
 export default function Prompts() {
   return (
     <>
-      <Helmet>
-        <title>AI Starter Prompts — 12 Prompts That Will Change How You Work</title>
-        <meta
-          name="description"
-          content="12 free AI starter prompts you can steal and use today. No signup required."
-        />
-      </Helmet>
+      
 
       <div className="container mx-auto px-4 max-w-6xl py-20">
         {/* Hero */}
@@ -92,7 +85,7 @@ export default function Prompts() {
                   <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary text-primary-foreground font-bold text-sm shrink-0">
                     {i + 1}
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
+                  <h2 className="sub-heading text-lg font-semibold text-foreground">{p.title}</h2>
                 </div>
                 <pre className="font-mono text-sm bg-card text-foreground/90 border border-primary/40 rounded-md p-4 whitespace-pre-wrap break-words overflow-x-auto">
                   <code>{p.text}</code>

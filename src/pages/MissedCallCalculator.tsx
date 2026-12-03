@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTweenedNumber } from "@/hooks/useTweenedNumber";
 import { Link } from "react-router-dom";
@@ -151,29 +150,7 @@ export default function MissedCallCalculator() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Helmet>
-        <title>Missed Call Cost Calculator | Zain Adtani</title>
-        <meta
-          name="description"
-          content="Move the sliders and see what missed calls cost your business every month and year. No email needed. From Zain Adtani."
-        />
-        <link
-          rel="canonical"
-          href="https://zainadtani.com/missed-call-calculator"
-        />
-        <meta
-          property="og:title"
-          content="Missed Call Cost Calculator | Zain Adtani"
-        />
-        <meta
-          property="og:description"
-          content="See what missed calls cost your business every month and year. No email needed."
-        />
-        <meta
-          property="og:url"
-          content="https://zainadtani.com/missed-call-calculator"
-        />
-      </Helmet>
+      
 
       <main className="max-w-5xl mx-auto px-6 py-16 md:py-20">
         {/* Brand line + heading */}

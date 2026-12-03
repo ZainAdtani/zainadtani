@@ -148,8 +148,6 @@ export default function RothIRAGame() {
   return (
     <div className="min-h-screen" style={{ background: BG, color: "#FFFFFF" }}>
       <Helmet>
-        <title>The Roth IRA Game | Zain Adtani</title>
-        <meta name="description" content="A fun 3-minute game that teaches how a Roth IRA works and walks through 7 ETFs. Education only." />
         <meta name="robots" content="noindex" />
       </Helmet>
 

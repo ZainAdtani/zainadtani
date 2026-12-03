@@ -170,12 +170,6 @@ export default function BooksHQ() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Book Portal — Reading List & Recommendations | Zain Adtani</title>
-        <meta name="description" content="Zain Adtani's full reading list — books I've read, books I'm reading, and books I want to read, with notes, ratings, and recommendations across business, tech, and personal growth." />
-        <meta property="og:title" content="Book Portal — Zain Adtani's Reading List" />
-        <meta property="og:description" content="Zain Adtani's full reading list with notes, ratings, and recommendations across business, tech, and personal growth." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com/books" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
@@ -303,7 +297,7 @@ export default function BooksHQ() {
                     </a>
                   )}
 
-                  <h3 className="font-semibold text-base mb-1 line-clamp-2 text-foreground">{book.title}</h3>
+                  <h2 className="sub-heading font-semibold text-base mb-1 line-clamp-2 text-foreground">{book.title}</h2>
                   <p className="text-sm text-muted-foreground mb-3">{book.author}</p>
 
                   <Badge className={`mb-3 w-fit ${STATUS_COLORS[book.status]}`} variant="outline">

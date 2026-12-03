@@ -1,11 +1,6 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Clock, Music2, Radio } from "lucide-react";
 
-const TITLE = "AI News Songs | Zain Adtani";
-const DESCRIPTION =
-  "The day's headlines, turned into a song.";
-const CANONICAL = "https://zainadtani.com/resources/ai-news-songs";
 
 /**
  * Small pill badge shown in the player area. The player is live now, so the
@@ -133,18 +128,7 @@ function SongCard({ song }: { song: Song }) {
 export default function AINewsSongs() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link rel="canonical" href={CANONICAL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={CANONICAL} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
-      </Helmet>
+      
 
       {/* Breadcrumb */}
       <nav

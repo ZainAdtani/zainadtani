@@ -1,21 +1,18 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import { OG_IMAGE, PAGE_META, SITE_ORIGIN } from "@/data/pageMeta";
-import { LIFE_NOTES, parseNoteNumber } from "@/data/lifeNotes";
+import { OG_IMAGE, canonicalFor, metaForPath } from "@/data/pageMeta";
 
-/** Fills Open Graph, Twitter, and canonical tags. A page Helmet still overrides any tag it sets. */
+/** Sets every page's title, description, robots, canonical, Open Graph, and Twitter tags from pageMeta. */
 export function SiteDefaults() {
   const { pathname } = useLocation();
-  const noteNumber = pathname.startsWith("/lifenotes/") ? parseNoteNumber(pathname.slice("/lifenotes/".length)) : null;
-  const meta = noteNumber
-    ? { title: `Life Note ${noteNumber} | Zain Adtani`, description: LIFE_NOTES[noteNumber - 1] }
-    : PAGE_META[pathname];
-  const canonical = pathname === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${pathname}`;
+  const meta = metaForPath(pathname);
+  const canonical = canonicalFor(pathname);
 
   return (
     <Helmet>
       {meta && <title>{meta.title}</title>}
       {meta && <meta name="description" content={meta.description} />}
+      {meta && <meta name="robots" content={meta.noindex ? "noindex" : "index, follow"} />}
       {meta && <meta property="og:title" content={meta.title} />}
       {meta && <meta property="og:description" content={meta.description} />}
       {meta && <meta name="twitter:title" content={meta.title} />}

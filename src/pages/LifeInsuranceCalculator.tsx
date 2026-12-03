@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { useMemo, useState } from "react";
 import { useTweenedNumber } from "@/hooks/useTweenedNumber";
 import { GaugeBar } from "@/components/money/GaugeBar";
@@ -145,29 +144,7 @@ export default function LifeInsuranceCalculator() {
 
   return (
     <div className="min-h-screen bg-background text-[#0A0F1A]">
-      <Helmet>
-        <title>Life Insurance Calculator: How Much Coverage Do You Need?</title>
-        <meta
-          name="description"
-          content="Answer 7 quick questions and get a plain-English estimate of how much life insurance your family might need. Free from Zain Adtani, no email required."
-        />
-        <link
-          rel="canonical"
-          href="https://zainadtani.com/resources/life-insurance-calculator"
-        />
-        <meta
-          property="og:title"
-          content="Life Insurance Calculator: How Much Coverage Do You Need?"
-        />
-        <meta
-          property="og:description"
-          content="Seven quick questions. One plain-English number. Free."
-        />
-        <meta
-          property="og:url"
-          content="https://zainadtani.com/resources/life-insurance-calculator"
-        />
-      </Helmet>
+      
 
       <main className="max-w-5xl mx-auto px-6 py-16 md:py-20">
         {/* Heading */}

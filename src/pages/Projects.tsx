@@ -1,6 +1,5 @@
-import { Helmet } from "react-helmet-async";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
@@ -14,14 +13,7 @@ export default function Projects() {
 
   return (
     <>
-      <Helmet>
-        <title>Fun Projects — Zain Adtani</title>
-        <meta name="description" content="A collection of fun side projects by Zain Adtani — a Notion Pokédex, a Harry Potter timeline, AI songs, and other creative experiments." />
-        <meta property="og:title" content="Fun Projects — Zain Adtani" />
-        <meta property="og:description" content="A collection of fun side projects by Zain Adtani — a Notion Pokédex, a Harry Potter timeline, AI songs, and other creative experiments." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com/projects" />
-      </Helmet>
+      
 
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Breadcrumbs */}
@@ -73,7 +65,7 @@ export default function Projects() {
                 </div>
               ) : null}
               <CardHeader>
-                <CardTitle>{project.title}</CardTitle>
+                <h2 className="sub-heading text-2xl font-semibold leading-none tracking-tight">{project.title}</h2>
                 <CardDescription>{project.description}</CardDescription>
               </CardHeader>
               <CardFooter className="mt-auto flex gap-2">

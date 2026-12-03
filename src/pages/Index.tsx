@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
   BookOpen,
@@ -255,21 +254,7 @@ const Index = () => {
   return (
     <div className="page-warm">
       <div id="top" />
-      <Helmet>
-        <title>Zain Adtani | AI Consultant · Author · Licensed Financial Professional</title>
-        <meta
-          name="description"
-          content="AI Consultant, Author, and Licensed Financial Professional based in DFW Texas. I help small businesses run on AI, help creators publish books, and help families protect what they build."
-        />
-        <meta property="og:title" content="Zain Adtani | AI Consultant · Author · Licensed Financial Professional" />
-        <meta
-          property="og:description"
-          content="AI Consultant, Author, and Licensed Financial Professional based in DFW Texas. I help small businesses run on AI, help creators publish books, and help families protect what they build."
-        />
-        <meta property="og:url" content="https://zainadtani.com" />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://zainadtani.com" />
-      </Helmet>
+      
       <BooksJsonLd />
 
       <div className="np">

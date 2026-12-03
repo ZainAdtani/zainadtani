@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Download, ShoppingCart, Calendar, BookOpen, Shield, PiggyBank, Briefcase } from "lucide-react";
@@ -12,13 +11,7 @@ const PDF_URL = pdfAsset.url;
 export default function FamilyProtectionGap() {
   return (
     <div className="min-h-screen">
-      <Helmet>
-        <title>The Family Protection Gap | Zain Adtani</title>
-        <meta
-          name="description"
-          content="A plain-language guide to help families understand the gap between job benefits, savings, retirement accounts, and real protection. Free PDF."
-        />
-      </Helmet>
+      
 
       {/* Hero */}
       <section className="container mx-auto px-4 pt-20 pb-16 max-w-4xl">

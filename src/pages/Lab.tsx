@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { TiltCard } from "@/components/motion/TiltCard";
 import pokemonImg from "@/assets/pokemon-pokedex.webp";
 import harryPotterImg from "@/assets/harry-potter-world.webp";
@@ -40,13 +39,7 @@ const PROJECTS = [
 const Lab = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>The Lab — Just For Fun | Zain Adtani</title>
-        <meta
-          name="description"
-          content="Pokémon, Harry Potter, and other side projects Zain built for fun in Notion."
-        />
-      </Helmet>
+      
 
       <section className="py-20">
         <div className="container mx-auto px-6 max-w-5xl">
@@ -76,7 +69,7 @@ const Lab = () => {
                   </span>
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
-                  <h3 className="font-sans font-bold text-xl text-foreground">{p.title}</h3>
+                  <h2 className="sub-heading font-sans font-bold text-xl text-foreground">{p.title}</h2>
                   <p className="text-sm text-[#D97706] flex-1">{p.description}</p>
                   <Link
                     to={p.href}
