@@ -18,7 +18,7 @@ const STARS: Star[] = [
     secondary: { label: "Missed Call Calculator", to: "/missed-call-calculator" },
     extra: { label: "Owner Stress Test", to: "/owner-stress-test" } },
   { id: "read", label: "Read", sub: "Books on Amazon", color: "#C7BE6A", size: 22, x: 64, y: 62,
-    title: "Start with a book.", sentence: "Three books, all live on Amazon. Pick the one that fits where you are.",
+    title: "Start with a book.", sentence: "Four books, all live on Amazon. Pick the one that fits where you are.",
     primary: { label: "See my books", to: "#books" } },
   { id: "play", label: "Play", sub: "iPhone apps", color: "#DD5013", size: 22, x: 86, y: 22,
     title: "Try an iPhone app.", sentence: "Five of my iPhone apps are on the App Store now. One more is on the way.",

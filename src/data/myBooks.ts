@@ -1,5 +1,14 @@
 /** Zain's own books, shared by the homepage and /books. */
-export const AMAZON_BOOKS = [
+export type AmazonBook = {
+  title: string;
+  subtitle?: string;
+  blurb: string;
+  price: string;
+  format: string;
+  asin: string;
+};
+
+export const AMAZON_BOOKS: AmazonBook[] = [
   {
     title: "The Family Protection Gap",
     blurb:
@@ -23,5 +32,14 @@ export const AMAZON_BOOKS = [
     price: "$24.99",
     format: "Hardcover",
     asin: "B0H7YYB72H",
+  },
+  {
+    title: "Think. Drive. Build.",
+    subtitle: "Turn Your Commute Into Business Time With an AI Co-Founder for $20 a Month",
+    blurb:
+      "Most people lose an hour a day just getting where they are going. This book turns that hour into business time, with a simple system for thinking, planning, and building alongside an AI co-founder that costs about $20 a month. The Workbook Edition adds notes pages after every chapter and trackers to keep your numbers honest.",
+    price: "$9.99",
+    format: "Paperback · Kindle · Hardcover",
+    asin: "B0HTKHF68D",
   },
 ];

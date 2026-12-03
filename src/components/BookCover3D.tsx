@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 /** Book cover that tilts toward the cursor, lifts on tap, and flips open to show existing text. */
-export function BookCover3D({ src, alt, inside }: { src: string; alt: string; inside: string }) {
+export function BookCover3D({ src, alt, inside, fallbackSrc }: { src: string; alt: string; inside: string; fallbackSrc?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const onMove = (e: React.PointerEvent) => {
@@ -18,7 +18,13 @@ export function BookCover3D({ src, alt, inside }: { src: string; alt: string; in
       <div ref={ref} onPointerMove={onMove} onPointerLeave={reset} className="book3d w-24 aspect-[2/3]" style={{ perspective: "700px" }}>
         <div className={`book3d-inner relative h-full w-full ${open ? "is-open" : ""}`}>
           <div className="book3d-face absolute inset-0 rounded-md bg-[#E9E4A6] p-1.5 shadow-[0_10px_24px_rgba(10,15,26,0.28)]">
-            <img src={src} alt={alt} width={96} height={144} loading="lazy" className="h-full w-full rounded-sm object-contain" />
+            <img src={src} alt={alt} width={96} height={144} loading="lazy" className="h-full w-full rounded-sm object-contain"
+              onError={fallbackSrc ? (e) => {
+                const img = e.currentTarget;
+                if (img.dataset.fallback) return;
+                img.dataset.fallback = "1";
+                img.src = fallbackSrc;
+              } : undefined} />
           </div>
           <div className="book3d-back absolute inset-0 overflow-auto rounded-md border border-border bg-[hsl(45,82%,94%)] p-2 font-sans text-[10.5px] leading-snug text-foreground">
             {inside}

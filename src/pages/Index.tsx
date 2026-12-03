@@ -330,9 +330,9 @@ const Index = () => {
           <SectionHead
             eyebrow="Author"
             title="My books"
-            sub="Three books, all live on Amazon. Pick the one that fits where you are."
+            sub="Four books, all live on Amazon. Pick the one that fits where you are."
           />
-          <div className="home-trio">
+          <div className="home-quad">
             {AMAZON_BOOKS.map((book) => (
               <ScrollReveal key={book.asin} className="min-w-0">
                 <article className="bubble book-card">
@@ -344,6 +344,12 @@ const Index = () => {
                       width={148}
                       height={222}
                       loading="lazy"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallback) return;
+                        img.dataset.fallback = "1";
+                        img.src = `/book-covers/${book.asin}.svg`;
+                      }}
                     />
                   </div>
                   <div className="book-details">
@@ -353,6 +359,11 @@ const Index = () => {
                     <h3 className="font-display text-[22px] leading-tight text-[#0A0F1A] mt-3">
                       {book.title}
                     </h3>
+                    {book.subtitle && (
+                      <p className="font-sans text-[13px] leading-snug text-[#0A0F1A]/70 mt-1">
+                        {book.subtitle}
+                      </p>
+                    )}
                     <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">
                       {book.blurb}
                     </p>

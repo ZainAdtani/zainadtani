@@ -190,17 +190,19 @@ export default function BooksHQ() {
       <div className="container mx-auto px-4 py-16 max-w-7xl">
         <section aria-labelledby="books-i-wrote" className="mb-14">
           <h2 id="books-i-wrote" className="font-display text-[28px] md:text-[34px] text-center text-foreground mb-6">Books I wrote</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {AMAZON_BOOKS.map((book) => (
               <div key={book.asin} className="bubble flex flex-col gap-4 p-5 sm:flex-row md:flex-col">
                 <BookCover3D
                   src={`/book-covers/${book.asin}.jpg`}
+                  fallbackSrc={`/book-covers/${book.asin}.svg`}
                   alt={`${book.title} book cover by Zain Adtani`}
                   inside={book.blurb}
                 />
                 <div className="flex flex-col min-w-0">
                   <span className="font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[#2F5C90]">{book.format}</span>
                   <h3 className="font-display text-[17px] leading-tight text-foreground mt-1">{book.title}</h3>
+                  {book.subtitle && <p className="font-sans text-[13px] leading-snug text-[#0A0F1A]/70 mt-1">{book.subtitle}</p>}
                   <p className="font-sans text-[13px] leading-relaxed text-foreground/75 mt-1 flex-1">{book.blurb}</p>
                   <a href={`https://www.amazon.com/dp/${book.asin}`} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 text-[14px]">
                     Get It on Amazon — {book.price}

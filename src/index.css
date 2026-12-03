@@ -502,6 +502,14 @@ body.hide-floating-controls button[aria-label="Back to top"] {
 @media (min-width: 60rem) {
   .home-trio, .bento-issues { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* My books grid only: 1 column on phones, 2 from 40rem, 4 from 72rem. */
+.home-quad { display: grid; gap: var(--home-gap); margin-top: 2rem; grid-auto-rows: 1fr; }
+@media (min-width: 40rem) {
+  .home-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 72rem) {
+  .home-quad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .np { --np-bg: 45 42% 94%; --np-fg: 222 44% 7%; --np-muted: 222 15% 32%; background: transparent; color: #0A0F1A; font-family: "DM Sans", sans-serif; }
 .np-serif, .np-h { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }

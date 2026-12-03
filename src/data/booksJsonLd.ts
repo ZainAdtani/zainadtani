@@ -5,7 +5,14 @@ const BOOK_FORMAT: Record<string, string> = {
   Hardcover: "https://schema.org/Hardcover",
 };
 
-/** Schema.org graph for the three books Zain wrote. Prices come from myBooks. */
+/** The linked Amazon edition is the Kindle one whenever a book lists Kindle. */
+function bookFormat(format: string) {
+  if (BOOK_FORMAT[format]) return BOOK_FORMAT[format];
+  if (format.includes("Kindle")) return "https://schema.org/EBook";
+  return "https://schema.org/Paperback";
+}
+
+/** Schema.org graph for the four books Zain wrote. Prices come from myBooks. */
 export function booksJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -14,7 +21,7 @@ export function booksJsonLd() {
       name: book.title,
       description: book.blurb,
       author: { "@type": "Person", name: "Zain Adtani", url: "https://zainadtani.com" },
-      bookFormat: BOOK_FORMAT[book.format] ?? "https://schema.org/Paperback",
+      bookFormat: bookFormat(book.format),
       url: `https://www.amazon.com/dp/${book.asin}`,
       offers: {
         "@type": "Offer",

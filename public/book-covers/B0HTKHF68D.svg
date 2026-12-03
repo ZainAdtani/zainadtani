@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Think. Drive. Build. by Zain Adtani">
+  <rect width="400" height="600" fill="#0A0F1A"/>
+  <g fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700">
+    <text x="44" y="200">Think.</text>
+    <text x="44" y="280">Drive.</text>
+    <text x="44" y="360">Build.</text>
+  </g>
+  <rect x="44" y="392" width="120" height="3" fill="#D97706"/>
+  <text x="44" y="548" fill="#E9E4A6" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="2">Zain Adtani</text>
+</svg>
