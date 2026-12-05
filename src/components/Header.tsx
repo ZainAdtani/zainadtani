@@ -31,6 +31,7 @@ const TOP_NAV: NavItem[] = [
     path: "/resources",
     children: [
       { label: "Resources home", path: "/resources" },
+      { label: "Song Library", path: "/resources/song-library" },
       { label: "Free AI Checkup", path: "/ai-checkup" },
       { label: "Missed Call Calculator", path: "/missed-call-calculator" },
       { label: "Owner Stress Test", path: "/owner-stress-test" },

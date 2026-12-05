@@ -1,0 +1,104 @@
+/* Song Library. Dark Nova page, brand colors only. */
+.song-page { background: #0A0F1A; }
+
+.song-tap {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .2s ease, border-color .2s ease, transform .15s ease;
+}
+.song-tap:active { transform: scale(.98); }
+.song-page :focus-visible { outline: 2px solid #E9E4A6; outline-offset: 2px; }
+
+.song-cover {
+  display: block;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--cover-x) var(--cover-y), rgba(255,255,255,.5) 0 4%, transparent 5%),
+    repeating-radial-gradient(circle at var(--cover-x) var(--cover-y), transparent 0 9%, rgba(255,255,255,.13) 9.5% 10.5%),
+    linear-gradient(var(--cover-angle), var(--cover-a), var(--cover-b));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+}
+
+.song-row, .song-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border: 1px solid transparent;
+}
+.song-row { gap: .875rem; min-height: 72px; padding: .5rem .5rem; border-radius: 16px; }
+.song-card { gap: 1rem; height: 100%; padding: .875rem; border-radius: 22px; background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.09); }
+.song-row.is-current { background: rgba(68,123,190,.18); border-color: rgba(68,123,190,.45); }
+.song-card.is-current { background: rgba(68,123,190,.18); border-color: rgba(68,123,190,.6); }
+
+.song-row-play {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.is-current .song-row-play { background: #DD5013; border-color: #DD5013; }
+
+@media (hover: hover) {
+  .song-row:hover { background: rgba(255,255,255,.07); }
+  .song-row.is-current:hover { background: rgba(68,123,190,.24); }
+  .song-card:hover { border-color: rgba(68,123,190,.6); }
+  .song-row:hover .song-row-play, .song-card:hover .song-row-play { background: #DD5013; border-color: #DD5013; }
+}
+
+.song-chip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 0 1rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,.85);
+  transition: border-color .2s ease, color .2s ease;
+}
+.song-chip:hover { border-color: #447BBE; color: #E9E4A6; }
+
+/* Sticky player. Sits under the open chat window (z 50). */
+.song-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 45;
+  background: rgba(10,15,26,.97);
+  border-top: 1px solid rgba(68,123,190,.4);
+  box-shadow: 0 -10px 30px rgba(0,0,0,.35);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.song-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.song-progress:disabled { cursor: default; }
+.song-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #DD5013 var(--done), rgba(255,255,255,.2) var(--done));
+}
+.song-progress::-webkit-slider-thumb { -webkit-appearance: none; height: 12px; width: 12px; margin-top: -4px; border-radius: 999px; background: #fff; }
+.song-progress::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); }
+.song-progress::-moz-range-progress { height: 4px; border-radius: 4px; background: #DD5013; }
+.song-progress::-moz-range-thumb { height: 12px; width: 12px; border: 0; border-radius: 999px; background: #fff; }
+
+/* The bar never covers the footer, and the floating buttons ride above it. */
+body.has-song-player { padding-bottom: var(--song-player-h, 96px); }
+body.has-song-player button[aria-label="Open chat assistant"],
+body.has-song-player button[aria-label="Back to top"] {
+  bottom: calc(var(--song-player-h, 96px) + .75rem) !important;
+}

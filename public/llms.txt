@@ -39,6 +39,6 @@ This site is run by Zain Adtani, a Licensed Financial Professional, AI consultan
 ## Optional
 
 - [Label IQ](https://zainadtani.com/resources/label-iq): A cheat sheet for reading food labels.
-- [AI News Songs](https://zainadtani.com/resources/ai-news-songs): The day's headlines as songs.
+- [Song Library](https://zainadtani.com/resources/song-library): Original songs by Zain Adtani that play on the page.
 - [Fun Projects](https://zainadtani.com/projects): Side projects, including a Notion Pokédex and a Harry Potter timeline.
 - [The Lab](https://zainadtani.com/lab): Projects built just for fun.

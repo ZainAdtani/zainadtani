@@ -135,10 +135,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Five questions, sixty seconds. Find the life insurance strategy that fits your real life with this free quiz from Zain Adtani. No email is required to start.",
   },
-  "/resources/ai-news-songs": {
-    title: "AI News Songs: The Day's Headlines as Music | Zain Adtani",
+  "/resources/song-library": {
+    title: "Song Library: Listen to Original Songs | Zain Adtani",
     description:
-      "The day's headlines, turned into a song. Browse the song library, press play, and catch up on the news in a few minutes with AI News Songs from Zain Adtani.",
+      "Press play on original songs by Zain Adtani: calm beats, anthems, songs for kids, raps, and workout energy. Every track plays right here on this one page.",
   },
   "/roth-ira-game": {
     title: "The Roth IRA Game: See How a Roth IRA Works | Zain Adtani",
