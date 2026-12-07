@@ -37,7 +37,10 @@ function TrackRow({ song, status, onToggle }: RowProps) {
           <span className={`block font-sans text-[15px] font-bold leading-snug sm:text-[16px] ${status ? "text-[#E9E4A6]" : "text-white"}`}>
             {song.title}
           </span>
-          <span className="mt-0.5 block font-sans text-[12.5px] tabular-nums text-white/60">
+          <span className="song-blurb line-clamp-2 mt-1 font-sans text-[13px] leading-snug text-white/65">
+            {song.blurb}
+          </span>
+          <span className="mt-1 block font-sans text-[12.5px] tabular-nums text-white/60">
             {status === "unavailable" ? "Coming soon" : song.duration}
           </span>
         </span>
@@ -75,7 +78,7 @@ export default function SongLibrary() {
               <button
                 type="button"
                 onClick={() => toggle(lead)}
-                className="song-tap inline-flex min-h-[60px] items-center gap-3 rounded-full bg-[#DD5013] py-2 pl-2 pr-7 text-[17px] font-bold text-white hover:bg-[#C64710]"
+                className="song-hero-play song-tap inline-flex min-h-[60px] items-center gap-3 rounded-full bg-[#DD5013] py-2 pl-2 pr-7 text-[17px] font-bold text-white"
               >
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#DD5013]">
                   <PlayIcon playing={isPlaying(lead)} className="h-5 w-5" />
@@ -85,7 +88,7 @@ export default function SongLibrary() {
               <p className="text-[13px] text-white/60">{lead.title}</p>
             </div>
           </div>
-          <CoverArt colors={["#DD5013", "#447BBE"]} seed={3} className="hidden aspect-square w-full rounded-3xl md:block" />
+          <CoverArt colors={["#DD5013", "#447BBE"]} seed={3} className="song-hero-cover hidden aspect-square w-full rounded-3xl md:block" />
         </header>
 
         <nav aria-label="Collections" className="flex flex-wrap gap-2">
@@ -110,6 +113,9 @@ export default function SongLibrary() {
                     <CoverArt colors={colorsOf(song)} seed={seedOf(song)} className="h-24 w-24 rounded-2xl sm:h-28 sm:w-28" />
                     <span className="min-w-0 flex-1 text-left">
                       <span className="block font-display text-[18px] font-extrabold leading-snug text-white">{song.title}</span>
+                      <span className="song-blurb line-clamp-2 mt-1 font-sans text-[13px] leading-snug text-white/65">
+                        {song.blurb}
+                      </span>
                       <span className="mt-2 flex items-center gap-2 text-[13px] tabular-nums text-white/65">
                         <span className="song-row-play"><PlayIcon playing={playing} className="h-4 w-4" /></span>
                         {statusFor(song) === "unavailable" ? "Coming soon" : song.duration}
@@ -127,7 +133,7 @@ export default function SongLibrary() {
             <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-20 pt-12">
               <h2 id={`${c.id}-title`} className="text-[26px] text-white sm:text-[30px]">{c.name}</h2>
               <p className="mt-1 text-[15px] text-white/65">{c.intro}</p>
-              <ul className="mt-4 grid gap-1 md:grid-cols-2 md:gap-x-4">
+              <ul className="mt-4 grid gap-3 md:grid-cols-2 md:gap-x-4">
                 {c.songs.map((song) => (
                   <TrackRow key={song.slug} song={song} status={statusFor(song)} onToggle={toggle} />
                 ))}
