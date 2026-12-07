@@ -26,7 +26,7 @@ import TermVsWholeLifeQuiz from "./pages/TermVsWholeLifeQuiz";
 import FinalExpenseEstimator from "./pages/FinalExpenseEstimator";
 import LifeInsuranceCalculator from "./pages/LifeInsuranceCalculator";
 import LabelIQ from "./pages/LabelIQ";
-import AINewsSongs from "./pages/AINewsSongs";
+import SongLibrary from "./pages/SongLibrary";
 
 const Projects = lazy(() => import("./pages/Projects"));
 const Tools = lazy(() => import("./pages/Tools"));
@@ -132,7 +132,8 @@ const App = () => (
                   <Route path="/calculator" element={<Navigate to="/missed-call-calculator" replace />} />
                   <Route path="/owner-stress-test" element={<OwnerStressTest />} />
                   <Route path="/ai-checkup" element={<AICheckup />} />
-                  <Route path="/resources/ai-news-songs" element={<AINewsSongs />} />
+                  <Route path="/resources/song-library" element={<SongLibrary />} />
+                  <Route path="/resources/ai-news-songs" element={<Navigate to="/resources/song-library" replace />} />
                   <Route path="/buzzerblock-privacy" element={<BuzzerBlockPrivacy />} />
                   <Route path="/lifenotes" element={<DailyLifeNotes />} />
                   <Route path="/lifenotes/:noteId" element={<LifeNotePage />} />

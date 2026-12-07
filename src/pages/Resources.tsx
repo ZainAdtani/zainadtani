@@ -17,6 +17,12 @@ const POSTS: ResourcePost[] = [
     link: { label: "Open the calculator", to: "/missed-call-calculator" },
   },
   {
+    category: "Music",
+    title: "Song Library",
+    text: "Original songs you can play right here.",
+    link: { label: "Listen now", to: "/resources/song-library" },
+  },
+  {
     category: "Quiz",
     title: "The Owner Stress Test",
     text: "A short test that shows where your business is leaking time and money.",
