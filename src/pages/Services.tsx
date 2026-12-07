@@ -233,6 +233,44 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Google Reviews add-on */}
+      <section id="google-reviews" className="scroll-mt-20 px-4 py-6">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="bubble p-6 md:p-10">
+            <div className="text-center max-w-2xl mx-auto">
+              <span className="text-[11px] font-medium tracking-widest uppercase text-[#2F5C90] font-sans">
+                GOOGLE REVIEWS
+              </span>
+              <h2 className="font-display font-extrabold text-[32px] md:text-[40px] leading-[1.1] text-[#0A0F1A] mt-3">
+                More Google reviews, without chasing anyone
+              </h2>
+              <p className="font-sans text-[16px] text-[#0A0F1A]/65 mt-4 leading-relaxed">
+                Your happy customers rarely leave a review because nobody asks. We ask for you, right after every visit, and put a tap card on your counter.
+              </p>
+            </div>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <FeatureCard icon="1" title="We ask after every visit" body="A short text goes out after the groom or the pickup, asking for a Google review. No awkward ask at the counter." />
+              <FeatureCard icon="2" title="One tap at the counter" body="A branded tap card. The customer taps their phone and lands straight on your review page." />
+              <FeatureCard icon="3" title="One minute a month" body="A short video shows your new reviews, your star rating, and what changed. You watch it in a minute and know it is working." />
+            </div>
+            <p className="font-sans text-[16px] text-[#0A0F1A] mt-8 text-center leading-relaxed">
+              <span className="font-display font-extrabold">$250 a month</span>, with the full Visibility Partner package included. Three-month starter. No setup fee. Cancel with a simple email after the starter.
+            </p>
+            <div className="mt-6 rounded-2xl border border-[#447BBE]/20 bg-[#447BBE]/5 p-5">
+              <h3 className="font-display font-bold text-[16px] text-[#0A0F1A] mb-2">What it is not</h3>
+              <p className="font-sans text-[14px] text-[#0A0F1A]/65 leading-relaxed">
+                No fake reviews, ever. We ask real customers and reply to real reviews. Fake ones get a business banned from Google, so the system only works with real ones. No promise of revenue or a set number of new clients. The promise is the work, done on time, plus the monthly numbers.
+              </p>
+            </div>
+            <div className="mt-8 flex justify-center">
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-cta">
+                Book a 10-minute call
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Work with me — pricing */}
       <section id="work-with-me" className="scroll-mt-20 px-4 py-6">
         <div className="max-w-6xl mx-auto px-6">
