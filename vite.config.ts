@@ -53,16 +53,16 @@ const sharePages = (): Plugin => {
         const url = `${SITE_ORIGIN}${route}`;
         const t = esc(meta.title), d = esc(meta.description), img = esc(share.image);
         const html = base
-          .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
-          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-          .replace(/(<meta property="og:image" content=")[^"]*/, `$1${img}`)
-          .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${img}`)
-          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)
-          .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
-          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${d}`)
-          .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${d}`)
-          .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`);
+          .replace(/<title>[^<]*<\/title>/, () => `<title>${t}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + d)
+          .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
+          .replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => a + img)
+          .replace(/(<meta name="twitter:image" content=")[^"]*/, (_, a) => a + img)
+          .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + t)
+          .replace(/(<meta name="twitter:title" content=")[^"]*/, (_, a) => a + t)
+          .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + d)
+          .replace(/(<meta name="twitter:description" content=")[^"]*/, (_, a) => a + d)
+          .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url);
         const dir = path.join(outDir, route.slice(1));
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, "index.html"), html);
