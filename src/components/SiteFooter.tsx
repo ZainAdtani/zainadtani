@@ -43,6 +43,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; to: string }[] 
   {
     heading: "Play",
     links: [
+      { label: "Z Tiles for Mac", to: "/z-tiles" },
       { label: "iPhone apps", to: "/#apps" },
       { label: "Fun projects", to: "/projects" },
       { label: "The Lab", to: "/lab" },

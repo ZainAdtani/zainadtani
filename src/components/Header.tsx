@@ -37,6 +37,7 @@ const TOP_NAV: NavItem[] = [
       { label: "Owner Stress Test", path: "/owner-stress-test" },
       { label: "Investing", path: "/investing" },
       { label: "Tools I use", path: "/tools" },
+      { label: "Z Tiles for Mac", path: "/z-tiles" },
       { label: "Fun projects", path: "/projects" },
       { label: "The Lab", path: "/lab" },
       { label: "Digital Product HQ", path: "/digital-products" },

@@ -1,7 +1,9 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import fs from "fs";
 import { componentTagger } from "lovable-tagger";
+import { PAGE_META, SHARE_PAGES, SITE_ORIGIN } from "./src/data/pageMeta";
 
 // https://vitejs.dev/config/
 // Production CSP as a <meta> tag, a fallback in case the host ignores public/_headers.
@@ -32,6 +34,43 @@ const cspMeta = (): Plugin => ({
   ],
 });
 
+// Writes dist/<page>/index.html for each SHARE_PAGES entry with that page's title,
+// description, and picture, so link previews are right. The app itself loads the same way.
+const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const sharePages = (): Plugin => {
+  let outDir = "dist";
+  return {
+    name: "share-pages",
+    apply: "build",
+    configResolved(c) {
+      outDir = path.resolve(c.root, c.build.outDir);
+    },
+    closeBundle() {
+      const base = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+      for (const [route, share] of Object.entries(SHARE_PAGES)) {
+        const meta = PAGE_META[route];
+        if (!meta) continue;
+        const url = `${SITE_ORIGIN}${route}`;
+        const t = esc(meta.title), d = esc(meta.description), img = esc(share.image);
+        const html = base
+          .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
+          .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
+          .replace(/(<meta property="og:image" content=")[^"]*/, `$1${img}`)
+          .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${img}`)
+          .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
+          .replace(/(<meta property="og:description" content=")[^"]*/, `$1${d}`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${d}`)
+          .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`);
+        const dir = path.join(outDir, route.slice(1));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), html);
+      }
+    },
+  };
+};
+
 const REQUIRED_ENV = ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"] as const;
 
 export default defineConfig(({ command, mode }) => {
@@ -48,7 +87,7 @@ export default defineConfig(({ command, mode }) => {
       host: "::",
       port: 8080,
     },
-    plugins: [react(), cspMeta(), mode === "development" && componentTagger()].filter(Boolean),
+    plugins: [react(), cspMeta(), sharePages(), mode === "development" && componentTagger()].filter(Boolean),
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

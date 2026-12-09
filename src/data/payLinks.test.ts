@@ -7,7 +7,7 @@ const root = new URL("../../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 test("every pay slug has one Stripe checkout and /speed uses speed-to-lead", () => {
-  assert.equal(Object.keys(PAY_LINKS).length, 19);
+  assert.equal(Object.keys(PAY_LINKS).length, 20);
   assert.equal(SPEED_SLUG, "speed-to-lead");
   for (const [slug, url] of Object.entries(PAY_LINKS)) {
     assert.match(url, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/);
