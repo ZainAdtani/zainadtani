@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CHECKUP_DELIVERY_BUSINESS_DAYS, CHECKUP_FORM_URL, PARTNER_CHECKOUT_URL, PARTNER_PLAN, SAMPLE_REPORTS } from "@/data/ai-checkup";
+const CALENDLY_URL = "https://calendly.com/zkadtani";
 
 
 function CheckupButton() {
@@ -100,7 +101,7 @@ export default function AICheckup() {
             <ul className="space-y-4">{benefits.map(benefit => <li key={benefit} className="flex items-start gap-3 leading-6"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{benefit}</span></li>)}</ul>
             <p className="mt-8"><span className="text-5xl font-bold">${PARTNER_PLAN.monthlyPrice}</span><span className="ml-2 text-lg text-background/75">/month</span></p>
             <Button asChild variant="secondary" className="mt-6 h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-base font-bold"><a href={PARTNER_CHECKOUT_URL} target="_blank" rel="noopener noreferrer">Start with the Partner Plan <ArrowUpRight aria-hidden="true" /></a></Button>
-            <p className="mt-4 text-sm leading-6 text-background/75">Questions first? That is fine too. Use the form above and Zain will reply.</p>
+            <p className="mt-4 text-sm leading-6 text-background/75">Questions first? That is fine too. <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">Book a free call</a>, or <a href={CHECKUP_FORM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">request your checkup</a> and Zain will reply.</p>
           </div>
         </div>
       </section>

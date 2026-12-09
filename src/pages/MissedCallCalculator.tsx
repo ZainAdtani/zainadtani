@@ -256,7 +256,7 @@ export default function MissedCallCalculator() {
             </p>
 
             <Link
-              to="/services#ai-consulting"
+              to="/ai-checkup"
               className="mt-4 block text-center font-sans font-bold text-[#447BBE] underline underline-offset-4 hover:text-[#DD5013] transition-colors px-6 py-2 text-[15px]"
             >
               Or start with a free AI checkup
