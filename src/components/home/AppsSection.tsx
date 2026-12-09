@@ -60,7 +60,7 @@ export function AppsSection() {
               I built it so my mom could stop fighting her windows. Drag a window, drop it on a tile, done. $1, one time.
             </p>
           </div>
-          <Link to="/z-tiles" className="btn-secondary shrink-0">Try it, then get it for $1</Link>
+          <Link to="/z-tiles" target="_blank" rel="noopener" className="btn-secondary shrink-0">Try it, then get it for $1</Link>
         </div>
 
         <h3 className="mt-10 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em] tone-muted">On the App Store</h3>

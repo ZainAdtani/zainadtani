@@ -268,7 +268,7 @@ const Index = () => {
             <h2 className="font-display text-2xl leading-tight tone-heading">New: Z Tiles for Mac</h2>
             <p className="mt-2 font-sans text-base leading-7 tone-heading">The $1 window app I built for my mom. Drag any window, drop it on a tile, it snaps into place.</p>
           </div>
-          <Link to="/z-tiles" className="btn-secondary shrink-0">Get Z Tiles for $1</Link>
+          <Link to="/z-tiles" target="_blank" rel="noopener" className="btn-secondary shrink-0">Get Z Tiles for $1</Link>
         </div>
       </section>
 

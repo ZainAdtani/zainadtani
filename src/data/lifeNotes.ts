@@ -1,3 +1,5 @@
+/// <reference lib="dom" />
+
 export const LIFE_NOTES: readonly string[] = [
   "Rich people buy time. Ambitious people buy skills. Lazy people buy distractions.",
   "Things don't take much time; procrastination does.",

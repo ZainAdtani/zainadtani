@@ -1,5 +1,5 @@
 import { NEWSLETTER_HOST, NEWSLETTER_NAME } from "@/data/newsletter";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Linkedin, Youtube, Mail, Instagram, CalendarDays } from "lucide-react";
 
 const CALENDLY = "https://calendly.com/zkadtani";
@@ -66,6 +66,7 @@ const FOOTER_SOCIALS = [
 ];
 
 export function SiteFooter() {
+  const location = useLocation();
   return (
     <footer className="bg-[#0A0F1A] text-white">
       <div className="home-shell py-9">
@@ -106,7 +107,7 @@ export function SiteFooter() {
                         {l.to.startsWith("http") ? (
                           <a href={l.to} target="_blank" rel="noopener noreferrer" className={cls}>{l.label}</a>
                         ) : (
-                          <Link to={l.to} className={cls}>{l.label}</Link>
+                          <Link to={l.to} target={location.pathname === "/" && l.to === "/z-tiles" ? "_blank" : undefined} rel={location.pathname === "/" && l.to === "/z-tiles" ? "noopener" : undefined} className={cls}>{l.label}</Link>
                         )}
                       </li>
                     );
