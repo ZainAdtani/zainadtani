@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import ZTilesDemo from "@/components/ZTilesDemo";
 
 /** Stripe Payment Link for Z Tiles ($1). After payment Stripe sends buyers to /z-tiles/thanks. */
@@ -56,6 +57,11 @@ const ZTiles = () => {
         <meta property="og:description" content="I built it for my mom. Try it in your browser, then grab it for $1." />
         <meta property="og:image" content="https://zainadtani.com/z-tiles/icon.png" />
       </Helmet>
+
+      <header className="container mx-auto max-w-5xl px-4 py-3 flex justify-between items-center font-sans text-sm">
+        <Link to="/">Zain Adtani</Link>
+        <Link to="/services">Services</Link>
+      </header>
 
       {/* Hero */}
       <section className="container mx-auto max-w-5xl px-4 pt-14 pb-10 md:pt-20 text-center">

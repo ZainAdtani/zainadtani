@@ -261,6 +261,17 @@ const Index = () => {
         <MinimalHero />
       </div>
 
+      <section aria-label="Z Tiles for Mac" className="home-shell">
+        <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start gap-4 md:flex-row md:items-center">
+          <img src="https://zainadtani.com/z-tiles/icon.png" alt="Z Tiles app icon" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-2xl leading-tight tone-heading">New: Z Tiles for Mac</h2>
+            <p className="mt-2 font-sans text-base leading-7 tone-heading">The $1 window app I built for my mom. Drag any window, drop it on a tile, it snaps into place.</p>
+          </div>
+          <Link to="/z-tiles" className="btn-secondary shrink-0">Get Z Tiles for $1</Link>
+        </div>
+      </section>
+
       <section aria-label="Free AI Checkup" className="home-shell">
           <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <div className="max-w-xl">
