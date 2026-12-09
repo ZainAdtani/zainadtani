@@ -19,6 +19,8 @@ import AICheckup from "./pages/AICheckup";
 import BuzzerBlockPrivacy from "./pages/BuzzerBlockPrivacy";
 import DailyLifeNotes, { LifeNotePage } from "./pages/DailyLifeNotes";
 import PayRedirect from "./pages/PayRedirect";
+import ZTiles from "./pages/ZTiles";
+import ZTilesThanks from "./pages/ZTilesThanks";
 import OwnerStressTest from "./pages/OwnerStressTest";
 import Investing from "./pages/Investing";
 import Prompts from "./pages/Prompts";
@@ -94,6 +96,8 @@ const App = () => (
         <HeadTagCleanup />
         <Routes>
           <Route path="/kdp-copilot" element={<Suspense fallback={<PageFallback />}><KDPCopilot /><ClosingCard /><SiteFooter /></Suspense>} />
+          <Route path="/z-tiles" element={<ZTiles />} />
+          <Route path="/z-tiles/thanks" element={<ZTilesThanks />} />
           <Route path="/speed" element={<PayRedirect slug="speed-to-lead" />} />
           <Route path="/pay/:slug" element={<PayRedirect />} />
           <Route

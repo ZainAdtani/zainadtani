@@ -2,6 +2,7 @@
 # (Cloudflare Pages / Netlify). Same destinations as src/data/payLinks.ts.
 # 302 so a Stripe link can change without a permanent cache.
 /speed  https://buy.stripe.com/aFa14n1yObDmaj1aVna3u0l  302
+/pay/z-tiles  https://buy.stripe.com/aFacN5fpEgXGdvdd3va3u0n  302
 /pay/speed-to-lead  https://buy.stripe.com/aFa14n1yObDmaj1aVna3u0l  302
 /pay/visibility-annual  https://buy.stripe.com/5kQcN5cdsdLu62L0gJa3u0k  302
 /pay/permit-alerts  https://buy.stripe.com/28E4gz5P4bDmcr92oRa3u0j  302

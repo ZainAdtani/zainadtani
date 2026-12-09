@@ -41,5 +41,6 @@
   <url><loc>https://zainadtani.com/resources/final-expense-estimator</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zainadtani.com/resources/term-vs-whole-life-quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://zainadtani.com/resources/song-library</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://zainadtani.com/z-tiles</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zainadtani.com/buzzerblock-privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -4,6 +4,7 @@
  * as speed-to-lead.
  */
 export const PAY_LINKS = {
+  "z-tiles": "https://buy.stripe.com/aFacN5fpEgXGdvdd3va3u0n",
   "speed-to-lead": "https://buy.stripe.com/aFa14n1yObDmaj1aVna3u0l",
   "visibility-annual": "https://buy.stripe.com/5kQcN5cdsdLu62L0gJa3u0k",
   "permit-alerts": "https://buy.stripe.com/28E4gz5P4bDmcr92oRa3u0j",
