@@ -3,7 +3,15 @@ import { useSearchParams } from "react-router-dom";
 import { SiteDefaults } from "@/components/SiteDefaults";
 import { PAY_LINKS } from "@/data/payLinks";
 
-const PAGE = "https://zainadtani.com/z-tiles/thanks";
+function downloadBrowserId() {
+  const key = "z-tiles-download-browser";
+  let id = window.localStorage.getItem(key);
+  if (!id) {
+    id = crypto.randomUUID();
+    window.localStorage.setItem(key, id);
+  }
+  return id;
+}
 const HELP = "mailto:zkadtani@gmail.com?subject=Z%20Tiles%20help";
 const C = { coral: "#F2585B", teal: "#22B8B0", amber: "#FFB62E", plum: "#8A4FBF", cream: "#FFF7EE" };
 const DOTS = [C.coral, C.teal, C.amber, C.plum, C.coral, C.teal];
@@ -49,7 +57,7 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
 
     void import("@/integrations/supabase/client")
       .then(({ supabase }) => supabase.functions.invoke<{ downloadUrl?: string }>("z-tiles-download", {
-        body: { sessionId },
+        body: { sessionId, browserId: downloadBrowserId() },
         signal: controller.signal,
       }))
       .then(({ data, error }) => {
@@ -64,9 +72,8 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
   }, [sessionId]);
 
   const checking = Boolean(sessionId) && downloadUrl === undefined;
-  const buyerPage = PAGE + "?" + new URLSearchParams({ session_id: sessionId ?? "" });
   const mailto = `mailto:?subject=${encodeURIComponent("My Z Tiles download")}&body=${encodeURIComponent(
-    `Open this on your Mac to download Z Tiles:\n${buyerPage}`,
+    `Open this on your Mac within an hour to download Z Tiles:\n${downloadUrl ?? ""}`,
   )}`;
 
   return (
@@ -101,7 +108,7 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
               <div className="mx-auto mt-8 max-w-md rounded-2xl border-2 bg-white p-5 text-left" style={{ borderColor: C.amber }}>
                 <p className="font-bold">You're on a phone or tablet.</p>
                 <p className="mt-1 text-[#0A0F1A]/75">
-                  Z Tiles runs on a Mac. Send this page to yourself, then open it on your Mac to download.
+                  Z Tiles runs on a Mac. Send yourself the download link and open it on your Mac within an hour.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a href={mailto} className="rounded-full px-5 py-2.5 font-semibold text-white" style={{ background: C.coral }}>
@@ -110,7 +117,7 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard?.writeText(buyerPage).then(() => setCopied(true)).catch(() => {});
+                      navigator.clipboard?.writeText(downloadUrl).then(() => setCopied(true)).catch(() => {});
                     }}
                     className="rounded-full border border-black/15 px-5 py-2.5 font-semibold"
                   >

@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { handleDownload } from "../../supabase/functions/z-tiles-download/handler.ts";
 
 const sessionId = "cs_live_fake_session_for_testing";
+const firstBrowser = "fe421294-9e21-4b81-b48d-0a907a1e3a81";
 const env = {
   stripeKey: "test-double",
   supabaseUrl: "https://storage.example",
@@ -18,19 +19,22 @@ const paid = {
   status: "complete",
   payment_status: "paid",
   amount_total: 100,
+  currency: "usd",
   payment_link: "plink_1UkZegFC6UeWpZav1vEMU2ER",
   line_items: { has_more: false, data: [{ quantity: 1, price }] },
 };
 
-function downloadRequest(id?: string) {
+function downloadRequest(id?: string, browserId = firstBrowser) {
   return new Request("https://functions.example/z-tiles-download", {
     method: "POST",
     headers: { Origin: "https://zainadtani.com" },
-    body: JSON.stringify({ sessionId: id }),
+    body: JSON.stringify({ sessionId: id, browserId }),
   });
 }
 
 test("a verified paid Z Tiles checkout receives a one-hour private attachment URL", async (t) => {
+  const start = Date.now();
+  t.mock.method(Date, "now", () => start);
   const signPath = "/object/sign/z-tiles-downloads/Z-Tiles-1.0.zip";
   const fetchMock = t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
     const url = new URL(input);
@@ -42,9 +46,17 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
       return Response.json(paid);
     }
 
-    assert.equal(url.href, env.supabaseUrl + "/storage/v1" + signPath);
-    assert.equal(options?.method, "POST");
     assert.equal(headers.get("Authorization"), "Bearer " + env.serviceRoleKey);
+    assert.equal(options?.method, "POST");
+    if (url.pathname.includes("/redemptions/")) {
+      assert.match(url.pathname, /^\/storage\/v1\/object\/z-tiles-downloads\/redemptions\/[a-f0-9]{64}\.json$/);
+      assert.equal(headers.get("x-upsert"), "false");
+      const record = JSON.parse(String(options?.body));
+      assert.match(record.owner, /^[a-f0-9]{64}$/);
+      assert.equal(record.expiresAt, start + 3_600_000);
+      return Response.json({});
+    }
+    assert.equal(url.href, env.supabaseUrl + "/storage/v1" + signPath);
     assert.deepEqual(JSON.parse(String(options?.body)), { expiresIn: 3600 });
     return Response.json({ signedURL: signPath + "?token=fake-storage-token" });
   });
@@ -56,7 +68,38 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
   assert.deepEqual(await response.json(), {
     downloadUrl: env.supabaseUrl + "/storage/v1" + signPath + "?token=fake-storage-token&download=Z-Tiles-1.0.zip",
   });
-  assert.equal(fetchMock.mock.callCount(), 2);
+  assert.equal(fetchMock.mock.callCount(), 3);
+});
+
+test("one browser can retry until the original deadline, including after a competing first request", async (t) => {
+  const secondBrowser = "806d26cc-4755-4ad3-9dcb-57bc6d9079e5";
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  let stored: string | undefined;
+  const lifetimes: number[] = [];
+  t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
+    const url = new URL(input);
+    if (url.hostname === "api.stripe.com") return Response.json(paid);
+    if (url.pathname.startsWith("/storage/v1/object/authenticated/")) return new Response(stored);
+    if (url.pathname.includes("/redemptions/")) {
+      assert.equal(new Headers(options?.headers).get("x-upsert"), "false");
+      if (stored) return new Response(null, { status: 409 });
+      stored = String(options?.body);
+      return Response.json({});
+    }
+    assert.match(url.pathname, /\/object\/sign\//);
+    lifetimes.push(JSON.parse(String(options?.body)).expiresIn);
+    return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.0.zip?token=test-only" });
+  });
+  const browsers = [firstBrowser, secondBrowser];
+  const responses = await Promise.all(browsers.map((id) => handleDownload(downloadRequest(sessionId, id), env)));
+  assert.deepEqual(responses.map((response) => response.status).sort(), [200, 403]);
+  const winner = browsers[responses.findIndex((response) => response.ok)];
+  now += 3_000_000;
+  assert.equal((await handleDownload(downloadRequest(sessionId, winner), env)).status, 200);
+  now += 600_000;
+  assert.equal((await handleDownload(downloadRequest(sessionId, winner), env)).status, 403);
+  assert.deepEqual(lifetimes, [3600, 600]);
 });
 
 test("missing, test mode and malformed session IDs do not call Stripe or storage", async (t) => {
@@ -73,6 +116,9 @@ test("an unrelated or unpaid checkout never reaches storage", async (t) => {
   const cases = [
     { status: "open" },
     { payment_status: "unpaid" },
+    { amount_total: 1 },
+    { amount_total: 101 },
+    { currency: "eur" },
     { payment_status: "no_payment_required", amount_total: 0 },
     { payment_link: "plink_other" },
     { livemode: false },

@@ -16,6 +16,7 @@ type CheckoutSession = {
   payment_status?: string;
   payment_link?: string;
   amount_total?: number;
+  currency?: string;
   line_items?: {
     has_more?: boolean;
     data?: { quantity?: number; price?: { product?: string; unit_amount?: number; currency?: string } }[];
@@ -40,12 +41,45 @@ function isPaidOrder(session: CheckoutSession, sessionId: string): boolean {
     session.status === "complete" &&
     session.payment_status === "paid" &&
     session.payment_link === PAYMENT_LINK &&
-    typeof session.amount_total === "number" &&
-    session.amount_total > 0 &&
+    session.amount_total === 100 &&
+    session.currency === "usd" &&
     item?.quantity === 1 &&
     item.price?.product === PRODUCT &&
     item.price.unit_amount === 100 &&
     item.price.currency === "usd";
+}
+
+async function digest(value: string): Promise<string> {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// A create-only private object records the first browser and deadline. Even simultaneous
+// requests go through Storage's unique bucket/path check. A retry never resets the clock.
+async function remainingDownloadSeconds(base: string, key: string, sessionId: string, browserId: string) {
+  const path = "/z-tiles-downloads/redemptions/" + await digest(sessionId) + ".json";
+  const headers = { Authorization: "Bearer " + key, apikey: key };
+  const owner = await digest(browserId);
+  let claim = { owner, expiresAt: Date.now() + DOWNLOAD_SECONDS * 1000 };
+  const created = await fetch(base + "/object" + path, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json", "x-upsert": "false" },
+    body: JSON.stringify(claim),
+    redirect: "error",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!created.ok) {
+    // Storage versions return 400 or 409 for an existing object. Read the winning
+    // record in either case. Only a record that already exists can authorize a retry.
+    if (created.status !== 400 && created.status !== 409) throw new Error("Cannot record download");
+    const existing = await fetch(base + "/object/authenticated" + path, {
+      headers, redirect: "error", signal: AbortSignal.timeout(8000),
+    });
+    if (!existing.ok) throw new Error("Cannot read download record");
+    claim = await existing.json();
+  }
+  if (claim?.owner !== owner || !Number.isSafeInteger(claim.expiresAt)) return 0;
+  return Math.min(DOWNLOAD_SECONDS, Math.floor((claim.expiresAt - Date.now()) / 1000));
 }
 
 export async function handleDownload(req: Request, env: DownloadEnvironment): Promise<Response> {
@@ -59,6 +93,8 @@ export async function handleDownload(req: Request, env: DownloadEnvironment): Pr
   const body = await req.json().catch(() => null);
   const sessionId = body?.sessionId;
   if (typeof sessionId !== "string" || !CHECKOUT_SESSION_ID.test(sessionId)) return unavailable(400);
+  const browserId = body?.browserId;
+  if (typeof browserId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(browserId)) return unavailable(400);
 
   const { stripeKey, supabaseUrl, serviceRoleKey } = env;
   if (!stripeKey || !supabaseUrl || !serviceRoleKey) {
@@ -83,6 +119,8 @@ export async function handleDownload(req: Request, env: DownloadEnvironment): Pr
     if (!isPaidOrder(await stripeResponse.json(), sessionId)) return unavailable(403);
 
     const storageBase = supabaseUrl.replace(/\/$/, "") + "/storage/v1";
+    const expiresIn = await remainingDownloadSeconds(storageBase, serviceRoleKey, sessionId, browserId);
+    if (expiresIn < 1) return unavailable(403);
     const signingResponse = await fetch(storageBase + SIGN_PATH, {
       method: "POST",
       headers: {
@@ -90,7 +128,7 @@ export async function handleDownload(req: Request, env: DownloadEnvironment): Pr
         apikey: serviceRoleKey,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ expiresIn: DOWNLOAD_SECONDS }),
+      body: JSON.stringify({ expiresIn }),
       signal: AbortSignal.timeout(8000),
       redirect: "error",
     });
