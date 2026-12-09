@@ -151,6 +151,12 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Drag any window, drop it on a tile, and it snaps into place. Z Tiles is a small Mac window app. Try it in your browser first, then get it for $1, one time.",
   },
+  "/z-tiles/thanks": {
+    title: "Z Tiles for Mac Purchase and Download | Zain Adtani",
+    description:
+      "Download Z Tiles for Mac after checkout. Open your purchase link to confirm your payment, get the app, and follow the simple steps to set it up on your Mac.",
+    noindex: true,
+  },
   "/buzzerblock-privacy": {
     title: "BuzzerBlock Privacy Policy | Adtani Education Ventures",
     description:
