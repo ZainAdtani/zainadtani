@@ -224,7 +224,7 @@ export default function Services() {
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <li className="bubble flex items-center gap-3 px-5 py-4">
             <Check className="h-5 w-5 shrink-0 text-[#2F5C90]" aria-hidden="true" />
-            <span className="font-sans text-[15px] text-[#0A0F1A]/80">3+ local businesses served so far, including Rolando</span>
+            <span className="font-sans text-[15px] text-[#0A0F1A]/80">3+ local businesses served so far.</span>
           </li>
           <li className="bubble flex items-center gap-3 px-5 py-4">
             <Check className="h-5 w-5 shrink-0 text-[#2F5C90]" aria-hidden="true" />
