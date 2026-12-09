@@ -242,7 +242,7 @@ export default function FinalExpenseEstimator() {
               Talk to Zain
             </a>
             <p className="mt-3 text-center font-sans text-[12px] text-white/50">
-              Want a licensed agent to walk you through this? Schedule a quick call.
+              Want a Licensed Financial Professional to walk you through this? Book a free 30-minute call.
             </p>
           </div>
         </section>

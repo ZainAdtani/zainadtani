@@ -184,7 +184,7 @@ describe("Owner stress test: findings", () => {
 describe("Owner stress test: disclaimer", () => {
   test("disclaimer says educational and names the license", () => {
     assert.match(DISCLAIMER, /^Educational estimate only\./);
-    assert.match(DISCLAIMER, /licensed life and health insurance agent in Texas/);
+    assert.match(DISCLAIMER, /Licensed Financial Professional, licensed for life and health insurance in Texas/);
   });
 });
 

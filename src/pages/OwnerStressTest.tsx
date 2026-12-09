@@ -603,7 +603,7 @@ export default function OwnerStressTest() {
               </span>
               <p className="mt-4 text-[26px] text-foreground" style={LUCKIEST}>Understand your safety net</p>
               <p className="mt-2 flex-1 font-sans text-[15px] leading-relaxed text-muted-foreground">
-                Book a free 30-minute educational call with Zain, a Licensed Financial Educator. Look at your numbers together and ask questions. No pressure, no obligation.
+                Book a free 30-minute educational call with Zain, a Licensed Financial Professional. Look at your numbers together and ask questions. No pressure, no obligation.
               </p>
               <span className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#447BBE] px-6 py-3 font-sans font-bold text-[16px] text-white transition-colors group-hover:bg-[#0A0F1A]">
                 Book a free call

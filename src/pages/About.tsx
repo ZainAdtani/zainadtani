@@ -41,7 +41,7 @@ const About = () => {
             <StoryTimeline className="text-[#0A0F1A]/80 leading-relaxed">
               <p>Hey friends. I'm Zain Adtani. Most people call me Z.</p>
               <p>
-                I'm an AI consultant, a licensed financial professional, and an author, based in
+                I'm an AI consultant, a Licensed Financial Professional, and an author, based in
                 Dallas-Fort Worth.
               </p>
               <p>I teach families how money actually works. Then I help them protect it.</p>
