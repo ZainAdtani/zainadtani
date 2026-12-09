@@ -12,6 +12,8 @@ function BuyButton({ big = false }: { big?: boolean }) {
   return (
     <a
       href={live ? ZTILES_CHECKOUT : "#buy"}
+      target="_blank"
+      rel="noopener"
       className={`inline-flex items-center justify-center rounded-full font-bold text-white shadow-lg transition-transform hover:scale-[1.03] ${
         big ? "px-9 py-4 text-lg" : "px-7 py-3 text-base"
       }`}
