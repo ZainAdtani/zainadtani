@@ -38,7 +38,7 @@ const FAQ = [
     a: "Your Mac makes every window app ask for \"Accessibility\" before it can move other windows. You turn one switch on, once. The app walks you through it.",
   },
   { q: "Which Macs does it work on?", a: "Any Mac on macOS 14 Sonoma or newer. Apple Silicon and Intel." },
-  { q: "How do I get it after I pay?", a: "The download page opens right after checkout. Stripe also emails your receipt." },
+  { q: "How do I get it after I pay?", a: "The download page opens right after checkout. Buying on your phone? That page lets you email the link to yourself, so you can download it on your Mac." },
   { q: "What if I don't like it?", a: "Email me within 30 days and I'll refund your dollar. No questions." },
 ];
 
@@ -75,6 +75,7 @@ const ZTiles = () => {
           </a>
         </div>
         <p className="mt-4 text-sm text-[#0A0F1A]/55">No subscription. No account. Checked by Apple.</p>
+        <p className="mt-1 text-sm text-[#0A0F1A]/55 md:hidden">On your phone? Buy here, download on your Mac later.</p>
       </section>
 
       {/* Live demo */}
