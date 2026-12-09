@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { useSearchParams } from "react-router-dom";
+import { SiteDefaults } from "@/components/SiteDefaults";
+import { PAY_LINKS } from "@/data/payLinks";
 
-const DOWNLOAD = "/downloads/Z-Tiles-1.0.zip";
 const PAGE = "https://zainadtani.com/z-tiles/thanks";
+const HELP = "mailto:zkadtani@gmail.com?subject=Z%20Tiles%20help";
 const C = { coral: "#F2585B", teal: "#22B8B0", amber: "#FFB62E", plum: "#8A4FBF", cream: "#FFF7EE" };
 const DOTS = [C.coral, C.teal, C.amber, C.plum, C.coral, C.teal];
+const BUTTON_CLASS = "mt-8 inline-flex items-center justify-center rounded-full px-9 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-[1.03]";
+const BUTTON_STYLE = { background: `linear-gradient(90deg, ${C.amber}, ${C.coral} 45%, ${C.plum})` };
 
 const STEPS: { text: string; note?: string }[] = [
   {
@@ -34,90 +38,135 @@ function useIsMac() {
   return isMac;
 }
 
-const ZTilesThanks = () => {
+function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
   const isMac = useIsMac();
   const [copied, setCopied] = useState(false);
+  const [downloadUrl, setDownloadUrl] = useState<string | null>();
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const controller = new AbortController();
+
+    void import("@/integrations/supabase/client")
+      .then(({ supabase }) => supabase.functions.invoke<{ downloadUrl?: string }>("z-tiles-download", {
+        body: { sessionId },
+        signal: controller.signal,
+      }))
+      .then(({ data, error }) => {
+        if (controller.signal.aborted) return;
+        setDownloadUrl(!error && typeof data?.downloadUrl === "string" ? data.downloadUrl : null);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setDownloadUrl(null);
+      });
+
+    return () => controller.abort();
+  }, [sessionId]);
+
+  const checking = Boolean(sessionId) && downloadUrl === undefined;
+  const buyerPage = PAGE + "?" + new URLSearchParams({ session_id: sessionId ?? "" });
   const mailto = `mailto:?subject=${encodeURIComponent("My Z Tiles download")}&body=${encodeURIComponent(
-    `Open this on your Mac to download Z Tiles:\n${PAGE}`,
+    `Open this on your Mac to download Z Tiles:\n${buyerPage}`,
   )}`;
 
   return (
     <div className="min-h-screen text-[#0A0F1A]" style={{ background: C.cream }}>
-      <Helmet>
-        <title>Thank you! Download Z Tiles</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
-
       <section className="container mx-auto max-w-2xl px-4 pt-16 pb-8 text-center">
         <img src="/z-tiles/icon.png" alt="Z Tiles app icon" width={96} height={96} className="mx-auto h-24 w-24 drop-shadow-xl" />
-        <h1 className="mt-6 text-[40px] md:text-[56px] leading-[1.05]">You're in. Thank you.</h1>
-        <p className="mt-4 text-lg text-[#0A0F1A]/75">Your dollar helped a guy who built an app for his mom. Here's your copy.</p>
-
-        {!isMac && (
-          <div className="mx-auto mt-8 max-w-md rounded-2xl border-2 bg-white p-5 text-left" style={{ borderColor: C.amber }}>
-            <p className="font-bold">You're on a phone or tablet.</p>
-            <p className="mt-1 text-[#0A0F1A]/75">
-              Z Tiles runs on a Mac. Send this page to yourself, then open it on your Mac to download.
+        {checking ? (
+          <>
+            <h1 className="mt-6 text-[40px] md:text-[56px] leading-[1.05]">Checking your purchase</h1>
+            <p role="status" className="mt-4 text-lg text-[#0A0F1A]/75">This usually takes a moment.</p>
+          </>
+        ) : !downloadUrl ? (
+          <>
+            <h1 className="mt-6 text-[40px] md:text-[56px] leading-[1.05]">We couldn’t open your download</h1>
+            <p className="mt-4 text-lg text-[#0A0F1A]/75">
+              {sessionId ? "We couldn’t confirm your Z Tiles purchase from this link." : "This page needs the link from your Z Tiles purchase."}
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <a href={mailto} className="rounded-full px-5 py-2.5 font-semibold text-white" style={{ background: C.coral }}>
-                Email me this link
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(PAGE).then(() => setCopied(true));
-                }}
-                className="rounded-full border border-black/15 px-5 py-2.5 font-semibold"
-              >
-                {copied ? "Copied!" : "Copy link"}
-              </button>
-            </div>
-          </div>
+            <a href={PAY_LINKS["z-tiles"]} target="_blank" rel="noreferrer" className={BUTTON_CLASS} style={BUTTON_STYLE}>
+              Buy Z Tiles for $1
+            </a>
+            <p className="mt-4 text-[#0A0F1A]/75">
+              Already paid? Use the link in your email receipt or{" "}
+              <a href={HELP} className="underline underline-offset-2">contact Zain</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="mt-6 text-[40px] md:text-[56px] leading-[1.05]">You're in. Thank you.</h1>
+            <p className="mt-4 text-lg text-[#0A0F1A]/75">Your purchase is confirmed. Here’s your copy of Z Tiles.</p>
+
+            {!isMac && (
+              <div className="mx-auto mt-8 max-w-md rounded-2xl border-2 bg-white p-5 text-left" style={{ borderColor: C.amber }}>
+                <p className="font-bold">You're on a phone or tablet.</p>
+                <p className="mt-1 text-[#0A0F1A]/75">
+                  Z Tiles runs on a Mac. Send this page to yourself, then open it on your Mac to download.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={mailto} className="rounded-full px-5 py-2.5 font-semibold text-white" style={{ background: C.coral }}>
+                    Email me this link
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(buyerPage).then(() => setCopied(true)).catch(() => {});
+                    }}
+                    className="rounded-full border border-black/15 px-5 py-2.5 font-semibold"
+                  >
+                    {copied ? "Copied!" : "Copy link"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <a
+              href={downloadUrl}
+              download
+              referrerPolicy="no-referrer"
+              className={BUTTON_CLASS}
+              style={BUTTON_STYLE}
+            >
+              Download Z Tiles
+            </a>
+            <p className="mt-3 text-sm text-[#0A0F1A]/55">Version 1.0 · 2 MB · macOS 14 or newer</p>
+          </>
         )}
-
-        <a
-          href={DOWNLOAD}
-          download
-          className="mt-8 inline-flex items-center justify-center rounded-full px-9 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:scale-[1.03]"
-          style={{ background: `linear-gradient(90deg, ${C.amber}, ${C.coral} 45%, ${C.plum})` }}
-        >
-          Download Z Tiles
-        </a>
-        <p className="mt-3 text-sm text-[#0A0F1A]/55">Version 1.0 · 2 MB · macOS 14 or newer</p>
       </section>
 
-      <section className="container mx-auto max-w-xl px-4 py-8">
-        <div className="rounded-3xl bg-white p-7 md:p-9 shadow-lg">
-          <h2 className="text-2xl">Set it up in 2 minutes</h2>
-          <ol className="mt-5 space-y-5">
-            {STEPS.map((s, i) => (
-              <li key={s.text} className="flex gap-4">
-                <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold text-white"
-                  style={{ background: DOTS[i] }}
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-1 leading-relaxed text-[#0A0F1A]/80">
-                  {s.text}
-                  {s.note && <span className="mt-1 block text-sm text-[#0A0F1A]/55">{s.note}</span>}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-sm text-[#0A0F1A]/60">
-            Tip: Z Tiles lives in the menu bar at the top right of your screen. Look for the Z.
+      {downloadUrl && (
+        <section className="container mx-auto max-w-xl px-4 py-8">
+          <div className="rounded-3xl bg-white p-7 md:p-9 shadow-lg">
+            <h2 className="text-2xl">Set it up in 2 minutes</h2>
+            <ol className="mt-5 space-y-5">
+              {STEPS.map((s, i) => (
+                <li key={s.text} className="flex gap-4">
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-bold text-white"
+                    style={{ background: DOTS[i] }}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="pt-1 leading-relaxed text-[#0A0F1A]/80">
+                    {s.text}
+                    {s.note && <span className="mt-1 block text-sm text-[#0A0F1A]/55">{s.note}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm text-[#0A0F1A]/60">
+              Tip: Z Tiles lives in the menu bar at the top right of your screen. Look for the Z.
+            </p>
+          </div>
+          <p className="mt-6 text-center text-[#0A0F1A]/65">
+            Stuck?{" "}
+            <a href={HELP} className="underline underline-offset-2">
+              Email me
+            </a>{" "}
+            and I'll help you myself.
           </p>
-        </div>
-        <p className="mt-6 text-center text-[#0A0F1A]/65">
-          Stuck?{" "}
-          <a href="mailto:zkadtani@gmail.com?subject=Z%20Tiles%20help" className="underline underline-offset-2">
-            Email me
-          </a>{" "}
-          and I'll help you myself.
-        </p>
-      </section>
+        </section>
+      )}
 
       <section className="container mx-auto max-w-xl px-4 py-10">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -135,6 +184,19 @@ const ZTilesThanks = () => {
         </p>
       </section>
     </div>
+  );
+}
+
+const ZTilesThanks = () => {
+  const [params] = useSearchParams();
+  const [sessionId, ...duplicates] = params.getAll("session_id");
+  const checkout = duplicates.length === 0 ? sessionId || null : null;
+
+  return (
+    <>
+      <SiteDefaults />
+      <ZTilesDownload key={checkout} sessionId={checkout} />
+    </>
   );
 };
 

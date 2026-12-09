@@ -1,1 +1,5 @@
 project_id = "apbvidphqdytjocorasi"
+
+[functions.z-tiles-download]
+# Buyers can check out as guests. This function verifies the purchase with Stripe.
+verify_jwt = false
