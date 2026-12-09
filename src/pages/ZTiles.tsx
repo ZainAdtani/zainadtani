@@ -57,11 +57,11 @@ const ZTiles = () => {
         <title>Z Tiles: Snap Your Mac Windows for $1 | Zain Adtani</title>
         <meta
           name="description"
-          content="Drag any window, drop it on a tile, and it snaps into place. Z Tiles is a Mac window app I built for my mom. $1 forever. No subscription."
+          content="Drag any window, drop it on a tile, and it snaps into place. Z Tiles is a small Mac window app. Try it in your browser first, then get it for $1, one time."
         />
         <link rel="canonical" href="https://zainadtani.com/z-tiles" />
         <meta property="og:title" content="Z Tiles: Snap your Mac windows. $1 forever." />
-        <meta property="og:description" content="I built it for my mom. Try it in your browser, then grab it for $1." />
+        <meta property="og:description" content="Drag any window onto a tile and it snaps into place. Try it in your browser, then get it for $1." />
         <meta property="og:image" content="https://zainadtani.com/z-tiles/og.jpg" />
       </Helmet>
 

@@ -75,7 +75,7 @@ export function MinimalHero() {
               <Swoosh />
             </h1>
             <div className="mt-4 space-y-3 text-[16px] leading-relaxed text-[#0A0F1A]/80">
-              <p>Zain Adtani is an AI consultant, author of <Link to="/#books" className="font-semibold text-[#447BBE] underline underline-offset-4">4 books</Link>, and a licensed financial professional. He helps families and local businesses protect what they build.</p>
+              <p>Zain Adtani is an AI consultant, author of <Link to="/#books" className="font-semibold text-[#447BBE] underline underline-offset-4">4 books</Link>, and a Licensed Financial Professional. He helps families and local businesses protect what they build.</p>
               <p>Through <Link to="/services" className="font-semibold text-[#447BBE] underline underline-offset-4">Adtani Education Ventures</Link>, he builds simple AI systems that save local businesses time and catch the calls they miss.</p>
               <p>He also writes <Link to="/the-z-letter" className="font-semibold text-[#447BBE] underline underline-offset-4">The Z Letter</Link>, a short daily note on AI, money, and building.</p>
             </div>

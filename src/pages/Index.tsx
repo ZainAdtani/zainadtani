@@ -468,7 +468,7 @@ const Index = () => {
               Hey friends. I'm Zain, but most people call me Z.
             </p>
             <p className="font-sans text-[16px] md:text-[17px] leading-relaxed text-[#0A0F1A]/75 mt-3">
-              I'm an AI consultant, a licensed financial professional, and an author, based in
+              I'm an AI consultant, a Licensed Financial Professional, and an author, based in
               Dallas-Fort Worth.
             </p>
             <p className="font-sans text-[16px] md:text-[17px] leading-relaxed text-[#0A0F1A]/75 mt-3">

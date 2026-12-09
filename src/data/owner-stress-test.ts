@@ -48,7 +48,7 @@ export const INPUT_LIMITS = {
   lifeCoverage: { min: 0, max: 100000000 },
 } as const;
 
-export const DISCLAIMER = "Educational estimate only. Not financial, tax, or legal advice, and not a quote or offer of insurance. Real numbers depend on your situation. Booking a call does not obligate you to buy anything. Zain Adtani is a licensed life and health insurance agent in Texas.";
+export const DISCLAIMER = "Educational estimate only. Not financial, tax, or legal advice, and not a quote or offer of insurance. Real numbers depend on your situation. Booking a call does not obligate you to buy anything. Zain Adtani is a Licensed Financial Professional, licensed for life and health insurance in Texas.";
 
 function clampNumber(value: unknown, min: number, max: number): number {
   const n = typeof value === "number" ? value : Number(value);

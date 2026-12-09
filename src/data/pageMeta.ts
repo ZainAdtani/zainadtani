@@ -21,14 +21,14 @@ export const PAGE_META: Record<string, PageMeta> = {
       "See what Zain Adtani does: financial education for families, AI consulting for local businesses, and books. Find his credentials and ways to get in touch.",
   },
   "/services": {
-    title: "AI Consulting Services for Local Businesses | Zain Adtani",
+    title: "Local Business Help: Google, Reviews, Calls | Zain Adtani",
     description:
-      "AI websites, AI workflow help, and book publishing support from Adtani Education Ventures. Simple services for local businesses, with a free first call.",
+      "Simple monthly help for local businesses: show up on Google, get more real reviews, and stop losing calls. Start with a free checkup or a free 30-minute call.",
   },
   "/ai-checkup": {
     title: "Free AI Checkup for Your Local Business | Zain Adtani",
     description:
-      "Get a free report card for your business. See how your website, Google reviews, social pages, and AI search visibility stack up, and what to fix first.",
+      "Get a free report card for your business. See how your website, Google reviews, social pages, and AI search look, and the one thing worth fixing first.",
   },
   "/connect": {
     title: "Connect With Zain Adtani: Family Protection and Income",
@@ -149,7 +149,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/z-tiles": {
     title: "Z Tiles: Snap Your Mac Windows for $1 | Zain Adtani",
     description:
-      "Drag any window, drop it on a tile, and it snaps into place. Z Tiles is the Mac window app I built for my mom. One dollar, one time, no subscription ever.",
+      "Drag any window, drop it on a tile, and it snaps into place. Z Tiles is a small Mac window app. Try it in your browser first, then get it for $1, one time.",
   },
   "/buzzerblock-privacy": {
     title: "BuzzerBlock Privacy Policy | Adtani Education Ventures",

@@ -290,7 +290,7 @@ export default function TermVsWholeLifeQuiz() {
                   </div>
                   <div className="mt-6 rounded-3xl border-2 border-emerald-500/30 bg-emerald-500/5 p-6 text-center">
                     <p className="font-sans font-semibold text-[15px] text-[#0A0F1A]">
-                      Want a licensed agent to walk you through this? Talk to Zain.
+                      Want a Licensed Financial Professional to walk you through this? Talk to Zain.
                     </p>
                     <a
                       href={CALENDLY_URL}
