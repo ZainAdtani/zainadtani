@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { PhoneDemo } from "@/components/home/PhoneDemo";
 import { NEWSLETTER_NAME } from "@/data/newsletter";
+import beforeItRainsIcon from "@/assets/before-it-rains.jpg.asset.json";
 
 const BADGE = "/badges/app-store-badge.svg";
 
@@ -35,6 +36,12 @@ const LIVE = [
     sentence: "A short daily digest app.",
     url: "https://apps.apple.com/app/id6834177603",
   },
+  {
+    name: "Before It Rains",
+    icon: beforeItRainsIcon.url,
+    sentence: "Get ready while the sky is clear.",
+    url: "https://apps.apple.com/app/id6837459790",
+  },
 ];
 
 const SOON = [
@@ -48,7 +55,7 @@ export function AppsSection() {
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow tone-muted">iPhone and Mac</p>
           <h2 id="apps-heading" className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">Apps I built.</h2>
-          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">One Mac app, sold right here. Five iPhone apps on the App Store. One more on the way.</p>
+          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">One Mac app, sold right here. Six iPhone apps on the App Store. One more on the way.</p>
         </div>
 
         <div className="surface-card home-pad mt-8 flex flex-col items-center gap-5 text-center md:flex-row md:text-left">
