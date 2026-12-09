@@ -54,59 +54,79 @@ export default function ZTilesDemo() {
   const [dragging, setDragging] = useState<string | null>(null);
   const [hover, setHover] = useState<{ t: number; z: number } | null>(null);
   const [snaps, setSnaps] = useState(0);
-  const grab = useRef<{ dx: number; dy: number } | null>(null);
+  const grab = useRef<{ id: string; dx: number; dy: number; pointerId: number; target: HTMLElement } | null>(null);
 
   // The desktop area under the menu-style bar, where windows live (percent).
   const toPct = (cx: number, cy: number) => {
-    const r = desk.current!.getBoundingClientRect();
+    const r = desk.current?.getBoundingClientRect();
+    if (!r || !r.width || !r.height) return null;
     return { x: ((cx - r.left) / r.width) * 100, y: ((cy - r.top) / r.height) * 100 };
   };
 
   const zoneAt = (cx: number, cy: number) => {
     const el = document.elementsFromPoint(cx, cy).find((e) => (e as HTMLElement).dataset?.zone);
     if (!el) return null;
-    const [t, z] = (el as HTMLElement).dataset.zone!.split("-").map(Number);
+    const zone = (el as HTMLElement).dataset.zone;
+    if (!zone) return null;
+    const [t, z] = zone.split("-").map(Number);
+    if (!TILES[t]?.zones[z]) return null;
     return { t, z };
   };
 
   const onDown = (e: React.PointerEvent, id: string) => {
     e.preventDefault();
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
     const p = toPct(e.clientX, e.clientY);
-    const w = wins.find((v) => v.id === id)!;
-    grab.current = { dx: p.x - w.frame.x, dy: p.y - w.frame.y };
+    const w = wins.find((v) => v.id === id);
+    const target = desk.current;
+    if (!p || !w || !target || grab.current) return;
+    // Capture on the stable desktop, not a window that is reordered to the front.
+    target.setPointerCapture(e.pointerId);
+    grab.current = { id, dx: p.x - w.frame.x, dy: p.y - w.frame.y, pointerId: e.pointerId, target };
     setWins((ws) => [...ws.filter((v) => v.id !== id), w]); // bring to front
     setDragging(id);
   };
 
   const onMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!dragging || !grab.current) return;
+      // Snapshot the gesture before queuing state: pointerup/Reset may clear the ref
+      // before React evaluates this updater.
+      const gesture = grab.current;
+      if (!gesture || gesture.pointerId !== e.pointerId) return;
       const p = toPct(e.clientX, e.clientY);
+      if (!p) return;
       setWins((ws) =>
         ws.map((v) =>
-          v.id === dragging ? { ...v, frame: { ...v.frame, x: p.x - grab.current!.dx, y: p.y - grab.current!.dy } } : v,
+          v.id === gesture.id ? { ...v, frame: { ...v.frame, x: p.x - gesture.dx, y: p.y - gesture.dy } } : v,
         ),
       );
       setHover(zoneAt(e.clientX, e.clientY));
     },
-    [dragging],
+    [],
   );
 
-  const onUp = (e: React.PointerEvent) => {
-    if (!dragging) return;
-    const h = zoneAt(e.clientX, e.clientY);
-    if (h) {
-      const frame = TILES[h.t].zones[h.z].frame;
-      setWins((ws) => ws.map((v) => (v.id === dragging ? { ...v, frame } : v)));
-      setSnaps((n) => n + 1);
+  const clearDrag = () => {
+    const gesture = grab.current;
+    grab.current = null;
+    if (gesture?.target.hasPointerCapture(gesture.pointerId)) {
+      gesture.target.releasePointerCapture(gesture.pointerId);
     }
     setDragging(null);
     setHover(null);
-    grab.current = null;
   };
 
-  const preview = hover ? TILES[hover.t].zones[hover.z] : null;
+  const onUp = (e: React.PointerEvent) => {
+    const gesture = grab.current;
+    if (!gesture || gesture.pointerId !== e.pointerId) return;
+    const h = zoneAt(e.clientX, e.clientY);
+    if (h) {
+      const frame = TILES[h.t].zones[h.z].frame;
+      setWins((ws) => ws.map((v) => (v.id === gesture.id ? { ...v, frame } : v)));
+      setSnaps((n) => n + 1);
+    }
+    clearDrag();
+  };
+
+  const preview = hover ? TILES[hover.t]?.zones[hover.z] : null;
 
   return (
     <div className="w-full">
@@ -116,7 +136,8 @@ export default function ZTilesDemo() {
         style={{ aspectRatio: "16 / 10", background: "linear-gradient(135deg,#FFE3D3 0%,#F6D3E6 50%,#E2D6F7 100%)" }}
         onPointerMove={onMove}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={clearDrag}
+        onLostPointerCapture={clearDrag}
       >
         {/* Landing preview */}
         {preview && (
@@ -203,6 +224,7 @@ export default function ZTilesDemo() {
         <button
           type="button"
           onClick={() => {
+            clearDrag();
             setWins(START);
             setSnaps(0);
           }}
