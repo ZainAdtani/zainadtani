@@ -146,6 +146,11 @@ export const PAGE_META: Record<string, PageMeta> = {
       "A fun 3-minute game that teaches how a Roth IRA works and walks through 7 ETFs. Built for education only, not advice, and free to play from Zain Adtani.",
     noindex: true,
   },
+  "/z-tiles": {
+    title: "Z Tiles: Snap Your Mac Windows for $1 | Zain Adtani",
+    description:
+      "Drag any window, drop it on a tile, and it snaps into place. Z Tiles is the Mac window app I built for my mom. One dollar, one time, no subscription ever.",
+  },
   "/buzzerblock-privacy": {
     title: "BuzzerBlock Privacy Policy | Adtani Education Ventures",
     description:
@@ -189,3 +194,11 @@ export function metaForPath(pathname: string): PageMeta | undefined {
   }
   return PAGE_META[path];
 }
+
+/**
+ * Pages that get their own copy of index.html at build time, so link previews
+ * (iMessage, LinkedIn, Facebook) show the right title and picture without running the app.
+ */
+export const SHARE_PAGES: Record<string, { image: string; imageAlt: string }> = {
+  "/z-tiles": { image: `${SITE_ORIGIN}/z-tiles/og.jpg`, imageAlt: "Z Tiles for Mac. Snap your windows. $1, forever." },
+};

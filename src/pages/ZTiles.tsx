@@ -43,6 +43,13 @@ const FAQ = [
   { q: "What if I don't like it?", a: "Email me within 30 days and I'll refund your dollar. No questions." },
 ];
 
+/** Where a Z Tiles visitor can go next on the site. */
+const MORE = [
+  { title: "AI help for your business", line: "I build simple AI systems for local businesses. Websites, missed calls, busywork.", cta: "See services", to: "/services" },
+  { title: "My iPhone apps", line: "Five apps on the App Store, from NBA scores without spoilers to food nearby.", cta: "See the apps", to: "/#apps" },
+  { title: "Free tools", line: "Calculators, checkups, and prompts I made. No sign up needed.", cta: "Browse resources", to: "/resources" },
+];
+
 const ZTiles = () => {
   return (
     <div className="min-h-screen text-[#0A0F1A]" style={{ background: C.cream }}>
@@ -55,7 +62,7 @@ const ZTiles = () => {
         <link rel="canonical" href="https://zainadtani.com/z-tiles" />
         <meta property="og:title" content="Z Tiles: Snap your Mac windows. $1 forever." />
         <meta property="og:description" content="I built it for my mom. Try it in your browser, then grab it for $1." />
-        <meta property="og:image" content="https://zainadtani.com/z-tiles/icon.png" />
+        <meta property="og:image" content="https://zainadtani.com/z-tiles/og.jpg" />
       </Helmet>
 
       <header className="container mx-auto max-w-5xl px-4 py-3 flex justify-between items-center font-sans text-sm">
@@ -175,15 +182,34 @@ const ZTiles = () => {
         </div>
       </section>
 
+      {/* More from Z */}
+      <section className="container mx-auto max-w-5xl px-4 pt-6 pb-4">
+        <h2 className="text-center text-2xl md:text-3xl">More from the guy who made this</h2>
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {MORE.map((m) => (
+            <li key={m.title}>
+              <Link
+                to={m.to}
+                className="block h-full rounded-2xl bg-white/70 p-5 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <p className="font-semibold">{m.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#0A0F1A]/65">{m.line}</p>
+                <p className="mt-3 text-sm font-semibold" style={{ color: C.coral }}>{m.cta} →</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Footer */}
-      <footer className="container mx-auto max-w-5xl px-4 pt-10 pb-14 text-center text-sm text-[#0A0F1A]/60">
+      <footer className="container mx-auto max-w-5xl px-4 pt-8 pb-14 text-center text-sm text-[#0A0F1A]/60">
         <p>
-          Made by <a href="/" className="font-semibold underline underline-offset-2">Z</a>. Built for my mom, shared with you.
+          Made by <Link to="/" className="font-semibold underline underline-offset-2">Z</Link>. Built for my mom, shared with you.
         </p>
         <p className="mt-2 space-x-4">
           <a href="https://the-z-letter.beehiiv.com/subscribe" className="underline underline-offset-2">The Z Letter</a>
           <a href="https://calendly.com/zkadtani" className="underline underline-offset-2">Book a call</a>
-          <a href="https://zainadtani.com" className="underline underline-offset-2">zainadtani.com</a>
+          <Link to="/" className="underline underline-offset-2">zainadtani.com</Link>
         </p>
       </footer>
     </div>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PhoneDemo } from "@/components/home/PhoneDemo";
 import { NEWSLETTER_NAME } from "@/data/newsletter";
 
@@ -45,11 +46,25 @@ export function AppsSection() {
     <section id="apps" aria-labelledby="apps-heading" className="section-y scroll-mt-20">
       <div className="home-shell">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="eyebrow tone-muted">On the App Store</p>
-          <h2 id="apps-heading" className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">iPhone apps.</h2>
-          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">Five are on the App Store today. One more is on the way.</p>
+          <p className="eyebrow tone-muted">iPhone and Mac</p>
+          <h2 id="apps-heading" className="font-display text-[30px] md:text-[40px] leading-[1.15] tone-heading mt-2">Apps I built.</h2>
+          <p className="font-sans text-[16px] leading-relaxed tone-muted mt-3">One Mac app, sold right here. Five iPhone apps on the App Store. One more on the way.</p>
         </div>
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 home-grid-gap">
+
+        <div className="surface-card home-pad mt-8 flex flex-col items-center gap-5 text-center md:flex-row md:text-left">
+          <img src="/z-tiles/icon.png" alt="Z Tiles app icon" width={88} height={88} loading="lazy" className="h-20 w-20 shrink-0 md:h-[88px] md:w-[88px]" />
+          <div className="min-w-0 flex-1">
+            <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6F1E]">New · Mac</p>
+            <h3 className="font-display text-[20px] leading-tight text-[#0A0F1A] mt-1">Z Tiles</h3>
+            <p className="font-sans text-[15px] leading-relaxed text-[#0A0F1A]/75 mt-2">
+              I built it so my mom could stop fighting her windows. Drag a window, drop it on a tile, done. $1, one time.
+            </p>
+          </div>
+          <Link to="/z-tiles" className="btn-secondary shrink-0">Try it, then get it for $1</Link>
+        </div>
+
+        <h3 className="mt-10 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em] tone-muted">On the App Store</h3>
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 home-grid-gap">
           {LIVE.map((a) => (
             <li key={a.name} className="surface-card home-pad flex flex-col items-center text-center">
               <PhoneDemo icon={a.icon} name={a.name} />
