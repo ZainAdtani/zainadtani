@@ -20,4 +20,4 @@
 - [x] Update thank-you version, size, and installer copy without changing layout.
 - [x] Verify download and rate-limit tests, thank-you copy, and a locked live fake-session response.
 - [x] Redeploy only z-tiles-download and request site publishing.
-- [ ] Confirm the published site serves the new release copy.
+- [ ] Confirm the published site serves the new release copy. Blocked: publishing was requested twice, but the live domain still serves the previous version.
