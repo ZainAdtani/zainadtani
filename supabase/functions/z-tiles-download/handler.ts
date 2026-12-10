@@ -3,7 +3,7 @@ import { allowRequest, clientIp, corsHeaders, json } from "../_shared/guard.ts";
 const PAYMENT_LINK = "plink_1UkZegFC6UeWpZav1vEMU2ER";
 const PRODUCT = "prod_Vm7uE4eMFL3Whq";
 const CHECKOUT_SESSION_ID = /^cs_live_[A-Za-z0-9_]{16,200}$/;
-const FILE_NAME = "Z-Tiles-1.0.zip";
+const FILE_NAME = "Z-Tiles-1.1.0.zip";
 const SIGN_PATH = "/object/sign/z-tiles-downloads/" + FILE_NAME;
 const DOWNLOAD_SECONDS = 3600;
 

@@ -136,6 +136,7 @@ const ZTiles = () => {
           <p className="mt-2 text-7xl font-extrabold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             $1
           </p>
+          <p className="mt-4 text-sm text-[#0A0F1A]/80">Every future update included, forever.</p>
           <ul className="mx-auto mt-6 max-w-xs space-y-2 text-left text-[#0A0F1A]/80">
             {[
               "Every Mac in your house",

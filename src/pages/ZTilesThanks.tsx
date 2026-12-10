@@ -20,21 +20,24 @@ const BUTTON_STYLE = { background: `linear-gradient(90deg, ${C.amber}, ${C.coral
 
 const STEPS: { text: string; note?: string }[] = [
   {
-    text: "Open your Downloads folder. If you see Z-Tiles-1.0.zip, double-click it. If you already see Z Tiles, skip to step 2.",
+    text: "Open your Downloads folder. If you see Z-Tiles-1.1.0.zip, double-click it. Z Tiles appears next to it. If you already see Z Tiles, go to step 2.",
   },
-  { text: "Drag Z Tiles into your Applications folder." },
   {
-    text: "Double-click Z Tiles. Your Mac asks \"Are you sure you want to open it?\" Click Open.",
-    note: "Your Mac asks this for every app from the internet. Z Tiles is checked by Apple.",
+    text: "Drag Z Tiles into your Applications folder. Do this before you open it.",
+    note: "Note: Applications is usually in the list on the left of the Finder window. Don't see it? Click Go in the menu bar, then Applications.",
+  },
+  {
+    text: "Click Applications, then double-click Z Tiles. If your Mac asks \"Are you sure you want to open it?\", click Open.",
+    note: "Note: Your Mac asks this one time for any app from the internet. Z Tiles is checked by Apple.",
   },
   {
     text: "A welcome window appears. Click Open Settings. If a box says Z Tiles \"would like to control this computer,\" click Open System Settings.",
-    note: "That's the normal wording for any app that moves windows. Z Tiles only moves windows.",
+    note: "Note: That's the normal wording for any app that moves windows. Z Tiles only moves windows.",
   },
   {
     text: "Turn on the switch next to Z Tiles. Your Mac may ask for your password or fingerprint. The welcome box turns green.",
   },
-  { text: "Drag any window by its top bar and drop it on a tile. Done." },
+  { text: "Drag any window by its top bar and drop it on a tile. Done. Z Tiles starts by itself every time your Mac turns on." },
 ];
 
 /** Phones and tablets can't run Z Tiles. iPads report "Macintosh" but have touch. */
@@ -161,6 +164,15 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-sm text-[#0A0F1A]/60">
+              Opened Z Tiles before moving it? No problem. It asks to move itself into Applications. Click Move to Applications and it opens again from there.
+            </p>
+            <p className="mt-2 text-sm text-[#0A0F1A]/60">
+              Free updates forever. When a new version is out, Z Tiles tells you. Click Install Update. That's it.
+            </p>
+            <p className="mt-2 text-sm text-[#0A0F1A]/60">
+              Bought Z Tiles before? Download this one once and drag it into Applications (click Replace). From then on it updates itself.
+            </p>
             <p className="mt-6 text-sm text-[#0A0F1A]/60">
               Tip: Z Tiles lives in the menu bar at the top right of your screen. Look for the Z.
             </p>

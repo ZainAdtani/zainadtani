@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from "react";
+import { Download, Camera, WandSparkles, Pencil, Grip } from "lucide-react";
 
 /**
  * A tiny in-browser copy of Z Tiles. Drag a window by its top bar, the tile
@@ -184,8 +185,14 @@ export default function ZTilesDemo() {
           style={{ background: C.cream, zIndex: 50, width: "min(92%, 560px)" }}
         >
           <div className="h-1 rounded-full mb-2" style={{ background: `linear-gradient(90deg,${C.amber},${C.coral},${C.plum})` }} />
-          <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
-            {TILES.map((tile, ti) => (
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-1.5" style={{ color: C.ink }} aria-hidden="true">
+              {[Download, Camera, WandSparkles, Pencil, Grip].map((Icon, i) => (
+                <Icon key={i} className="h-3 w-3 sm:h-4 sm:w-4" />
+              ))}
+            </div>
+            <div className="grid min-w-0 flex-1 grid-cols-6 gap-1.5 sm:gap-2">
+            {TILES.map((tile, ti) => ({ tile, ti })).reverse().map(({ tile, ti }) => (
               <div key={ti} className="relative rounded-lg bg-white shadow-sm" style={{ aspectRatio: "3 / 2" }}>
                 <div className="absolute inset-[12%]">
                   {tile.zones.map((z, zi) => {
@@ -206,6 +213,7 @@ export default function ZTilesDemo() {
                 {hover?.t === ti && <div className="absolute inset-0 rounded-lg ring-2 pointer-events-none" style={{ boxShadow: `0 0 0 2px ${C.coral}` }} />}
               </div>
             ))}
+            </div>
           </div>
           <p className="h-5 text-center text-[11px] font-semibold mt-1" style={{ color: C.ink }}>
             {preview ? preview.label : "Drop on a tile"}
