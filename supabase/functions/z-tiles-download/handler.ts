@@ -5,7 +5,7 @@ const PRODUCT = "prod_Vm7uE4eMFL3Whq";
 const CHECKOUT_SESSION_ID = /^cs_live_[A-Za-z0-9_]{16,200}$/;
 const FAMILY_COUPON = "dlVbq2ti";
 const FAMILY_PROMOTION_CODE = "promo_1Ul99MFC6UeWpZavjNHPoUfq";
-const FILE_NAME = "Z-Tiles-1.1.0.dmg";
+const FILE_NAME = "Z-Tiles-1.2.0.dmg";
 const SIGN_PATH = "/object/sign/z-tiles-downloads/" + FILE_NAME;
 const DOWNLOAD_SECONDS = 3600;
 

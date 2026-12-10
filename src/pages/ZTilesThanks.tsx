@@ -20,7 +20,7 @@ const BUTTON_STYLE = { background: `linear-gradient(90deg, ${C.amber}, ${C.coral
 
 const STEPS: { text: string; note?: string }[] = [
   {
-    text: "Open your Downloads folder and double-click Z-Tiles-1.1.0.dmg. A window opens showing Z Tiles, an arrow, and your Applications folder.",
+    text: "Open your Downloads folder and double-click Z-Tiles-1.2.0.dmg. A window opens showing Z Tiles, an arrow, and your Applications folder.",
   },
   {
     text: "Drag Z Tiles onto the Applications folder, following the arrow.",
@@ -143,7 +143,7 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
             >
               Download Z Tiles
             </a>
-            <p className="mt-3 text-sm text-[#0A0F1A]/55">Version 1.1.0 · 4.9 MB · macOS 14 or newer</p>
+            <p className="mt-3 text-sm text-[#0A0F1A]/55">Version 1.2.0 · 5 MB · macOS 14 or newer</p>
           </>
         )}
       </section>
@@ -178,7 +178,7 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
               Bought Z Tiles before? Download this one once and drag Z Tiles onto Applications (click Replace if your Mac asks). From then on it updates itself.
             </p>
             <p className="mt-2 text-sm text-[#0A0F1A]/60">
-              You can delete the Z-Tiles-1.1.0.dmg file from your Downloads folder now. Z Tiles lives in your Applications folder.
+              You can delete the Z-Tiles-1.2.0.dmg file from your Downloads folder now. Z Tiles lives in your Applications folder.
             </p>
             <p className="mt-6 text-sm text-[#0A0F1A]/60">
               Tip: Z Tiles lives in the menu bar at the top right of your screen. Look for the Z.

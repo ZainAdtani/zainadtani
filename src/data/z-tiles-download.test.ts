@@ -35,7 +35,7 @@ function downloadRequest(id?: string, browserId = firstBrowser) {
 test("a verified paid Z Tiles checkout receives a one-hour private attachment URL", async (t) => {
   const start = Date.now();
   t.mock.method(Date, "now", () => start);
-  const signPath = "/object/sign/z-tiles-downloads/Z-Tiles-1.1.0.dmg";
+  const signPath = "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg";
   const fetchMock = t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
     const url = new URL(input);
     const headers = new Headers(options?.headers);
@@ -66,7 +66,7 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://zainadtani.com");
   assert.deepEqual(await response.json(), {
-    downloadUrl: env.supabaseUrl + "/storage/v1" + signPath + "?token=fake-storage-token&download=Z-Tiles-1.1.0.dmg",
+    downloadUrl: env.supabaseUrl + "/storage/v1" + signPath + "?token=fake-storage-token&download=Z-Tiles-1.2.0.dmg",
   });
   assert.equal(fetchMock.mock.callCount(), 3);
 });
@@ -89,7 +89,7 @@ test("one browser can retry until the original deadline, including after a compe
     }
     assert.match(url.pathname, /\/object\/sign\//);
     lifetimes.push(JSON.parse(String(options?.body)).expiresIn);
-    return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.1.0.dmg?token=test-only" });
+    return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg?token=test-only" });
   });
   const browsers = [firstBrowser, secondBrowser];
   const responses = await Promise.all(browsers.map((id) => handleDownload(downloadRequest(sessionId, id), env)));

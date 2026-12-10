@@ -56,11 +56,11 @@ test("a real-shape FAMILY checkout ($0, promotion code, empty coupon) receives a
       const url = new URL(input);
       if (url.host === "api.stripe.com") return Response.json(session);
       if (url.pathname.includes("/redemptions/")) return Response.json({});
-      return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.1.0.dmg?token=family-test" });
+      return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg?token=family-test" });
     });
     const response = await handleDownload(downloadRequest(sessionId), env);
     assert.equal(response.status, 200, JSON.stringify(session.discounts));
-    assert.match((await response.json()).downloadUrl, /Z-Tiles-1\.1\.0\.dmg\?token=family-test&download=Z-Tiles-1\.1\.0\.dmg$/);
+    assert.match((await response.json()).downloadUrl, /Z-Tiles-1\.2\.0\.dmg\?token=family-test&download=Z-Tiles-1\.2\.0\.dmg$/);
     t.mock.restoreAll();
   }
 });
