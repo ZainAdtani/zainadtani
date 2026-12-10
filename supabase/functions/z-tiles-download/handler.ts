@@ -3,7 +3,8 @@ import { allowRequest, clientIp, corsHeaders, json } from "../_shared/guard.ts";
 const PAYMENT_LINK = "plink_1UkZegFC6UeWpZav1vEMU2ER";
 const PRODUCT = "prod_Vm7uE4eMFL3Whq";
 const CHECKOUT_SESSION_ID = /^cs_live_[A-Za-z0-9_]{16,200}$/;
-const FILE_NAME = "Z-Tiles-1.1.0.zip";
+const FAMILY_COUPON = "dlVbq2ti";
+const FILE_NAME = "Z-Tiles-1.1.0.dmg";
 const SIGN_PATH = "/object/sign/z-tiles-downloads/" + FILE_NAME;
 const DOWNLOAD_SECONDS = 3600;
 
@@ -16,7 +17,10 @@ type CheckoutSession = {
   payment_status?: string;
   payment_link?: string;
   amount_total?: number;
+  amount_subtotal?: number;
   currency?: string;
+  total_details?: { amount_discount?: number };
+  discounts?: { coupon?: string | { id?: string } }[];
   line_items?: {
     has_more?: boolean;
     data?: { quantity?: number; price?: { product?: string; unit_amount?: number; currency?: string } }[];
@@ -29,19 +33,35 @@ type DownloadEnvironment = {
   serviceRoleKey?: string;
 };
 
+// The only free path: the FAMILY promotion code's 100% off coupon took the full $1.00 off.
+// Stripe marks a $0 checkout "no_payment_required" instead of "paid", so this path accepts
+// either. Any other coupon, a second discount, or a partial discount is rejected.
+function isFamilyCodeOrder(session: CheckoutSession): boolean {
+  const discounts = session.discounts;
+  if (!Array.isArray(discounts) || discounts.length !== 1) return false;
+  const coupon = discounts[0]?.coupon;
+  const couponId = typeof coupon === "string" ? coupon : coupon?.id;
+
+  return couponId === FAMILY_COUPON &&
+    (session.payment_status === "paid" || session.payment_status === "no_payment_required") &&
+    session.amount_subtotal === 100 &&
+    session.amount_total === 0 &&
+    session.total_details?.amount_discount === 100;
+}
+
 function isPaidOrder(session: CheckoutSession, sessionId: string): boolean {
   const items = session?.line_items;
   if (!Array.isArray(items?.data) || items.data.length !== 1 || items.has_more !== false) return false;
   const [item] = items.data;
+  const fullPriceOrder = session.payment_status === "paid" && session.amount_total === 100;
 
   return session.id === sessionId &&
     session.object === "checkout.session" &&
     session.livemode === true &&
     session.mode === "payment" &&
     session.status === "complete" &&
-    session.payment_status === "paid" &&
     session.payment_link === PAYMENT_LINK &&
-    session.amount_total === 100 &&
+    (fullPriceOrder || isFamilyCodeOrder(session)) &&
     session.currency === "usd" &&
     item?.quantity === 1 &&
     item.price?.product === PRODUCT &&

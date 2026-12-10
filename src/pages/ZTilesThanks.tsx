@@ -20,15 +20,19 @@ const BUTTON_STYLE = { background: `linear-gradient(90deg, ${C.amber}, ${C.coral
 
 const STEPS: { text: string; note?: string }[] = [
   {
-    text: "Open your Downloads folder. If you see Z-Tiles-1.1.0.zip, double-click it. Z Tiles appears next to it. If you already see Z Tiles, go to step 2.",
+    text: "Open your Downloads folder and double-click Z-Tiles-1.1.0.dmg. A window opens showing Z Tiles, an arrow, and your Applications folder.",
   },
   {
-    text: "Drag Z Tiles into your Applications folder. Do this before you open it.",
-    note: "Note: Applications is usually in the list on the left of the Finder window. Don't see it? Click Go in the menu bar, then Applications.",
+    text: "Drag Z Tiles onto the Applications folder, following the arrow.",
+    note: "Note: That copies Z Tiles into your Mac. It takes a second.",
   },
   {
-    text: "Click Applications, then double-click Z Tiles. If your Mac asks \"Are you sure you want to open it?\", click Open.",
-    note: "Note: Your Mac asks this one time for any app from the internet. Z Tiles is checked by Apple.",
+    text: "Close that window. Then eject the installer: in the Finder sidebar, click the eject button next to Z Tiles.",
+    note: "Note: Don't see it? Skip this step. It goes away by itself when you restart.",
+  },
+  {
+    text: "Open your Applications folder and double-click Z Tiles. If your Mac asks \"Are you sure you want to open it?\", click Open.",
+    note: "Note: Don't see Applications? Click Go in the menu bar, then Applications. Your Mac asks this one time for any app from the internet. Z Tiles is checked by Apple.",
   },
   {
     text: "A welcome window appears. Click Open Settings. If a box says Z Tiles \"would like to control this computer,\" click Open System Settings.",
@@ -165,13 +169,13 @@ function ZTilesDownload({ sessionId }: { sessionId: string | null }) {
               ))}
             </ol>
             <p className="mt-6 text-sm text-[#0A0F1A]/60">
-              Opened Z Tiles before moving it? No problem. It asks to move itself into Applications. Click Move to Applications and it opens again from there.
+              Opened Z Tiles right from the installer window? No problem. It asks to move itself into Applications. Click Move to Applications and it opens again from there.
             </p>
             <p className="mt-2 text-sm text-[#0A0F1A]/60">
               Free updates forever. When a new version is out, Z Tiles tells you. Click Install Update. That's it.
             </p>
             <p className="mt-2 text-sm text-[#0A0F1A]/60">
-              Bought Z Tiles before? Download this one once and drag it into Applications (click Replace). From then on it updates itself.
+              Bought Z Tiles before? Download this one once and drag Z Tiles onto Applications (click Replace if your Mac asks). From then on it updates itself.
             </p>
             <p className="mt-6 text-sm text-[#0A0F1A]/60">
               Tip: Z Tiles lives in the menu bar at the top right of your screen. Look for the Z.
