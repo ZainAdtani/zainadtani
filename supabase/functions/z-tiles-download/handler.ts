@@ -1,9 +1,10 @@
-import { allowRequest, clientIp, corsHeaders, json } from "../_shared/guard.ts";
+import { allowRequest, corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
 
 const PAYMENT_LINK = "plink_1UkZegFC6UeWpZav1vEMU2ER";
 const PRODUCT = "prod_Vm7uE4eMFL3Whq";
 const CHECKOUT_SESSION_ID = /^cs_live_[A-Za-z0-9_]{16,200}$/;
 const FAMILY_COUPON = "dlVbq2ti";
+const FAMILY_PROMOTION_CODE = "promo_1Ul99MFC6UeWpZavjNHPoUfq";
 const FILE_NAME = "Z-Tiles-1.1.0.dmg";
 const SIGN_PATH = "/object/sign/z-tiles-downloads/" + FILE_NAME;
 const DOWNLOAD_SECONDS = 3600;
@@ -20,7 +21,7 @@ type CheckoutSession = {
   amount_subtotal?: number;
   currency?: string;
   total_details?: { amount_discount?: number };
-  discounts?: { coupon?: string | { id?: string } }[];
+  discounts?: { coupon?: string | { id?: string } | null; promotion_code?: string | { id?: string } | null }[];
   line_items?: {
     has_more?: boolean;
     data?: { quantity?: number; price?: { product?: string; unit_amount?: number; currency?: string } }[];
@@ -33,16 +34,24 @@ type DownloadEnvironment = {
   serviceRoleKey?: string;
 };
 
-// The only free path: the FAMILY promotion code's 100% off coupon took the full $1.00 off.
-// Stripe marks a $0 checkout "no_payment_required" instead of "paid", so this path accepts
-// either. Any other coupon, a second discount, or a partial discount is rejected.
+function discountId(value: string | { id?: string } | null | undefined): string | undefined {
+  return typeof value === "string" ? value : value?.id;
+}
+
+// The only free path: the FAMILY code took the full $1.00 off. A real FAMILY checkout from
+// the payment link stores it as { coupon: null, promotion_code: "promo_1Ul99M..." }, so the
+// one discount must be the FAMILY promotion code or the FAMILY coupon. Stripe may mark a $0
+// checkout "paid" or "no_payment_required", so this path accepts either. Any other coupon or
+// code, a second discount, or a partial discount is rejected.
 function isFamilyCodeOrder(session: CheckoutSession): boolean {
   const discounts = session.discounts;
   if (!Array.isArray(discounts) || discounts.length !== 1) return false;
-  const coupon = discounts[0]?.coupon;
-  const couponId = typeof coupon === "string" ? coupon : coupon?.id;
+  const couponId = discountId(discounts[0]?.coupon);
+  const promotionCodeId = discountId(discounts[0]?.promotion_code);
+  const isFamilyDiscount = promotionCodeId === FAMILY_PROMOTION_CODE ||
+    (couponId === FAMILY_COUPON && promotionCodeId === undefined);
 
-  return couponId === FAMILY_COUPON &&
+  return isFamilyDiscount &&
     (session.payment_status === "paid" || session.payment_status === "no_payment_required") &&
     session.amount_subtotal === 100 &&
     session.amount_total === 0 &&
@@ -108,7 +117,7 @@ export async function handleDownload(req: Request, env: DownloadEnvironment): Pr
 
   const unavailable = (status: number) => json({ error: "Download unavailable" }, status, headers);
   if (req.method !== "POST") return unavailable(405);
-  if (!allowRequest(clientIp(req), 30)) return unavailable(429);
+  if (!allowRequest(rateLimitKey(req), 30)) return unavailable(429);
 
   const body = await req.json().catch(() => null);
   const sessionId = body?.sessionId;

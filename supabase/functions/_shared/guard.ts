@@ -9,6 +9,21 @@ export function clientIp(req: Request): string {
   return ip.slice(0, 80);
 }
 
+/**
+ * A rate-limit key a client can't rotate by sending its own CF-Connecting-IP header.
+ * Live test Dec 10 2026: a client that sends any CF-Connecting-IP value reaches the function
+ * with a different X-Forwarded-For first entry on every request, even when the value never
+ * changes, so clientIp() gave each request a fresh limit. Honest traffic has matching headers
+ * (or only one of them) and keeps its own per-address count. When both headers exist and
+ * disagree, the request goes into one shared count with the same limit.
+ */
+export function rateLimitKey(req: Request): string {
+  const first = (req.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() ?? "";
+  const cf = req.headers.get("cf-connecting-ip")?.trim() ?? "";
+  if (first && cf && first !== cf) return "mismatched-address";
+  return (first || cf || "unknown").slice(0, 80);
+}
+
 export function allowRequest(ip: string, limit: number): boolean {
   const now = Date.now();
   const prev = (buckets.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
