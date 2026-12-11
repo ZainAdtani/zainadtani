@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { handleDownload } from "../../supabase/functions/z-tiles-download/handler.ts";
+import { serviceCalls, withRateStore } from "./rate-store-stub.ts";
 
 const sessionId = "cs_live_fake_session_for_testing";
 const firstBrowser = "fe421294-9e21-4b81-b48d-0a907a1e3a81";
@@ -36,7 +37,7 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
   const start = Date.now();
   t.mock.method(Date, "now", () => start);
   const signPath = "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg";
-  const fetchMock = t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", withRateStore(async (input: string | URL, options?: RequestInit) => {
     const url = new URL(input);
     const headers = new Headers(options?.headers);
     if (url.host === "api.stripe.com") {
@@ -59,7 +60,7 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
     assert.equal(url.href, env.supabaseUrl + "/storage/v1" + signPath);
     assert.deepEqual(JSON.parse(String(options?.body)), { expiresIn: 3600 });
     return Response.json({ signedURL: signPath + "?token=fake-storage-token" });
-  });
+  }));
 
   const response = await handleDownload(downloadRequest(sessionId), env);
   assert.equal(response.status, 200);
@@ -68,7 +69,7 @@ test("a verified paid Z Tiles checkout receives a one-hour private attachment UR
   assert.deepEqual(await response.json(), {
     downloadUrl: env.supabaseUrl + "/storage/v1" + signPath + "?token=fake-storage-token&download=Z-Tiles-1.2.0.dmg",
   });
-  assert.equal(fetchMock.mock.callCount(), 3);
+  assert.equal(serviceCalls(fetchMock), 3);
 });
 
 test("one browser can retry until the original deadline, including after a competing first request", async (t) => {
@@ -77,7 +78,7 @@ test("one browser can retry until the original deadline, including after a compe
   t.mock.method(Date, "now", () => now);
   let stored: string | undefined;
   const lifetimes: number[] = [];
-  t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
+  t.mock.method(globalThis, "fetch", withRateStore(async (input: string | URL, options?: RequestInit) => {
     const url = new URL(input);
     if (url.hostname === "api.stripe.com") return Response.json(paid);
     if (url.pathname.startsWith("/storage/v1/object/authenticated/")) return new Response(stored);
@@ -90,7 +91,7 @@ test("one browser can retry until the original deadline, including after a compe
     assert.match(url.pathname, /\/object\/sign\//);
     lifetimes.push(JSON.parse(String(options?.body)).expiresIn);
     return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg?token=test-only" });
-  });
+  }));
   const browsers = [firstBrowser, secondBrowser];
   const responses = await Promise.all(browsers.map((id) => handleDownload(downloadRequest(sessionId, id), env)));
   assert.deepEqual(responses.map((response) => response.status).sort(), [200, 403]);
@@ -103,13 +104,13 @@ test("one browser can retry until the original deadline, including after a compe
 });
 
 test("missing, test mode and malformed session IDs do not call Stripe or storage", async (t) => {
-  const fetchMock = t.mock.method(globalThis, "fetch");
+  const fetchMock = t.mock.method(globalThis, "fetch", withRateStore());
   for (const id of [undefined, "cs_test_fake_session_for_testing", "cs_live_invalid/stripe-path"]) {
     const response = await handleDownload(downloadRequest(id), env);
     assert.equal(response.status, 400);
     assert.deepEqual(await response.json(), { error: "Download unavailable" });
   }
-  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(serviceCalls(fetchMock), 0);
 });
 
 test("an unrelated or unpaid checkout never reaches storage", async (t) => {
@@ -130,22 +131,22 @@ test("an unrelated or unpaid checkout never reaches storage", async (t) => {
   ];
 
   for (const changes of cases) {
-    const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({ ...paid, ...changes }));
+    const fetchMock = t.mock.method(globalThis, "fetch", withRateStore(async () => Response.json({ ...paid, ...changes })));
     const response = await handleDownload(downloadRequest(sessionId), env);
     assert.equal(response.status, 403, JSON.stringify(changes));
     assert.deepEqual(await response.json(), { error: "Download unavailable" });
-    assert.equal(fetchMock.mock.callCount(), 1);
+    assert.equal(serviceCalls(fetchMock), 1);
     fetchMock.mock.restore();
   }
 });
 
 test("a missing Stripe key fails closed before calling either service", async (t) => {
-  const fetchMock = t.mock.method(globalThis, "fetch");
+  const fetchMock = t.mock.method(globalThis, "fetch", withRateStore());
   t.mock.method(console, "error", () => {});
   const response = await handleDownload(downloadRequest(sessionId), { ...env, stripeKey: undefined });
   assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), { error: "Download unavailable" });
-  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(serviceCalls(fetchMock), 0);
 });
 
 test("the former ZIP is no longer published with the site", () => {

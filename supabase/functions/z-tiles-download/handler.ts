@@ -1,4 +1,8 @@
-import { allowRequest, corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
+import { corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
+import { takeRateSlot } from "../_shared/db-rate-limit.ts";
+
+/** Per address 30, whole function 120, every 10 minutes. Counted in the database. */
+const RATE = { bucket: "z-tiles-download", perKey: 30, global: 120, windowSeconds: 600 };
 
 const PAYMENT_LINK = "plink_1UkZegFC6UeWpZav1vEMU2ER";
 const PRODUCT = "prod_Vm7uE4eMFL3Whq";
@@ -117,7 +121,7 @@ export async function handleDownload(req: Request, env: DownloadEnvironment): Pr
 
   const unavailable = (status: number) => json({ error: "Download unavailable" }, status, headers);
   if (req.method !== "POST") return unavailable(405);
-  if (!allowRequest(rateLimitKey(req), 30)) return unavailable(429);
+  if (!(await takeRateSlot(rateLimitKey(req), RATE, env))) return unavailable(429);
 
   const body = await req.json().catch(() => null);
   const sessionId = body?.sessionId;
