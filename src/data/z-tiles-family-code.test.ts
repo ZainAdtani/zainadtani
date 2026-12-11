@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handleDownload } from "../../supabase/functions/z-tiles-download/handler.ts";
+import { serviceCalls, withRateStore } from "./rate-store-stub.ts";
 
 // Kept in its own file so these requests get their own per-IP rate limit window.
 const sessionId = "cs_live_fake_session_for_testing";
@@ -52,12 +53,12 @@ test("a real-shape FAMILY checkout ($0, promotion code, empty coupon) receives a
     { ...familyFree, discounts: [{ coupon: { id: "dlVbq2ti" } }] },
   ];
   for (const session of variants) {
-    t.mock.method(globalThis, "fetch", async (input: string | URL) => {
+    t.mock.method(globalThis, "fetch", withRateStore(async (input: string | URL) => {
       const url = new URL(input);
       if (url.host === "api.stripe.com") return Response.json(session);
       if (url.pathname.includes("/redemptions/")) return Response.json({});
       return Response.json({ signedURL: "/object/sign/z-tiles-downloads/Z-Tiles-1.2.0.dmg?token=family-test" });
-    });
+    }));
     const response = await handleDownload(downloadRequest(sessionId), env);
     assert.equal(response.status, 200, JSON.stringify(session.discounts));
     assert.match((await response.json()).downloadUrl, /Z-Tiles-1\.2\.0\.dmg\?token=family-test&download=Z-Tiles-1\.2\.0\.dmg$/);
@@ -91,10 +92,10 @@ test("a $0 or discounted checkout without the full FAMILY discount never reaches
   ];
 
   for (const changes of cases) {
-    const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({ ...familyFree, ...changes }));
+    const fetchMock = t.mock.method(globalThis, "fetch", withRateStore(async () => Response.json({ ...familyFree, ...changes })));
     const response = await handleDownload(downloadRequest(sessionId), env);
     assert.equal(response.status, 403, JSON.stringify(changes));
-    assert.equal(fetchMock.mock.callCount(), 1);
+    assert.equal(serviceCalls(fetchMock), 1);
     fetchMock.mock.restore();
   }
 });
@@ -102,15 +103,15 @@ test("a $0 or discounted checkout without the full FAMILY discount never reaches
 test("a full-price checkout with a partial FAMILY discount is still rejected", async (t) => {
   for (const discount of [{ coupon: null, promotion_code: FAMILY_PROMO }, { coupon: "dlVbq2ti", promotion_code: null }]) {
     const partial = { ...paid, amount_subtotal: 100, amount_total: 50, total_details: { amount_discount: 50 }, discounts: [discount] };
-    const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json(partial));
+    const fetchMock = t.mock.method(globalThis, "fetch", withRateStore(async () => Response.json(partial)));
     assert.equal((await handleDownload(downloadRequest(sessionId), env)).status, 403);
-    assert.equal(fetchMock.mock.callCount(), 1);
+    assert.equal(serviceCalls(fetchMock), 1);
     fetchMock.mock.restore();
   }
 });
 
 test("a test mode FAMILY session ID is rejected before Stripe is called", async (t) => {
-  const fetchMock = t.mock.method(globalThis, "fetch");
+  const fetchMock = t.mock.method(globalThis, "fetch", withRateStore());
   assert.equal((await handleDownload(downloadRequest("cs_test_fake_family_session_123"), env)).status, 400);
-  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(serviceCalls(fetchMock), 0);
 });
