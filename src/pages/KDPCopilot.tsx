@@ -61,7 +61,7 @@ Return ONLY valid JSON (no markdown, no backticks, no explanation) in this exact
           apikey: anonKey,
         },
         body: JSON.stringify({
-          model: "claude-sonnet-4-5",
+          model: "claude-sonnet-5-5",
           max_tokens: 2000,
           messages: [{ role: "user", content: prompt }],
         }),
