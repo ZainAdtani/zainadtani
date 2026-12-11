@@ -62,7 +62,7 @@ Return ONLY valid JSON (no markdown, no backticks, no explanation) in this exact
         },
         body: JSON.stringify({
           model: "claude-sonnet-5-5",
-          max_tokens: 2000,
+          max_tokens: 4000,
           messages: [{ role: "user", content: prompt }],
         }),
       });

@@ -6,7 +6,7 @@ const RATE = { bucket: "claude-proxy", perKey: 12, global: 40, windowSeconds: 60
 
 /** The only model the KDP page calls. Anything else is rejected. */
 const ALLOWED_MODEL = "claude-sonnet-5-5";
-const MAX_TOKENS = 2000;
+const MAX_TOKENS = 4000;
 const MAX_MESSAGES = 4;
 const MAX_CHARS = 20000;
 
