@@ -1,4 +1,8 @@
-import { allowRequest, clientIp, corsHeaders, json } from "../_shared/guard.ts";
+import { corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
+import { rateEnvFromDeno, takeRateSlot } from "../_shared/db-rate-limit.ts";
+
+/** Per address 30, whole site 120, every 10 minutes. Counted in the database. */
+const RATE = { bucket: "zain-chat", perKey: 30, global: 120, windowSeconds: 600 };
 
 const SYSTEM_PROMPT = `You are Zain Adtani's website assistant. Help visitors learn about his public work. Keep answers to 2 or 3 sentences, friendly and plain.
 
@@ -61,7 +65,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, cors);
   }
-  if (!allowRequest(clientIp(req), 30)) {
+  if (!(await takeRateSlot(rateLimitKey(req), RATE, rateEnvFromDeno()))) {
     return json({ error: "Too many messages. Please try again in a few minutes." }, 429, cors);
   }
 

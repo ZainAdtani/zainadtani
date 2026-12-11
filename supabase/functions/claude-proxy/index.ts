@@ -1,4 +1,8 @@
-import { allowRequest, clientIp, corsHeaders, json } from "../_shared/guard.ts";
+import { corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
+import { rateEnvFromDeno, takeRateSlot } from "../_shared/db-rate-limit.ts";
+
+/** Per address 12, whole site 40, every 10 minutes. Counted in the database. */
+const RATE = { bucket: "claude-proxy", perKey: 12, global: 40, windowSeconds: 600 };
 
 /** The only model the KDP page calls. Anything else is rejected. */
 const ALLOWED_MODEL = "claude-sonnet-4-5";
@@ -32,7 +36,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, cors);
   }
-  if (!allowRequest(clientIp(req), 12)) {
+  if (!(await takeRateSlot(rateLimitKey(req), RATE, rateEnvFromDeno()))) {
     return json({ error: "Too many requests. Please try again in a few minutes." }, 429, cors);
   }
 
