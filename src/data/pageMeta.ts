@@ -162,6 +162,16 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "BuzzerBlock does not collect, store, or share personal information. Read the full privacy policy for the app from Adtani Education Ventures LLC right here.",
   },
+  "/privacy": {
+    title: "App Privacy Policy | Adtani Education Ventures LLC",
+    description:
+      "Read the privacy policy for the Adtani Education Ventures app, including data collection, external links, children, policy changes, and how to contact us.",
+  },
+  "/support": {
+    title: "App Support and Contact | Adtani Education Ventures LLC",
+    description:
+      "Get help with the Adtani Education Ventures app, a service, or a booking. Email us, book a free call, or find our Bedford office. We reply in 1 business day.",
+  },
 };
 
 const NOTE_EXTRAS = [

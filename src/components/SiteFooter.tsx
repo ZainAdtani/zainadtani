@@ -13,6 +13,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; to: string }[] 
       { label: NEWSLETTER_NAME, to: "/#z-letter" },
       { label: "Book a Call", to: CALENDLY },
       { label: "About", to: "/about" },
+      { label: "Privacy", to: "/privacy" },
     ],
   },
   {

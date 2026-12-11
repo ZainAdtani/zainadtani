@@ -1,3 +1,8 @@
+# App privacy and support
+- [x] Add the supplied app policy and support text with matching site styling and separate required website disclosures.
+- [x] Add only the Privacy footer link and register the new pages.
+- [x] Verify exact app copy, support links, mobile layout, and build.
+
 # AI checkup
 - [x] Add the native checkup page with exact copy and report cards.
 - [x] Add navigation and homepage links, and hide the site badge.
