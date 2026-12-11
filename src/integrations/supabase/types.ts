@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      edge_rate_hits: {
+        Row: {
+          bucket: string
+          created_at: string
+          id: number
+          key_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          created_at?: string
+          id?: never
+          key_hash: string
+        }
+        Update: {
+          bucket?: string
+          created_at?: string
+          id?: never
+          key_hash?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           business_description: string | null
@@ -74,7 +96,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      edge_rate_take: {
+        Args: {
+          p_bucket: string
+          p_global: number
+          p_key_hash: string
+          p_per_key: number
+          p_window_seconds: number
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
