@@ -33,6 +33,6 @@ test("chat prompt uses the real newsletter host", () => {
 
 test("claude proxy does not accept an arbitrary model", () => {
   const proxy = read("supabase/functions/claude-proxy/index.ts");
-  assert.match(proxy, /ALLOWED_MODEL = "claude-sonnet-4-5"/);
+  assert.match(proxy, /ALLOWED_MODEL = "claude-sonnet-5-5"/);
   assert.match(proxy, /model !== ALLOWED_MODEL/);
 });

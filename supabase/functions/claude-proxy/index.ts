@@ -5,7 +5,7 @@ import { rateEnvFromDeno, takeRateSlot } from "../_shared/db-rate-limit.ts";
 const RATE = { bucket: "claude-proxy", perKey: 12, global: 40, windowSeconds: 600 };
 
 /** The only model the KDP page calls. Anything else is rejected. */
-const ALLOWED_MODEL = "claude-sonnet-4-5";
+const ALLOWED_MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 2000;
 const MAX_MESSAGES = 4;
 const MAX_CHARS = 20000;
