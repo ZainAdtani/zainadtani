@@ -69,6 +69,8 @@ Deno.serve(async (req: Request) => {
         model: ALLOWED_MODEL,
         max_tokens: Math.min(MAX_TOKENS, Math.max(1, Math.floor(maxTokens))),
         messages,
+        // Think less before answering, so the reply fits inside MAX_TOKENS.
+        output_config: { effort: "low" },
       }),
     });
 
