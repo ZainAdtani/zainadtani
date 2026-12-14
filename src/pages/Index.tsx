@@ -20,6 +20,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { ZLetterFeed } from "@/components/ZLetterFeed";
 import { MinimalHero } from "@/components/home/MinimalHome";
 import { AppsSection } from "@/components/home/AppsSection";
+import { BuildScrollSection } from "@/components/home/BuildScrollSection";
 import { BOOKS } from "@/data/books";
 import { AMAZON_BOOKS } from "@/data/myBooks";
 import { PARTNER_PLAN } from "@/data/ai-checkup";
@@ -260,6 +261,8 @@ const Index = () => {
       <div className="np">
         <MinimalHero />
       </div>
+
+      <BuildScrollSection />
 
       <section aria-label="Z Tiles for Mac" className="home-shell">
         <div className="bubble bubble-hay home-pad mt-5 flex flex-col items-start gap-4 md:flex-row md:items-center">

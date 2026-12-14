@@ -1,0 +1,81 @@
+.section {
+  position: relative;
+  height: 300vh;
+  height: 300svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+
+.headline {
+  display: grid;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.08;
+  color: hsl(var(--foreground));
+  margin-bottom: clamp(2rem, 5vh, 4rem);
+}
+
+.headline span {
+  grid-area: 1 / 1;
+}
+
+.stack {
+  position: relative;
+  width: min(100%, 580px);
+  height: clamp(280px, 32vh, 360px);
+  margin-inline: auto;
+}
+
+.panel {
+  position: absolute;
+  width: 100%;
+  height: 29%;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1;
+  box-shadow: 0 6px 0 hsl(var(--foreground) / 0.12);
+  will-change: transform, opacity;
+}
+
+.number {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.learn {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.plan {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.build {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+
+.protect {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section { height: auto; }
+  .stage { position: relative; height: auto; padding-block: 5rem; }
+  .panel { will-change: auto; }
+}
