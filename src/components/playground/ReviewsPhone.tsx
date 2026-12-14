@@ -96,11 +96,11 @@ export default function ReviewsPhone() {
     });
 
     // Beat 4: the reply types with the scroll, and untypes on the way back up.
-    const shown = smooth(span(progress, 0.64, 0.68));
+    const shown = smooth(span(progress, 0.63, 0.66));
     const reply = get("reply");
     if (reply) reply.style.transform = `translate3d(0, ${((1 - shown) * 14).toFixed(2)}px, 0)`;
     fade("reply", shown);
-    const count = reduced ? REPLY.length : Math.round(REPLY.length * span(progress, 0.68, 0.9));
+    const count = reduced ? REPLY.length : Math.round(REPLY.length * span(progress, 0.66, 0.9));
     if (flags.current.count !== String(count)) {
       flags.current.count = String(count);
       const typed = get("typed");
@@ -115,7 +115,7 @@ export default function ReviewsPhone() {
   const section = useSectionProgress<HTMLElement>(apply);
 
   return (
-    <section ref={section} aria-label={NAME} className={styles.section}>
+    <section ref={section} aria-label={NAME} className={`${styles.section} ${styles.reviewsSection}`}>
       <div className={styles.stage} data-testid={`stage-${NAME}`}>
         <div className={`home-shell ${styles.inner}`}>
           <StepHeadlines ref={headlines} steps={STEPS} bounds={BOUNDS} />

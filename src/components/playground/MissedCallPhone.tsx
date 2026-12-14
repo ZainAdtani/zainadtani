@@ -88,7 +88,7 @@ export default function MissedCallPhone() {
   const section = useSectionProgress<HTMLElement>(apply);
 
   return (
-    <section ref={section} aria-label={NAME} className={styles.section}>
+    <section ref={section} aria-label={NAME} className={`${styles.section} ${styles.callSection}`}>
       <div ref={stage} className={`${styles.stage} ${styles.dimStage}`} data-testid={`stage-${NAME}`}>
         <div className={`home-shell ${styles.inner}`}>
           <StepHeadlines ref={headlines} steps={STEPS} bounds={BOUNDS} />

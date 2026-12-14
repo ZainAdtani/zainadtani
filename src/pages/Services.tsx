@@ -15,6 +15,8 @@ import {
   PARTNER_PLAN,
   SAMPLE_REPORTS,
 } from "@/data/ai-checkup";
+import MissedCallPhone from "@/components/playground/MissedCallPhone";
+import ReviewsPhone from "@/components/playground/ReviewsPhone";
 
 const CALENDLY_URL = "https://calendly.com/zkadtani";
 const SETUP_CHECKOUT_URL = "https://buy.stripe.com/bJe5kDfpE0YI62L2oRa3u0h";
@@ -83,6 +85,7 @@ const OFFERS: Offer[] = [
     cadence: "a month",
     fine: "Three-month starter. No setup fee. After the starter, cancel with a simple email.",
     button: { label: "Book a free call", href: CALENDLY_URL, external: true, main: true },
+    more: { label: "Watch how it works", to: "/services#reviews-system" },
   },
 ];
 
@@ -315,7 +318,45 @@ export default function Services() {
               The promise is the work, done on time, plus the monthly numbers.
             </p>
           </div>
+        </div>
 
+        {/* See the Google Reviews System work */}
+        <div id="reviews-system" className="mt-14 scroll-mt-20">
+          <div className="home-shell">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow text-[#2F5C90]">See it work</p>
+              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">A review comes in. You reply in minutes.</h2>
+              <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">
+                Here is the Google Reviews System in about a minute of scrolling. This is an example. The business, the names, and the reviews are made up.
+              </p>
+            </div>
+          </div>
+          <ReviewsPhone />
+        </div>
+
+        {/* What a missed call costs */}
+        <div id="missed-call" className="mt-14 scroll-mt-20">
+          <div className="home-shell">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow text-[#2F5C90]">Why it matters</p>
+              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">A missed call is a job that goes to the next guy.</h2>
+              <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">
+                Watch what one unanswered call can cost. This is an example. The caller and the dollar amount are made up, and it is not a promise of results.
+              </p>
+            </div>
+          </div>
+          <MissedCallPhone />
+          <div className="home-shell mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link to="/missed-call-calculator" className="btn-secondary">
+              Try the free Missed Call Calculator
+            </Link>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-cta">
+              Book a free call <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="home-shell">
           {/* Smaller offers */}
           <h3 className="mt-10 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/60">Also available</h3>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">

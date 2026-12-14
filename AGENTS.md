@@ -6,3 +6,4 @@
 - Use `h2 className="sub-heading"` when a card title sits directly under the page h1; it keeps the h3 look while heading levels stay in order.
 - Keep the homepage scroll stack isolated in BuildScrollSection with scoped styles and frame-scheduled transform updates, so scrolling does not rerender the rest of the homepage.
 - Keep Playground experiments in their own page and scoped styles with frame-scheduled scroll updates, so experimental changes cannot affect the homepage animation.
+- ReviewsPhone and MissedCallPhone (src/components/playground) are shared by /services and /playground, so a change to either shows on both pages.

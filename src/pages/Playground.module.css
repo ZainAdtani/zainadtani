@@ -71,6 +71,10 @@
 
 .captions { display: none; }
 
+/* The two phone sections run shorter: one pinned screen plus about one more screen of scroll. */
+.reviewsSection { height: 200vh; height: 200svh; }
+.callSection { height: 190vh; height: 190svh; }
+
 /* ---------- Section 1: the road ---------- */
 .roadBox {
   --icon: 44px;
@@ -404,6 +408,9 @@
   background: #0A0F1A;
   opacity: var(--dim, 0);
   pointer-events: none;
+  /* Soft top and bottom, so the darker band never ends in a hard line on the page. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 }
 
 .callLayout {
@@ -551,7 +558,7 @@
 
 /* ---------- Reduced motion: no pinning, one still picture per section ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .section { height: auto; }
+  .section, .reviewsSection, .callSection { height: auto; }
   .stage { position: relative; height: auto; }
   .inner { height: auto; padding-block: 3rem; }
   .fit, .callLayout { flex: none; container-type: normal; }
