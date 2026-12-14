@@ -172,6 +172,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Get help with the Adtani Education Ventures app, a service, or a booking. Email us, book a free call, or find our Bedford office. We reply in 1 business day.",
   },
+  "/playground": {
+    title: "The Playground: Scroll Animation Ideas | Zain Adtani",
+    description:
+      "New ideas get tried here first. Explore three scroll animations about learning, planning, building, reviews, and missed calls. Winners graduate to real pages.",
+  },
 };
 
 const NOTE_EXTRAS = [

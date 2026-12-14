@@ -1,3 +1,7 @@
+# Playground
+- [x] Add the three isolated scroll stacks, exact page copy, route, and one footer link.
+- [x] Verify all scroll stages, reverse scrolling, reduced motion, phone and desktop layout, and build.
+
 # App privacy and support
 - [x] Add the supplied app policy and support text with matching site styling and separate required website disclosures.
 - [x] Add only the Privacy footer link and register the new pages.

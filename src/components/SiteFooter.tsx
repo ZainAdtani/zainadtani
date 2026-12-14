@@ -48,6 +48,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; to: string }[] 
       { label: "iPhone apps", to: "/#apps" },
       { label: "Fun projects", to: "/projects" },
       { label: "The Lab", to: "/lab" },
+      { label: "Playground", to: "/playground" },
       { label: "Pokédex", to: "/pokedex" },
       { label: "Harry Potter World", to: "/harry-potter" },
       { label: "Roth IRA Game", to: "/roth-ira-game" },

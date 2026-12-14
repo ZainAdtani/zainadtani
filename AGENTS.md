@@ -5,3 +5,4 @@
 - Page titles, descriptions, and noindex flags live only in src/data/pageMeta.ts and are rendered by SiteDefaults; page components must not set their own title, description, canonical, or social tags, so tags never drift or duplicate.
 - Use `h2 className="sub-heading"` when a card title sits directly under the page h1; it keeps the h3 look while heading levels stay in order.
 - Keep the homepage scroll stack isolated in BuildScrollSection with scoped styles and frame-scheduled transform updates, so scrolling does not rerender the rest of the homepage.
+- Keep Playground experiments in their own page and scoped styles with frame-scheduled scroll updates, so experimental changes cannot affect the homepage animation.
