@@ -610,7 +610,7 @@ const Index = () => {
               Education only, at your own pace.
             </p>
             <a
-              href="https://docs.google.com/presentation/d/1vmMUECFIOBNJOWY_UsCdIOpCec40ltca0ST9IPxnttY/view"
+              href="/financial-education-deck.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary mt-6"
