@@ -1,20 +1,6 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Check,
-  ClipboardCheck,
-  Globe,
-  Star,
-  Workflow,
-} from "lucide-react";
-import {
-  CHECKUP_DELIVERY_BUSINESS_DAYS,
-  PARTNER_CHECKOUT_URL,
-  PARTNER_PLAN,
-  SAMPLE_REPORTS,
-} from "@/data/ai-checkup";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ClipboardCheck, Globe, Star, Workflow } from "lucide-react";
+import { CHECKUP_DELIVERY_BUSINESS_DAYS, PARTNER_CHECKOUT_URL, PARTNER_PLAN, SAMPLE_REPORTS } from "@/data/ai-checkup";
 import MissedCallPhone from "@/components/playground/MissedCallPhone";
 import ReviewsPhone from "@/components/playground/ReviewsPhone";
 
@@ -208,8 +194,8 @@ export default function Services() {
             Be the shop people find first.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl font-sans text-[18px] leading-relaxed text-[#0A0F1A]/70">
-            I help local business owners show up on Google, get more real reviews, and stop losing calls.
-            You run the business. I handle the online part.
+            I help local business owners show up on Google, get more real reviews, and stop losing calls. You run the
+            business. I handle the online part.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-cta px-8 py-4 text-[16px]">
@@ -241,7 +227,7 @@ export default function Services() {
           </li>
           <li className="bubble flex items-center gap-3 px-5 py-4">
             <Check className="h-5 w-5 shrink-0 text-[#2F5C90]" aria-hidden="true" />
-            <span className="font-sans text-[15px] text-[#0A0F1A]/80">Your checkup in {CHECKUP_DELIVERY_BUSINESS_DAYS} business day, free</span>
+            <span className="font-sans text-[15px] text-[#0A0F1A]/80">Your checkup in 2 business days, free</span>
           </li>
         </ul>
       </section>
@@ -251,7 +237,9 @@ export default function Services() {
         <div className="home-shell">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-[#2F5C90]">How it works</p>
-            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">Three steps. Most of them are mine.</h2>
+            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+              Three steps. Most of them are mine.
+            </h2>
           </div>
           <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {STEPS.map((s, i) => (
@@ -272,8 +260,12 @@ export default function Services() {
         <div id="ai-consulting" className="home-shell scroll-mt-20">
           <div id="work-with-me" className="mx-auto max-w-2xl scroll-mt-20 text-center">
             <p className="eyebrow text-[#2F5C90]">Pick what fits</p>
-            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">Simple offers. Clear prices.</h2>
-            <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">Not sure which one? Start with the free checkup.</p>
+            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+              Simple offers. Clear prices.
+            </h2>
+            <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">
+              Not sure which one? Start with the free checkup.
+            </p>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {OFFERS.map((o) => (
@@ -284,9 +276,13 @@ export default function Services() {
                   </span>
                   <h3 className="font-display text-[20px] font-bold leading-tight text-[#0A0F1A]">{o.name}</h3>
                 </div>
-                <p className="mt-4 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/50">Who it's for</p>
+                <p className="mt-4 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/50">
+                  Who it's for
+                </p>
                 <p className="mt-1 font-sans text-[15px] leading-relaxed text-[#0A0F1A]/80">{o.forWho}</p>
-                <p className="mt-4 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/50">What you get</p>
+                <p className="mt-4 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/50">
+                  What you get
+                </p>
                 <ul className="mt-2 flex-1 space-y-2">
                   {o.gets.map((g) => (
                     <li key={g} className="flex items-start gap-2 font-sans text-[15px] leading-snug text-[#0A0F1A]/80">
@@ -304,7 +300,10 @@ export default function Services() {
                   <OfferButton button={o.button} />
                 </div>
                 {o.more && (
-                  <Link to={o.more.to} className="mt-3 text-center font-sans text-[14px] font-semibold text-[#2F5C90] underline underline-offset-4">
+                  <Link
+                    to={o.more.to}
+                    className="mt-3 text-center font-sans text-[14px] font-semibold text-[#2F5C90] underline underline-offset-4"
+                  >
                     {o.more.label}
                   </Link>
                 )}
@@ -314,8 +313,8 @@ export default function Services() {
 
           <div className="mt-5 rounded-2xl border border-[#447BBE]/20 bg-[#447BBE]/5 p-5">
             <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75">
-              <span className="font-bold text-[#0A0F1A]">What it is not.</span> No fake reviews, ever. No promise of revenue or a set number of new customers.
-              The promise is the work, done on time, plus the monthly numbers.
+              <span className="font-bold text-[#0A0F1A]">What it is not.</span> No fake reviews, ever. No promise of
+              revenue or a set number of new customers. The promise is the work, done on time, plus the monthly numbers.
             </p>
           </div>
         </div>
@@ -325,9 +324,12 @@ export default function Services() {
           <div className="home-shell">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow text-[#2F5C90]">See it work</p>
-              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">A review comes in. You reply in minutes.</h2>
+              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+                A review comes in. You reply in minutes.
+              </h2>
               <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">
-                Here is the Google Reviews System in about a minute of scrolling. This is an example. The business, the names, and the reviews are made up.
+                Here is the Google Reviews System in about a minute of scrolling. This is an example. The business, the
+                names, and the reviews are made up.
               </p>
             </div>
           </div>
@@ -339,9 +341,12 @@ export default function Services() {
           <div className="home-shell">
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow text-[#2F5C90]">Why it matters</p>
-              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">A missed call is a job that goes to the next guy.</h2>
+              <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+                A missed call is a job that goes to the next guy.
+              </h2>
               <p className="mt-3 font-sans text-[16px] text-[#0A0F1A]/70">
-                Watch what one unanswered call can cost. This is an example. The caller and the dollar amount are made up, and it is not a promise of results.
+                Watch what one unanswered call can cost. This is an example. The caller and the dollar amount are made
+                up, and it is not a promise of results.
               </p>
             </div>
           </div>
@@ -358,7 +363,9 @@ export default function Services() {
 
         <div className="home-shell">
           {/* Smaller offers */}
-          <h3 className="mt-10 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/60">Also available</h3>
+          <h3 className="mt-10 text-center font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0F1A]/60">
+            Also available
+          </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {EXTRAS.map((x) => (
               <div key={x.name} className="bubble flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
@@ -383,7 +390,9 @@ export default function Services() {
         <div className="home-shell">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-[#2F5C90]">Other ways I help</p>
-            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">Bigger projects, priced on a call.</h2>
+            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+              Bigger projects, priced on a call.
+            </h2>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {OTHER_HELP.map((h) => (
@@ -410,14 +419,18 @@ export default function Services() {
         <div className="home-shell max-w-3xl">
           <div className="text-center">
             <p className="eyebrow text-[#2F5C90]">Questions</p>
-            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">What owners ask me</h2>
+            <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] text-[#0A0F1A] md:text-[40px]">
+              What owners ask me
+            </h2>
           </div>
           <div className="bubble mt-8 divide-y divide-black/10 px-6">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-bold text-[#0A0F1A]">
                   {f.q}
-                  <span className="text-[#0A0F1A]/40 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  <span className="text-[#0A0F1A]/40 transition-transform group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
                 </summary>
                 <p className="mt-2 font-sans text-[15px] leading-relaxed text-[#0A0F1A]/70">{f.a}</p>
               </details>
@@ -425,7 +438,6 @@ export default function Services() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
