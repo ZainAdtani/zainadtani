@@ -35,7 +35,7 @@ const OFFERS: Offer[] = [
     ],
     price: "Free",
     cadence: "",
-    fine: `Sent within ${CHECKUP_DELIVERY_BUSINESS_DAYS} business day. Yours to keep either way.`,
+    fine: "Sent within 2 business days. Yours to keep either way.",
     button: { label: "Get my free checkup", href: "/ai-checkup", external: false },
     more: { label: "See 3 sample report cards", to: "/ai-checkup#samples" },
   },
