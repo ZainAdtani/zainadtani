@@ -114,7 +114,7 @@ const DISCOVERY = [
   {
     label: "On the App Store",
     title: "iPhone apps",
-    body: "Five apps are on the App Store today. One more is on the way.",
+    body: "Seven apps are on the App Store today. One more is on the way.",
     to: "/#apps",
     icon: Smartphone,
     internal: true,

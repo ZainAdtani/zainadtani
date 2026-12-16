@@ -145,15 +145,15 @@ ${result.pricingTip || ""}
       </Helmet>
 
       {/* Header */}
-      <div className="border-b border-[#2C4A73] px-6 py-4 flex items-center justify-between gap-3">
+      <div className="border-b border-[#2C4A73] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#DD5013] rounded-lg flex items-center justify-center text-lg">📚</div>
+          <div className="shrink-0 w-9 h-9 bg-[#DD5013] rounded-lg flex items-center justify-center text-lg">📚</div>
           <div>
             <div className="font-extrabold text-[17px] leading-tight">KDP Niche Finder</div>
             <div className="text-[12px] text-white/50">AI-powered Amazon launch kit generator</div>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/"
             className="text-[12px] text-white/70 hover:text-white transition-colors whitespace-nowrap"
