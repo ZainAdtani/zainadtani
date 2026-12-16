@@ -17,14 +17,15 @@ export default function Playground() {
         <p className="mt-4 font-sans text-lg">New ideas get tried here first.</p>
       </div>
       <section className="home-shell py-12">
-        <video
-          className="w-full aspect-video rounded-xl object-cover"
-          src="https://drive.google.com/uc?export=download&id=1EaNHabhFlo13gEU0NKIXVHN_S45gZCvO"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
+        <div className="mx-auto aspect-video w-full overflow-hidden rounded-xl">
+          <iframe
+            className="h-full w-full"
+            src="https://drive.google.com/file/d/1EaNHabhFlo13gEU0NKIXVHN_S45gZCvO/preview"
+            allow="autoplay"
+            allowFullScreen
+            title="Morph test video"
+          />
+        </div>
         <p className="mt-3 text-center font-sans text-sm text-muted-foreground">
           Morph test: one call becomes a booked job.
         </p>
