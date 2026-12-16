@@ -8,6 +8,8 @@ interface Msg {
 }
 
 const MAX_USER_MESSAGES = 20;
+/** Most messages the chat function accepts in one request. */
+const MAX_SENT_MESSAGES = 20;
 const COUNT_KEY = "zain_chat_count";
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/zain-chat`;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -25,6 +27,8 @@ export function AIChatWidget() {
   });
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  /** The conversation the server has signed, and its signature. Only this is sent back as history. */
+  const signed = useRef<{ messages: Msg[]; token: string | null }>({ messages: [], token: null });
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -60,6 +64,9 @@ export function AIChatWidget() {
       });
     };
 
+    if (signed.current.messages.length + 1 > MAX_SENT_MESSAGES) signed.current = { messages: [], token: null };
+    const sent: Msg[] = [...signed.current.messages, userMsg];
+
     try {
       const resp = await fetch(CHAT_URL, {
         method: "POST",
@@ -68,7 +75,8 @@ export function AIChatWidget() {
           Authorization: `Bearer ${ANON_KEY}`,
         },
         body: JSON.stringify({
-          messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
+          messages: sent,
+          historyToken: signed.current.token ?? undefined,
         }),
       });
 
@@ -77,9 +85,8 @@ export function AIChatWidget() {
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-      let done = false;
 
-      while (!done) {
+      while (true) {
         const { done: d, value } = await reader.read();
         if (d) break;
         buffer += decoder.decode(value, { stream: true });
@@ -92,12 +99,15 @@ export function AIChatWidget() {
           if (line.startsWith(":") || line.trim() === "") continue;
           if (!line.startsWith("data: ")) continue;
           const json = line.slice(6).trim();
-          if (json === "[DONE]") {
-            done = true;
-            break;
-          }
+          if (json === "[DONE]") continue;
           try {
             const parsed = JSON.parse(json);
+            if (typeof parsed.history_token === "string") {
+              signed.current = {
+                messages: [...sent, { role: "assistant", content: assistantSoFar }],
+                token: parsed.history_token,
+              };
+            }
             const c = parsed.choices?.[0]?.delta?.content;
             if (c) upsert(c);
           } catch {

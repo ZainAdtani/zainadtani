@@ -7,3 +7,4 @@
 - Keep the homepage scroll stack isolated in BuildScrollSection with scoped styles and frame-scheduled transform updates, so scrolling does not rerender the rest of the homepage.
 - Keep Playground experiments in their own page and scoped styles with frame-scheduled scroll updates, so experimental changes cannot affect the homepage animation.
 - ReviewsPhone and MissedCallPhone (src/components/playground) are shared by /services and /playground, so a change to either shows on both pages.
+- Public AI functions never forward caller-supplied assistant turns: zain-chat uses earlier turns only when its own signature (zain-chat/history.ts) matches, and claude-proxy accepts one user message, so visitors cannot invent assistant replies.

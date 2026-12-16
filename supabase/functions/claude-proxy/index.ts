@@ -7,10 +7,11 @@ const RATE = { bucket: "claude-proxy", perKey: 12, global: 40, windowSeconds: 60
 /** The only model the KDP page calls. Anything else is rejected. */
 const ALLOWED_MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 4000;
-const MAX_MESSAGES = 4;
+/** The KDP page sends one prompt. No earlier turns are accepted, so nobody can supply made-up assistant replies. */
+const MAX_MESSAGES = 1;
 const MAX_CHARS = 20000;
 
-type AnthropicMessage = { role: "user" | "assistant"; content: string };
+type AnthropicMessage = { role: "user"; content: string };
 
 function sanitizeMessages(input: unknown): AnthropicMessage[] | null {
   if (!Array.isArray(input) || input.length === 0 || input.length > MAX_MESSAGES) return null;
@@ -19,7 +20,7 @@ function sanitizeMessages(input: unknown): AnthropicMessage[] | null {
     if (!item || typeof item !== "object") return null;
     const role = (item as { role?: unknown }).role;
     const content = (item as { content?: unknown }).content;
-    if (role !== "user" && role !== "assistant") return null;
+    if (role !== "user") return null;
     if (typeof content !== "string") return null;
     const trimmed = content.trim();
     if (!trimmed || trimmed.length > MAX_CHARS) return null;
@@ -52,7 +53,7 @@ Deno.serve(async (req: Request) => {
     const maxTokens = body?.max_tokens;
     if (!messages || model !== ALLOWED_MODEL || typeof maxTokens !== "number" || !Number.isFinite(maxTokens)) {
       return json(
-        { error: "Invalid body. Expected a short messages array, the site model, and max_tokens." },
+        { error: "Invalid body. Expected one user message, the site model, and max_tokens." },
         400,
         cors,
       );
