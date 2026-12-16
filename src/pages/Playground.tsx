@@ -16,6 +16,19 @@ export default function Playground() {
         <h1 className="font-display text-4xl md:text-6xl">The Playground</h1>
         <p className="mt-4 font-sans text-lg">New ideas get tried here first.</p>
       </div>
+      <section className="home-shell py-12">
+        <video
+          className="w-full aspect-video rounded-xl object-cover"
+          src="https://drive.google.com/uc?export=download&id=1EaNHabhFlo13gEU0NKIXVHN_S45gZCvO"
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+        <p className="mt-3 text-center font-sans text-sm text-muted-foreground">
+          Morph test: one call becomes a booked job.
+        </p>
+      </section>
       <Divider name="THE BUILD" />
       <BuildRoad />
       <Divider name="THE REVIEWS SYSTEM" />
