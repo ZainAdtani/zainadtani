@@ -18,7 +18,7 @@ const CSP = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   `connect-src 'self' https://${SUPABASE_HOST} wss://${SUPABASE_HOST} https://formspree.io https://rss.beehiiv.com https://openlibrary.org https://covers.openlibrary.org https://www.googleapis.com`,
-  "frame-src 'self' https://open.spotify.com https://suno.com https://www.youtube.com https://www.youtube-nocookie.com https://calendly.com https://drive.google.com",
+  "frame-src 'self' https://open.spotify.com https://suno.com https://www.youtube.com https://www.youtube-nocookie.com https://calendly.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
