@@ -20,7 +20,7 @@ const POSTS: ResourcePost[] = [
     category: "Music",
     title: "Song Library",
     text: "Original songs you can play right here.",
-    link: { label: "Listen now", to: "/resources/song-library" },
+    link: { label: "Listen now", to: "/music" },
   },
   {
     category: "Quiz",

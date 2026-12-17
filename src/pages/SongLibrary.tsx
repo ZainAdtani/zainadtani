@@ -23,6 +23,20 @@ function PlayIcon({ playing, className }: { playing: boolean; className: string 
 /** status is null unless this song is the one in the player. */
 function TrackRow({ song, status, onToggle }: RowProps) {
   const playing = status === "playing" || status === "loading";
+  if (song.soon) {
+    return (
+      <li>
+        <button type="button" disabled aria-label={`${song.title}, coming soon`} className="song-row is-soon">
+          <CoverArt colors={colorsOf(song)} seed={seedOf(song)} className="h-14 w-14 rounded-xl" />
+          <span className="min-w-0 flex-1 text-left">
+            <span className="block font-sans text-[15px] font-bold leading-snug text-white sm:text-[16px]">{song.title}</span>
+            <span className="song-blurb line-clamp-2 mt-1 font-sans text-[13px] leading-snug text-white/65">{song.blurb}</span>
+          </span>
+          <span className="song-soon-tag">Soon</span>
+        </button>
+      </li>
+    );
+  }
   return (
     <li>
       <button

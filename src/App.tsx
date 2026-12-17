@@ -139,8 +139,9 @@ const App = () => (
                   <Route path="/calculator" element={<Navigate to="/missed-call-calculator" replace />} />
                   <Route path="/owner-stress-test" element={<OwnerStressTest />} />
                   <Route path="/ai-checkup" element={<AICheckup />} />
-                  <Route path="/resources/song-library" element={<SongLibrary />} />
-                  <Route path="/resources/ai-news-songs" element={<Navigate to="/resources/song-library" replace />} />
+                  <Route path="/music" element={<SongLibrary />} />
+                  <Route path="/resources/song-library" element={<Navigate to="/music" replace />} />
+                  <Route path="/resources/ai-news-songs" element={<Navigate to="/music" replace />} />
                   <Route path="/buzzerblock-privacy" element={<BuzzerBlockPrivacy />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/support" element={<Support />} />
