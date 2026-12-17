@@ -1,5 +1,6 @@
 import { corsHeaders, json, rateLimitKey } from "../_shared/guard.ts";
 import { rateEnvFromDeno, takeRateSlot } from "../_shared/db-rate-limit.ts";
+import { accessEnvFromDeno, checkMember } from "./access.ts";
 
 /** Per address 12, whole site 40, every 10 minutes. Counted in the database. */
 const RATE = { bucket: "claude-proxy", perKey: 12, global: 40, windowSeconds: 600 };
@@ -37,17 +38,27 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405, cors);
   }
-  if (!(await takeRateSlot(rateLimitKey(req), RATE, rateEnvFromDeno()))) {
-    return json({ error: "Too many requests. Please try again in a few minutes." }, 429, cors);
+  // Members only. Checked first, so strangers never reach the AI or use up the shared rate limit.
+  const access = await checkMember(req.headers.get("authorization"), accessEnvFromDeno());
+  if (!access.ok) {
+    console.warn("claude-proxy refused before the AI call:", access.status);
+    return json({ error: access.error }, access.status, cors);
   }
 
   try {
+    const body = await req.json();
+    // The page asks this after sign-in. No AI call and no rate slot used.
+    if (body?.check === true) return json({ member: true }, 200, cors);
+
+    if (!(await takeRateSlot(rateLimitKey(req), RATE, rateEnvFromDeno()))) {
+      return json({ error: "Too many requests. Please try again in a few minutes." }, 429, cors);
+    }
+
     const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
     if (!apiKey) {
       return json({ error: "Writing assistant is not configured yet." }, 500, cors);
     }
 
-    const body = await req.json();
     const messages = sanitizeMessages(body?.messages);
     const model = body?.model;
     const maxTokens = body?.max_tokens;

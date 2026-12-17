@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { KdpSignIn } from "@/components/kdp/KdpSignIn";
+import { callWritingAssistant, useKdpAccess } from "@/components/kdp/useKdpAccess";
+import { supabase } from "@/integrations/supabase/client";
 
 const inputClass = "w-full bg-[#0A0F1A] border border-[#2C4A73] focus:border-[#447BBE] focus:outline-none rounded-[10px] px-4 py-3 text-[16px] text-white placeholder:text-white/50 transition-colors font-sans";
 const labelClass = "block text-[13px] font-bold text-[#E9E4A6] mb-1.5 tracking-widest";
@@ -13,6 +16,7 @@ export default function KDPCopilot() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
+  const { access, setAccess, email } = useKdpAccess();
 
   const generate = async () => {
     if (!topic.trim()) return;
@@ -51,21 +55,22 @@ Return ONLY valid JSON (no markdown, no backticks, no explanation) in this exact
 }`;
 
     try {
-      const endpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/claude-proxy`;
-      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${anonKey}`,
-          apikey: anonKey,
-        },
-        body: JSON.stringify({
-          model: "claude-sonnet-5-5",
-          max_tokens: 4000,
-          messages: [{ role: "user", content: prompt }],
-        }),
+      const { data: auth } = await supabase.auth.getSession();
+      if (!auth.session) {
+        setAccess("signedOut");
+        setLoading(false);
+        return;
+      }
+      const response = await callWritingAssistant(auth.session.access_token, {
+        model: "claude-sonnet-5-5",
+        max_tokens: 4000,
+        messages: [{ role: "user", content: prompt }],
       });
+      if (response.status === 401 || response.status === 403) {
+        setAccess(response.status === 401 ? "signedOut" : "notMember");
+        setLoading(false);
+        return;
+      }
       const data = await response.json();
       console.log("[KDP] proxy status", response.status, "data", data);
       if (!response.ok) {
@@ -175,8 +180,10 @@ ${result.pricingTip || ""}
 
       <div className="max-w-2xl mx-auto px-4 pt-8">
 
+        {access !== "member" && <KdpSignIn access={access} email={email} />}
+
         {/* Input Card */}
-        <div className="bg-[#0E1628] border border-[#2C4A73] rounded-2xl p-6 mb-8">
+        {access === "member" && <div className="bg-[#0E1628] border border-[#2C4A73] rounded-2xl p-6 mb-8">
           <div className="mb-4">
             <label className={labelClass}>BOOK TOPIC OR IDEA *</label>
             <textarea
@@ -227,7 +234,7 @@ ${result.pricingTip || ""}
           >
             {loading ? "⚡ Generating your launch kit..." : "🚀 Generate My KDP Launch Kit"}
           </button>
-        </div>
+        </div>}
 
         {error && (
           <div className="bg-[#0E1628] border border-[#DD5013] rounded-2xl px-6 py-6 mb-6 text-center">
@@ -252,7 +259,7 @@ ${result.pricingTip || ""}
         )}
 
         {/* Results */}
-        {result && (
+        {access === "member" && result && (
           <div className="space-y-5">
 
             {/* Titles */}
@@ -325,7 +332,7 @@ ${result.pricingTip || ""}
           </div>
         )}
 
-        {!result && !loading && (
+        {access === "member" && !result && !loading && (
           <div className="text-center py-16 text-white/70">
             <div className="text-5xl mb-4">📖</div>
             <div className="text-[16px]">Enter your book idea above to get your full KDP launch kit.</div>
