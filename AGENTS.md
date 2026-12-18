@@ -8,3 +8,4 @@
 - Keep Playground experiments in their own page and scoped styles with frame-scheduled scroll updates, so experimental changes cannot affect the homepage animation.
 - ReviewsPhone and MissedCallPhone (src/components/playground) are shared by /services and /playground, so a change to either shows on both pages.
 - Public AI functions never forward caller-supplied assistant turns: zain-chat uses earlier turns only when its own signature (zain-chat/history.ts) matches, and claude-proxy accepts one user message, so visitors cannot invent assistant replies.
+- claude-proxy (KDP writing assistant) runs only for a signed-in visitor whose email is in the KDP_MEMBER_EMAILS secret, checked before any AI call. Keep that check, and never accept the public site key as a sign-in.

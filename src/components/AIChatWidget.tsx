@@ -27,6 +27,19 @@ export function AIChatWidget() {
   });
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Phones only: the button steps aside while the visitor reads down the page, so it never sits on the text.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   /** The conversation the server has signed, and its signature. Only this is sent back as history. */
   const signed = useRef<{ messages: Msg[]; token: string | null }>({ messages: [], token: null });
 
@@ -130,7 +143,7 @@ export function AIChatWidget() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open chat assistant"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#DD5013] text-white shadow-[0_6px_20px_rgba(10,15,26,0.18)] hover:bg-[#C4460F] transition-colors flex items-center justify-center"
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#DD5013] text-white shadow-[0_6px_20px_rgba(10,15,26,0.18)] hover:bg-[#C4460F] transition-all flex items-center justify-center ${tucked ? "max-sm:invisible max-sm:opacity-0 max-sm:translate-y-20" : ""}`}
           style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
         >
           <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
