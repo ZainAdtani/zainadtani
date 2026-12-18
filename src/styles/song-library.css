@@ -191,3 +191,16 @@ body.has-song-player button[aria-label="Back to top"] {
     transform: none !important;
   }
 }
+
+/* A song whose file is not on the site yet. */
+.song-row.is-soon { cursor: not-allowed; opacity: .6; box-shadow: none; }
+.song-soon-tag {
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(233,228,166,.35);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #E9E4A6;
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { QUEUE, type Song } from "@/data/songLibrary";
+import { PLAYABLE, type Song } from "@/data/songLibrary";
 
 export type PlayerStatus = "loading" | "playing" | "paused" | "unavailable";
 
@@ -20,7 +20,7 @@ export function useSongPlayer() {
 
   const load = useCallback((song: Song) => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || song.soon) return;
     audio.pause();
     // The browser moves to the next <source> by itself; only the last one failing means no file.
     audio.replaceChildren(
@@ -54,9 +54,9 @@ export function useSongPlayer() {
   }, [current, status, load, start]);
 
   const step = useCallback((direction: 1 | -1) => {
-    if (!current) return;
-    const at = QUEUE.findIndex((s) => s.slug === current.slug);
-    load(QUEUE[(at + direction + QUEUE.length) % QUEUE.length]);
+    if (!current || PLAYABLE.length === 0) return;
+    const at = PLAYABLE.findIndex((s) => s.slug === current.slug);
+    load(PLAYABLE[(at + direction + PLAYABLE.length) % PLAYABLE.length]);
   }, [current, load]);
 
   const seek = useCallback((seconds: number) => {
@@ -76,8 +76,8 @@ export function useSongPlayer() {
       timeupdate: () => setTime(audio.currentTime),
       durationchange: () => setLength(Number.isFinite(audio.duration) ? audio.duration : 0),
       ended: () => {
-        const at = QUEUE.findIndex((s) => s.sources.some((src) => audio.currentSrc.endsWith(src)));
-        if (at >= 0 && at < QUEUE.length - 1) load(QUEUE[at + 1]);
+        const at = PLAYABLE.findIndex((s) => s.sources.some((src) => audio.currentSrc.endsWith(src)));
+        if (at >= 0 && at < PLAYABLE.length - 1) load(PLAYABLE[at + 1]);
         else setStatus("paused");
       },
     };
