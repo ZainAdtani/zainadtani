@@ -162,6 +162,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "BuzzerBlock does not collect, store, or share personal information. Read the full privacy policy for the app from Adtani Education Ventures LLC right here.",
   },
+  "/z-tanks-privacy": {
+    title: "Z Tanks Privacy Policy | Chrome Extension by Zain Adtani",
+    description:
+      "Z Tanks collects no personal data. Read how the Chrome extension keeps AI usage readings only in your own browser and sends nothing to any server, ever.",
+  },
   "/privacy": {
     title: "App Privacy Policy | Adtani Education Ventures LLC",
     description:

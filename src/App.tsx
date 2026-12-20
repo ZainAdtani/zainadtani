@@ -17,6 +17,7 @@ import FamilyProtectionGap from "./pages/FamilyProtectionGap";
 import MissedCallCalculator from "./pages/MissedCallCalculator";
 import AICheckup from "./pages/AICheckup";
 import BuzzerBlockPrivacy from "./pages/BuzzerBlockPrivacy";
+import ZTanksPrivacy from "./pages/ZTanksPrivacy";
 import Privacy from "./pages/Privacy";
 import Support from "./pages/Support";
 import Playground from "./pages/Playground";
@@ -143,6 +144,7 @@ const App = () => (
                   <Route path="/resources/song-library" element={<Navigate to="/music" replace />} />
                   <Route path="/resources/ai-news-songs" element={<Navigate to="/music" replace />} />
                   <Route path="/buzzerblock-privacy" element={<BuzzerBlockPrivacy />} />
+                  <Route path="/z-tanks-privacy" element={<ZTanksPrivacy />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/support" element={<Support />} />
                   <Route path="/playground" element={<Playground />} />

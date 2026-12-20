@@ -43,6 +43,7 @@
   <url><loc>https://zainadtani.com/music</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://zainadtani.com/z-tiles</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://zainadtani.com/buzzerblock-privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://zainadtani.com/z-tanks-privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://zainadtani.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://zainadtani.com/support</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://zainadtani.com/playground</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
