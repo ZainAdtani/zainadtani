@@ -49,7 +49,7 @@ export default function FamilyProtectionGap() {
           </div>
 
           <p className="text-sm text-muted-foreground pt-2">
-            Written by Zain Adtani, Licensed Life &amp; Health Agent. Educational only. No pressure.
+            Written by Zain Adtani, Licensed Financial Professional. Educational only. No pressure.
           </p>
         </div>
       </section>
