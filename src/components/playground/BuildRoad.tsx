@@ -13,7 +13,7 @@ const STEPS = [
 ];
 const ICONS = [
   { src: "/images/apps/novalearn.jpg", alt: "NovaLearn app icon, quick science lessons" },
-  { src: "/images/apps/pathfolk.jpg", alt: "PathFolk app icon, connects people with licensed financial professionals" },
+  { src: "/images/apps/nomsters.jpg", alt: "NOMsters app icon, finds food nearby" },
   { src: "/z-tiles/icon.png", alt: "Z Tiles app icon, the Mac app Zain built" },
   { src: beforeItRainsIcon.url, alt: "Before It Rains app icon, get ready while the sky is clear" },
 ];

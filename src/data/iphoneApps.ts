@@ -22,12 +22,6 @@ export const LIVE_IPHONE_APPS: LiveIphoneApp[] = [
     url: "https://apps.apple.com/us/app/buzzerblock-no-score-spoilers/id6832104995",
   },
   {
-    name: "PathFolk",
-    icon: "/images/apps/pathfolk.jpg",
-    sentence: "Find a licensed financial professional who explains money and protection in plain English. Browse profiles, book a time, and share your background details only if you want to.",
-    url: "https://apps.apple.com/us/app/pathfolk-meet-licensed-pros/id6818683420",
-  },
-  {
     name: "NOMsters: Food Discovery",
     icon: "/images/apps/nomsters.jpg",
     sentence: "Open it and see the closest real restaurants first, with hours, photos, and Google ratings. Filter for drive-thru or open now, then tap once for directions.",
