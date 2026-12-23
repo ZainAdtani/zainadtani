@@ -64,7 +64,11 @@ export const LIVE_IPHONE_APPS: LiveIphoneApp[] = [
 ];
 
 export const COMING_SOON_IPHONE_APPS: ComingSoonIphoneApp[] = [
-  { name: "StoryPond", icon: "/images/apps/storypond.svg", hook: "A story app for kids and families." },
+  {
+    name: "Captain Dua",
+    icon: "/images/apps/captain-dua.jpg",
+    hook: "A focus app for kids and families, connected to the Captain Dua book and YouTube series.",
+  },
 ];
 
 export const LIVE_IPHONE_APP_COUNT = LIVE_IPHONE_APPS.length;

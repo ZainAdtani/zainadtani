@@ -24,8 +24,8 @@ test("eight live iPhone apps are listed with App Store links", () => {
     assert.match(app.url, /^https:\/\/apps\.apple\.com\/us\/app\/.+\/id\d+$/);
   }
   assert.equal(COMING_SOON_IPHONE_APPS.length, 1);
-  assert.equal(COMING_SOON_IPHONE_APPS[0].name, "StoryPond");
-  assert.equal(COMING_SOON_IPHONE_APPS[0].icon, "/images/apps/storypond.svg");
+  assert.equal(COMING_SOON_IPHONE_APPS[0].name, "Captain Dua");
+  assert.equal(COMING_SOON_IPHONE_APPS[0].icon, "/images/apps/captain-dua.jpg");
 });
 
 test("local icons exist for every listed iPhone app", () => {
@@ -56,5 +56,24 @@ test("public app counts say eight and do not keep the old five or six", () => {
   for (const name of ["BuzzerBlock", "PathFolk", "NOMsters", "NovaLearn", "Zigest", "Before It Rains", "Adtani Education Ventures", "First Hours"]) {
     assert.match(chat, new RegExp(name));
   }
-  assert.match(chat, /StoryPond is on the way/);
+  assert.match(chat, /Captain Dua is on the way/);
+  assert.doesNotMatch(chat, /StoryPond/i);
+});
+
+test("StoryPond is gone from the site and Captain Dua has no fake App Store link", () => {
+  for (const file of [
+    "src/data/iphoneApps.ts",
+    "src/components/home/AppsSection.tsx",
+    "src/pages/Index.tsx",
+    "src/pages/Projects.tsx",
+    "supabase/functions/zain-chat/index.ts",
+    "public/llms.txt",
+    "public/sitemap.xml",
+  ]) {
+    assert.doesNotMatch(read(file), /story ?pond/i, file);
+  }
+  assert.equal(existsSync(new URL("public/images/apps/storypond.svg", root)), false);
+  for (const app of COMING_SOON_IPHONE_APPS) {
+    assert.equal("url" in app, false, app.name);
+  }
 });
