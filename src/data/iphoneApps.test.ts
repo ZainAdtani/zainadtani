@@ -1,0 +1,60 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { COMING_SOON_IPHONE_APPS, LIVE_IPHONE_APP_COUNT, LIVE_IPHONE_APPS } from "./iphoneApps.ts";
+
+const root = new URL("../../", import.meta.url);
+const read = (path: string) => readFileSync(new URL(path, root), "utf8");
+
+test("eight live iPhone apps are listed with App Store links", () => {
+  assert.equal(LIVE_IPHONE_APP_COUNT, 8);
+  assert.equal(LIVE_IPHONE_APPS.length, 8);
+  const names = LIVE_IPHONE_APPS.map((app) => app.name);
+  assert.deepEqual(names, [
+    "BuzzerBlock",
+    "PathFolk",
+    "NOMsters: Food Discovery",
+    "NovaLearn",
+    "Zigest",
+    "Before It Rains",
+    "Adtani Education Ventures",
+    "First Hours",
+  ]);
+  for (const app of LIVE_IPHONE_APPS) {
+    assert.match(app.url, /^https:\/\/apps\.apple\.com\/us\/app\/.+\/id\d+$/);
+  }
+  assert.equal(COMING_SOON_IPHONE_APPS.length, 1);
+  assert.equal(COMING_SOON_IPHONE_APPS[0].name, "StoryPond");
+  assert.equal(COMING_SOON_IPHONE_APPS[0].icon, "/images/apps/storypond.svg");
+});
+
+test("local icons exist for every listed iPhone app", () => {
+  for (const app of [...LIVE_IPHONE_APPS, ...COMING_SOON_IPHONE_APPS]) {
+    if (app.icon.startsWith("/images/apps/")) {
+      assert.ok(existsSync(new URL(`public${app.icon}`, root)), app.icon);
+    }
+  }
+});
+
+test("public app counts say eight and do not keep the old five or six", () => {
+  const files = [
+    "src/components/home/AppsSection.tsx",
+    "src/components/home/StarMap.tsx",
+    "src/pages/Index.tsx",
+    "src/pages/ZTiles.tsx",
+    "supabase/functions/zain-chat/index.ts",
+  ];
+  for (const file of files) {
+    const text = read(file);
+    assert.doesNotMatch(text, /Five apps|Six iPhone|Five of my iPhone|Five apps are on the App Store/i, file);
+  }
+  assert.match(read("src/components/home/AppsSection.tsx"), /LIVE_IPHONE_APP_COUNT/);
+  assert.match(read("src/pages/Index.tsx"), /LIVE_IPHONE_APP_COUNT/);
+  assert.match(read("src/components/home/StarMap.tsx"), /LIVE_IPHONE_APP_COUNT/);
+  assert.match(read("src/pages/ZTiles.tsx"), /LIVE_IPHONE_APP_COUNT/);
+  const chat = read("supabase/functions/zain-chat/index.ts");
+  for (const name of ["BuzzerBlock", "PathFolk", "NOMsters", "NovaLearn", "Zigest", "Before It Rains", "Adtani Education Ventures", "First Hours"]) {
+    assert.match(chat, new RegExp(name));
+  }
+  assert.match(chat, /StoryPond is on the way/);
+});

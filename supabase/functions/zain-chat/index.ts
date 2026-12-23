@@ -26,7 +26,7 @@ Reading library of other authors: https://zainadtani.com/books
 
 THE Z LETTER: The Z Letter, every morning. Free newsletter at https://the-z-letter.beehiiv.com.
 
-IPHONE APPS on the App Store: BuzzerBlock, PathFolk, and NOMsters: Food Discovery. Zigest, StoryPond, and NovaLearn are on the way. Do not call the apps free.
+IPHONE APPS on the App Store: BuzzerBlock, PathFolk, NOMsters: Food Discovery, NovaLearn, Zigest, Before It Rains, Adtani Education Ventures, and First Hours. StoryPond is on the way. Do not call the apps free.
 
 CONTACT: Book a call at https://calendly.com/zkadtani or use the AI checkup form at /ai-checkup. Never give out an email address or phone number.
 

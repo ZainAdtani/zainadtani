@@ -36,6 +36,11 @@ This site is run by Zain Adtani, a Licensed Financial Professional, AI consultan
 - [The Z Letter](https://the-z-letter.beehiiv.com/subscribe): A short daily note on AI, money, and building.
 - [Digital Product HQ](https://zainadtani.com/digital-products): Guides and simple tools.
 
+## Apps
+
+- [iPhone apps](https://zainadtani.com/#apps): Eight live App Store apps from Adtani Education Ventures LLC, plus Z Tiles for Mac.
+- [Z Tiles](https://zainadtani.com/z-tiles): A $1 Mac window app.
+
 ## Optional
 
 - [Label IQ](https://zainadtani.com/resources/label-iq): A cheat sheet for reading food labels.

@@ -22,6 +22,7 @@ import { MinimalHero } from "@/components/home/MinimalHome";
 import { AppsSection } from "@/components/home/AppsSection";
 import { BuildScrollSection } from "@/components/home/BuildScrollSection";
 import { BOOKS } from "@/data/books";
+import { LIVE_IPHONE_APP_COUNT } from "@/data/iphoneApps";
 import { AMAZON_BOOKS } from "@/data/myBooks";
 import { PARTNER_PLAN } from "@/data/ai-checkup";
 import { BooksJsonLd } from "@/components/BooksJsonLd";
@@ -114,7 +115,7 @@ const DISCOVERY = [
   {
     label: "On the App Store",
     title: "iPhone apps",
-    body: "Five apps are on the App Store today. One more is on the way.",
+    body: `${LIVE_IPHONE_APP_COUNT} apps are on the App Store today. One more is on the way.`,
     to: "/#apps",
     icon: Smartphone,
     internal: true,
