@@ -1,12 +1,12 @@
-const CONTACT_EMAIL = "zkadtani@gmail.com";
+const CONTACT_EMAIL = "zainadtani@gmail.com";
 
-const paragraphClass = "mt-5 font-sans text-[16px] text-white/85 leading-[1.8]";
+const paragraphClass = "mt-5 font-sans text-[16px] leading-[1.8]";
 
 const ZTanksPrivacy = () => {
   return (
-    <div className="min-h-screen bg-background text-white">
-      <div className="container mx-auto px-4 py-16 md:py-24 max-w-3xl">
-        <h1 className="text-[40px] md:text-[58px] leading-[1.05] tracking-[0.01em] text-white">
+    <div className="home-shell home-reading py-10 md:py-16 text-foreground">
+      <div className="bubble home-pad">
+        <h1 className="font-display text-3xl md:text-4xl leading-tight">
           Z Tanks Privacy Policy
         </h1>
 
@@ -30,10 +30,18 @@ const ZTanksPrivacy = () => {
           Contact:{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="text-[#447BBE] underline underline-offset-2 hover:text-[#447BBE]"
+            className="text-primary underline underline-offset-4"
           >
             {CONTACT_EMAIL}
           </a>
+        </p>
+
+        <p className={paragraphClass}>
+          Using the iPhone or iPad app? Read the{" "}
+          <a href="/z-tanks-app-privacy" className="text-primary underline underline-offset-4">
+            Z Tanks app privacy policy
+          </a>
+          .
         </p>
       </div>
     </div>
