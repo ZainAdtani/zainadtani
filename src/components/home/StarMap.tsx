@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { LIVE_IPHONE_APP_COUNT } from "@/data/iphoneApps";
 
 type Btn = { label: string; to: string; external?: boolean };
 type Star = {
@@ -21,7 +22,7 @@ const STARS: Star[] = [
     title: "Start with a book.", sentence: "Four books, all live on Amazon. Pick the one that fits where you are.",
     primary: { label: "See my books", to: "#books" } },
   { id: "play", label: "Play", sub: "iPhone apps", color: "#DD5013", size: 22, x: 86, y: 22,
-    title: "Try an iPhone app.", sentence: "Five of my iPhone apps are on the App Store now. One more is on the way.",
+    title: "Try an iPhone app.", sentence: `${LIVE_IPHONE_APP_COUNT} of my iPhone apps are on the App Store now. One more is on the way.`,
     primary: { label: "See the apps", to: "#apps" } },
   { id: "guides", label: "Digital guides", sub: "eBooks", color: "#2F5C90", size: 22, x: 27, y: 45,
     title: "Digital guides", sentence: "Short, practical eBooks for business owners, from Adtani Education Ventures.",

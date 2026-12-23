@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ZTilesDemo from "@/components/ZTilesDemo";
+import { LIVE_IPHONE_APP_COUNT } from "@/data/iphoneApps";
 
 /** Stripe Payment Link for Z Tiles ($1). After payment Stripe sends buyers to /z-tiles/thanks. */
 export const ZTILES_CHECKOUT = "https://buy.stripe.com/aFacN5fpEgXGdvdd3va3u0n";
@@ -48,7 +49,7 @@ const FAQ = [
 /** Where a Z Tiles visitor can go next on the site. */
 const MORE = [
   { title: "AI help for your business", line: "I build simple AI systems for local businesses. Websites, missed calls, busywork.", cta: "See services", to: "/services" },
-  { title: "My iPhone apps", line: "Five apps on the App Store, from NBA scores without spoilers to food nearby.", cta: "See the apps", to: "/#apps" },
+  { title: "My iPhone apps", line: `${LIVE_IPHONE_APP_COUNT} apps on the App Store, from NBA scores without spoilers to food nearby.`, cta: "See the apps", to: "/#apps" },
   { title: "Free tools", line: "Calculators, checkups, and prompts I made. No sign up needed.", cta: "Browse resources", to: "/resources" },
 ];
 

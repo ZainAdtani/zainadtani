@@ -63,7 +63,7 @@ export const ROLE_MODELS: RoleModel[] = [
     bio: 'Co-founder of Rapid Crush, known as the "$100M Webinar Man." Record-setting launches and go-to teacher for high-converting webinars.',
     bullets: ["$250M+ in sales to 150k+ customers worldwide", "Holds records for major webinar launches", "Focus: offer design, webinar conversion, scaling"],
     image: jasonFladlien,
-    website: "https://jasonfladlien.com/about/",
+    website: "https://jasonfladlien.com/",
   },
   {
     name: "Chris Haroun",
