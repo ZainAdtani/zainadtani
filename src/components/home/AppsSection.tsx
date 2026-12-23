@@ -21,7 +21,7 @@ export function AppsSection() {
             <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6F1E]">New · Mac</p>
             <h3 className="font-display text-[20px] leading-tight text-[#0A0F1A] mt-1">Z Tiles</h3>
             <p className="font-sans text-[15px] leading-relaxed text-[#0A0F1A]/75 mt-2">
-              I built it so my mom could stop fighting her windows. Drag a window, drop it on a tile, done. $1, one time.
+              I built it so my mom could stop fighting her windows. Drag a window, drop it on a tile, done. Try it free, then keep it for $1 once.
             </p>
           </div>
           <Link to="/z-tiles" target="_blank" rel="noopener" className="btn-secondary shrink-0">Try it, then get it for $1</Link>
@@ -34,8 +34,11 @@ export function AppsSection() {
               <PhoneDemo icon={a.icon} name={a.name} />
               <h3 className="font-display text-[17px] leading-tight text-[#0A0F1A] mt-4">{a.name}</h3>
               <p className="font-sans text-[14px] leading-relaxed text-[#0A0F1A]/75 mt-2 flex-1">{a.sentence}</p>
+              {a.price && (
+                <p className="mt-3 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7A6F1E]">{a.price}</p>
+              )}
               <a href={a.url} target="_blank" rel="noopener noreferrer" aria-label={`Download ${a.name} on the App Store`}
-                className="mt-4 inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] focus-visible:ring-offset-2">
+                className={`${a.price ? "mt-2" : "mt-4"} inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#447BBE] focus-visible:ring-offset-2`}>
                 <img src={BADGE} alt="Download on the App Store" className="h-10 w-auto" width={120} height={40} loading="lazy" />
               </a>
             </li>
