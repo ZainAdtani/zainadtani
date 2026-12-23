@@ -6,13 +6,12 @@ import { COMING_SOON_IPHONE_APPS, LIVE_IPHONE_APP_COUNT, LIVE_IPHONE_APPS } from
 const root = new URL("../../", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 
-test("eight live iPhone apps are listed with App Store links", () => {
-  assert.equal(LIVE_IPHONE_APP_COUNT, 8);
-  assert.equal(LIVE_IPHONE_APPS.length, 8);
+test("seven live iPhone apps are listed with App Store links", () => {
+  assert.equal(LIVE_IPHONE_APP_COUNT, 7);
+  assert.equal(LIVE_IPHONE_APPS.length, 7);
   const names = LIVE_IPHONE_APPS.map((app) => app.name);
   assert.deepEqual(names, [
     "BuzzerBlock",
-    "PathFolk",
     "NOMsters: Food Discovery",
     "NovaLearn",
     "Zigest",
@@ -36,7 +35,7 @@ test("local icons exist for every listed iPhone app", () => {
   }
 });
 
-test("public app counts say eight and do not keep the old five or six", () => {
+test("public app counts say seven and do not keep the old five or six", () => {
   const files = [
     "src/components/home/AppsSection.tsx",
     "src/components/home/StarMap.tsx",
@@ -53,7 +52,7 @@ test("public app counts say eight and do not keep the old five or six", () => {
   assert.match(read("src/components/home/StarMap.tsx"), /LIVE_IPHONE_APP_COUNT/);
   assert.match(read("src/pages/ZTiles.tsx"), /LIVE_IPHONE_APP_COUNT/);
   const chat = read("supabase/functions/zain-chat/index.ts");
-  for (const name of ["BuzzerBlock", "PathFolk", "NOMsters", "NovaLearn", "Zigest", "Before It Rains", "Adtani Education Ventures", "First Hours"]) {
+  for (const name of ["BuzzerBlock", "NOMsters", "NovaLearn", "Zigest", "Before It Rains", "Adtani Education Ventures", "First Hours"]) {
     assert.match(chat, new RegExp(name));
   }
   assert.match(chat, /Captain Dua is on the way/);
@@ -76,4 +75,21 @@ test("StoryPond is gone from the site and Captain Dua has no fake App Store link
   for (const app of COMING_SOON_IPHONE_APPS) {
     assert.equal("url" in app, false, app.name);
   }
+});
+
+test("PathFolk is gone from the site", () => {
+  for (const file of [
+    "src/data/iphoneApps.ts",
+    "src/components/home/AppsSection.tsx",
+    "src/components/playground/BuildRoad.tsx",
+    "src/pages/Index.tsx",
+    "src/pages/Projects.tsx",
+    "supabase/functions/zain-chat/index.ts",
+    "public/llms.txt",
+    "public/sitemap.xml",
+  ]) {
+    assert.doesNotMatch(read(file), /path ?folk/i, file);
+  }
+  assert.equal(existsSync(new URL("public/images/apps/pathfolk.jpg", root)), false);
+  assert.match(read("public/llms.txt"), /Seven live App Store apps/);
 });
