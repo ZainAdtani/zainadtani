@@ -167,6 +167,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     description:
       "Z Tanks collects no personal data. Read how the Chrome extension keeps AI usage readings only in your own browser and sends nothing to any server, ever.",
   },
+  "/z-tanks-app-privacy": {
+    title: "Z Tanks App Privacy Policy | iPhone and iPad Usage Tracker",
+    description:
+      "Z Tanks for iPhone and iPad keeps your tanks, reminders and widget numbers only on your device. No account, no ads, no tracking, and nothing is sent to us.",
+  },
   "/privacy": {
     title: "App Privacy Policy | Adtani Education Ventures LLC",
     description:
@@ -175,7 +180,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/support": {
     title: "App Support and Contact | Adtani Education Ventures LLC",
     description:
-      "Get help with the Adtani Education Ventures app, a service, or a booking. Email us, book a free call, or find our Bedford office. We reply in 1 business day.",
+      "Get help with any of our iPhone apps, a service, or a booking. Email us, book a free call, or see the full list of apps. We reply within 1 business day.",
   },
   "/playground": {
     title: "The Playground: Scroll Animation Ideas | Zain Adtani",
