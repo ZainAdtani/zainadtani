@@ -6,20 +6,20 @@ const linkClass = "text-primary underline underline-offset-4";
 
 const SECTIONS = [
   {
-    heading: "What stays on your iPhone",
+    heading: "What stays on your phone",
     text: "Your place, saved verses, progress and settings. We never receive them. Deleting the app deletes them.",
   },
   {
     heading: "Backups",
-    text: "If you back up your iPhone, Apple may include the app's data in that backup. We cannot see it.",
+    text: "On iPhone, Apple may include the app's data in your backup. On Android, cloud backup is turned off for this app. We cannot see your data either way.",
   },
   {
     heading: "Reminder",
-    text: "If you turn on the daily reminder, your iPhone schedules it by itself. Nothing is sent to us.",
+    text: "If you turn on the daily reminder, your phone schedules it by itself. Nothing is sent to us.",
   },
   {
     heading: "Internet and sharing",
-    text: "The verses are inside the app and the app sends nothing to us. It opens a web page only if you tap the Privacy policy or Support link. It shares a verse only if you tap Share and choose where to send it.",
+    text: "The verses are inside the app and the app sends nothing to us. It opens a web page only if you tap the SalmanSpiritual, Privacy policy or Support link. It shares a verse only if you tap Share and choose where to send it.",
   },
   {
     heading: "Children",
@@ -59,7 +59,7 @@ const AkhadoSathiPrivacy = () => (
         <a href="/akhado-sathi-support" className={linkClass}>Akhado Sathi support</a>
       </p>
 
-      <p className="mt-8 font-sans text-[14px]">Updated December 30, 2026.</p>
+      <p className="mt-8 font-sans text-[14px]">Updated December 31, 2026.</p>
     </div>
   </div>
 );
