@@ -7,19 +7,19 @@ const linkClass = "text-primary underline underline-offset-4";
 const SECTIONS = [
   {
     heading: "A word in a verse looks wrong",
-    text: "The text is a first reading from a handwritten copy and is being checked. Email us the verse number and the correct word.",
+    text: "The text comes from SalmanSpiritual.com. Gujarati is shown as their printed pages. Email us the day, the verse number and what looks wrong.",
   },
   {
     heading: "How do I make the text bigger?",
-    text: "Open Settings in the app and tap the large A.",
+    text: "For Roman letters, open Settings in the app and tap the large A. For Gujarati, tap the page, then pinch to zoom.",
   },
   {
-    heading: "Why does Roman show only a few words?",
-    text: "Roman letters show the opening words of each verse. Gujarati shows the whole verse.",
+    heading: "Why can the Gujarati and Roman words differ?",
+    text: "They come from two different editions. We show each one as its source has it.",
   },
   {
     heading: "Where is my progress kept?",
-    text: "Only on your iPhone. Deleting the app deletes it.",
+    text: "Only on your phone. Deleting the app deletes it.",
   },
 ];
 
@@ -35,7 +35,7 @@ const AkhadoSathiSupport = () => (
         <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
           {SUPPORT_EMAIL}
         </a>
-        . Please tell us your iPhone model, your iOS version and what happened.
+        . Please tell us your phone model, its software version and what happened.
       </p>
 
       {SECTIONS.map(({ heading, text }) => (

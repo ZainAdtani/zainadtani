@@ -173,14 +173,14 @@ export const PAGE_META: Record<string, PageMeta> = {
       "Z Tanks for iPhone and iPad keeps your tanks, reminders and widget numbers only on your device. No account, no ads, no tracking, and nothing is sent to us.",
   },
   "/akhado-sathi-privacy": {
-    title: "Akhado Sathi Privacy Policy | Daily Reading App for iPhone",
+    title: "Akhado Sathi Privacy Policy | Daily Reading App",
     description:
-      "Akhado Sathi has no account, no ads, no purchases and no tracking. Your place, saved verses and progress stay on your iPhone and are never sent to us.",
+      "Akhado Sathi has no account, no ads, no purchases and no tracking. Your place, saved verses and progress stay on your phone and are never sent to us.",
   },
   "/akhado-sathi-support": {
     title: "Akhado Sathi Support | Help With the Daily Reading App",
     description:
-      "Get help with the Akhado Sathi iPhone app. Email us about a verse that looks wrong, text size, Roman letters or your reading progress, and we will answer.",
+      "Get help with the Akhado Sathi app. Email us about a verse that looks wrong, text size, Roman letters or your reading progress, and we will answer.",
   },
   "/privacy": {
     title: "App Privacy Policy | Adtani Education Ventures LLC",
